@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wano Country Saga | One Piece Saga Guide</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="saga-hub.css">   <!-- secondary nav styles -->
+<link rel="stylesheet" href="east-blue.css">  <!-- shared saga page styles (tags, table, frame, cards) -->
+<style>
+/* WANO COUNTRY colour: the colour behind the arc table */
+.sheet{background-color:#cc4125}
+
+/* Hover/tap tooltip. Tip: move this block into style.css */
+.tip{position:relative;cursor:help;border-bottom:2px dotted currentColor}
+.tip::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 10px);z-index:20;width:280px;padding:10px 14px;
+  background:var(--ink);color:#fff;font-weight:500;font-style:normal;font-size:.85rem;line-height:1.4;white-space:normal;
+  border:3px solid #f1c232;border-radius:14px;box-shadow:4px 4px 0 rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transform:translateY(-4px);transition:all .15s;pointer-events:none}
+.tip:hover::after,.tip:focus::after{opacity:1;visibility:visible;transform:none}
+td.name:hover,td.sub:hover{z-index:5}
+
+/* Small separate one-row table (Monsters) */
+.table-wrap.mini{max-width:760px;margin:48px auto 0 0;overflow:visible}
+.mini table{min-width:0}
+.mini td.name{position:static;min-width:0}
+.mini .tip::after{top:auto;bottom:calc(100% + 10px)}
+.mini th:first-child{border-top-left-radius:20px}.mini th:last-child{border-top-right-radius:20px}
+.mini td:first-child{border-bottom-left-radius:20px}.mini td:last-child{border-bottom-right-radius:20px}
+</style>
+</head>
+
+<body>
+<header>
+ <a class="header-logo" href="One Piece Saga Guide-Homepage.html" aria-label="OP Saga Guide, home">
+    <img src="OPSG Images/OPSAGAGUIDELOGO.png" alt="" class="header-logo-img">
+    <span class="fl-text"><b>OP Saga Guide</b><small>Chart your journey</small></span>
+  </a>
+ <nav>
+  <a href="One Piece Saga Guide-Homepage.html">Home</a>
+  <!-- SAGA HUB: 13 entries, shown in columns of 6 on desktop (6 + 6 + 1) -->
+  <div class="nav-drop"><a class="drop-toggle" href="saga-hub.html" aria-haspopup="true">Saga Hub</a>
+  <div class="drop-menu wide"><div class="drop-card cols">
+    <a href="saga-hub.html"><span class="drop-ico" aria-hidden="true">🗺️</span><span><b>★ Saga Hub</b><span class="d">All sagas, arcs, and specials in one place</span></span></a>
+    <a href="east-blue.html"><span class="drop-ico" aria-hidden="true">🏴‍☠️</span><span><b>1. East Blue</b><span class="d">The beginning of the journey</span></span></a>
+    <a href="arabasta.html"><span class="drop-ico" aria-hidden="true">🏜️</span><span><b>2. Arabasta</b><span class="d">What lies beneath the dunes?</span></span></a>
+    <a href="sky-island.html"><span class="drop-ico" aria-hidden="true">🌩️</span><span><b>3. Sky Island</b><span class="d">Adventure above the clouds</span></span></a>
+    <a href="water-7.html"><span class="drop-ico" aria-hidden="true">🌊</span><span><b>4. Water 7</b><span class="d">The city of water and shipwrights</span></span></a>
+    <a href="thriller-bark.html"><span class="drop-ico" aria-hidden="true">🎃</span><span><b>5. Thriller Bark</b><span class="d">Time for a thrilling experience</span></span></a>
+    <a href="marineford-war.html"><span class="drop-ico" aria-hidden="true">⚔️</span><span><b>6. Marineford War</b><span class="d">The epic battle for one's family</span></span></a>
+    <a href="fish-man-island.html"><span class="drop-ico" aria-hidden="true">🐠</span><span><b>7. Fish-Man Island</b><span class="d">An underwater kingdom of merfolk and fishmen</span></span></a>
+    <a href="dressrosa.html"><span class="drop-ico" aria-hidden="true">👑</span><span><b>8. Dressrosa</b><span class="d">The thread of fate for a play of passion</span></span></a>
+    <a href="wholecake-island.html"><span class="drop-ico" aria-hidden="true">🍰</span><span><b>9. Whole Cake Island</b><span class="d">Sweet and suger and everything vice</span></span></a>
+    <a href="wano-country.html"><span class="drop-ico" aria-hidden="true">🏯</span><span><b>10. Wano Country (Current Page)</b><span class="d">The isolated land of samurai, rōnin, and epic beasts</span></span></a>
+    <a href="egghead.html"><span class="drop-ico" aria-hidden="true">🧪</span><span><b>11. Egghead</b><span class="d">Pandemonium in the island of science and technology</span></span></a>
+    <a href="elbaph.html"><span class="drop-ico" aria-hidden="true">🌲</span><span><b>12. Elbaph</b><span class="d">The land of giants and fables</span></span></a>
+  </div></div></div>
+  <!-- OTHER FUN INFORMATION -->
+  <div class="nav-drop"><a class="drop-toggle" href="bounties.html" aria-haspopup="true">Other Fun Information</a>
+  <div class="drop-menu"><div class="drop-card">
+   <a href="bounties.html"><span class="drop-ico" aria-hidden="true">💰</span><span><b>Bounties</b><span class="d">Every known bounty as a wanted poster</span></span></a>
+   <a href="devil-fruits.html"><span class="drop-ico" aria-hidden="true">🍎</span><span><b>Devil Fruits</b><span class="d">Powers, types, and who ate them</span></span></a>
+   <a href="ships.html"><span class="drop-ico" aria-hidden="true">⛵</span><span><b>Ships</b><span class="d">The ships of One Piece</span></span></a>
+   <a href="weapons.html"><span class="drop-ico" aria-hidden="true">🗡️</span><span><b>Weapons</b><span class="d">Weapons, their specialties, and users</span></span></a>
+   <a href="sbs-volumes.html"><span class="drop-ico" aria-hidden="true">📝</span><span><b>SBS Volumes</b><span class="d">Which chapters each SBS volume holds</span></span></a>
+   <a href="fun-facts.html"><span class="drop-ico" aria-hidden="true">📜</span><span><b>Fun Facts</b><span class="d">Trivia and behind-the-scenes tidbits</span></span></a>
+  </div></div></div>
+  <!-- COMMUNITY -->
+  <div class="nav-drop"><a class="drop-toggle" href="fan-art-gallery.html" aria-haspopup="true">Community</a>
+  <div class="drop-menu"><div class="drop-card">
+   <a href="fan-art-gallery.html"><span class="drop-ico" aria-hidden="true">🎨</span><span><b>Fan Art Gallery</b><span class="d">Artwork made by you guys</span></span></a>
+   <a href="donation.html"><span class="drop-ico" aria-hidden="true">💛</span><span><b>Donation</b><span class="d">Support the site and help it grow</span></span></a>
+  </div></div></div>
+
+  <a href="about-me.html">About Me</a>
+ </nav>
+ <!-- YOUR PROFILE: clicking the icon opens the profile page, hovering (or tapping on a phone) opens the list -->
+ <div class="nav-drop profile-drop">
+  <a class="header-profile drop-toggle" href="your-profile.html" aria-haspopup="true" aria-label="Your Profile" title="Your Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <div class="drop-menu"><div class="drop-card">
+   <a href="your-profile.html"><span class="drop-ico" aria-hidden="true">👤</span><span><b>Your Profile</b><span class="d">Your page and saved progress</span></span></a>
+   <a href="notifications.html"><span class="drop-ico" aria-hidden="true">🔔</span><span><b>Notifications</b><span class="d">Updates and alerts for you</span></span></a>
+   <a href="profile-settings.html"><span class="drop-ico" aria-hidden="true">⚙️</span><span><b>Profile Settings</b><span class="d">Account and display preferences</span></span></a>
+  </div></div>
+ </div>
+</header>
+
+<!-- SECONDARY NAV (current page = Arabasta) 
+<div class="subnav">
+ <div class="subnav-bar">
+  <button class="subnav-toggle" id="subnavToggle" aria-label="Open saga menu" aria-expanded="false" aria-controls="subnavList">
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M9 8h6M9 12h6"/></svg>
+  </button>
+  <span class="subnav-title">Arabasta</span>
+  <button class="subnav-arrow" id="subnavPrev" aria-label="Scroll left">
+   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  </button>
+  <div class="subnav-list" id="subnavList" role="navigation" aria-label="Sagas">
+   <button class="subnav-close" id="subnavClose" aria-label="Close saga menu">✕</button>
+   <a href="saga-hub.html">Saga Hub</a>
+   <a href="east-blue.html">East Blue</a>
+   <a class="on" href="arabasta.html">Arabasta</a>
+   <a href="sky-island.html">Sky Island</a>
+   <a href="water-7.html">Water 7</a>
+   <a href="thriller-bark.html">Thriller Bark</a>
+   <a href="marineford-war.html">Marineford War</a>
+   <a href="fish-man-island.html">Fish-Man Island</a>
+   <a href="dressrosa.html">Dressrosa</a>
+   <a href="wholecake-island.html">Whole Cake Island</a>
+   <a href="wano-country.html">Wano Country</a>
+   <a href="egghead.html">Egghead</a>
+   <a href="elbaph.html">Elbaph</a>
+  </div>
+  <button class="subnav-arrow" id="subnavNext" aria-label="Scroll right">
+   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+ </div>
+ <div class="subnav-backdrop" id="subnavBackdrop"></div>
+</div>-->
+
+<!-- TITLE + IMAGE FRAME -->
+<section class="saga-head">
+ <h1>Wano Country</h1>
+ <div class="stats">
+  <span class="stat">Chapters <b>909–1057</b></span>
+  <span class="stat">Toei Episodes <b>890–1085</b></span>
+  <span class="stat">Toei Filler <b>7.3%</b></span>
+  <span class="stat">Manga Runtime <b>2018–2022</b></span>
+ </div>
+ <figure class="saga-frame">
+  <div class="shot" role="img" aria-label="Wano Country, the land of samurai" style="--img:url('/home/fahim/Desktop/flutter_projects/OP-Saga Guide/OPSG Images/Wanoo.jpg')"></div>
+  <figcaption>Cherry blossoms fall, blades clash, the beast soars, and the curtain of prophecy closes</figcaption>
+ </figure>
+</section>
+
+<!-- YOUR JOURNEY THROUGH THIS SAGA (filled in by progress.js from the "My Progress" menu).
+     Copy this whole section to every new saga page that comes later (between the picture and the arc table) and change the data-* values:
+       data-saga = the saga's name
+       data-ch / data-ep / data-wit = "first-last"   ("1126-latest" = up to the newest one)
+       data-la = "S1E1-S2E1"                          ("S3E1-latest" works too)
+     Leave a value empty ("") when the saga is not out in that medium yet (WIT, for now). -->
+<section class="saga-prog" id="sagaProg" data-saga="Wano Country" data-ch="909–1057" data-ep="890–1085" data-wit="" data-la="">
+ <div class="sp-box">
+  <h3 data-f="title">📍 Your Journey Through Wano Country</h3>
+  <div class="sp-tiles">
+   <div class="sp-tile" data-m="manga"><b>—</b><small>Manga chapters</small><em></em></div>
+   <div class="sp-tile" data-m="toei"><b>—</b><small>Toei episodes</small><em></em></div>
+   <div class="sp-tile" data-m="wit"><b>—</b><small>WIT episodes</small><em></em></div>
+   <div class="sp-tile" data-m="live"><b>—</b><small>Live action</small><em></em></div>
+  </div>
+  <div class="sp-bar" data-f="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="How far you are through this saga" hidden><div class="sp-fill" data-f="fill"></div></div>
+  <div class="sp-meta"><span data-f="left"></span><span data-f="right"></span></div>
+  <p class="sp-note" data-f="note" role="status"></p>
+  <button class="sp-open" type="button" data-a="open">📍 Open My Progress</button>
+ </div>
+</section>
+
+<!-- RED LINE DIVIDER -->
+<div class="redline-divider" aria-hidden="true"></div>
+<!-- /RED LINE DIVIDER -->
+
+<!-- ARC TABLE -->
+<section class="sheet">
+ <h2 class="sec-title">Arcs, Specials &amp; Movies</h2>
+ <div class="legend" id="legend">
+  <button data-type="canon" data-filter="canon" aria-pressed="true"></button>
+  <button data-type="filler" data-filter="filler" aria-pressed="true"></button>
+  <button data-type="recap" data-filter="recap" aria-pressed="true"></button>
+  <button data-type="cover" data-filter="cover" aria-pressed="true"></button>
+  <button class="pin-toggle" id="pinToggle" aria-pressed="true">📌 Pin arc names</button>
+  <small style="background-color: var(--red); padding: 8px; margin: 5px; border: #141414 solid 2px; border-radius: 15px;"> Tap a label to show or hide that type</small>
+ </div>
+ <div class="table-wrap">
+  <table>
+   <!-- HIDDEN COLUMNS (not available for this saga yet): "Anime (WiT)" and "Live Action".
+        To restore a column, do these 3 steps:
+        1) in the header row, remove the comment markers around its commented header cell
+        2) in every row, remove the comment markers around its commented cell and put the real value in it
+           (WiT sits right after the Toei cell, Live Action sits right after the Volumes cell)
+        3) in the total row at the bottom, do the same for its commented cell
+        Note: rows with a merged cell (Heroines) have no WiT comment. When restoring WiT, add 1 to that cell's colspan. -->
+   <thead style="font-size: 20px;"><tr><th colspan="2">Arc / Special / Movie</th><th>Type</th><th>Anime Episodes (Toei)</th><!--<th>Anime Episodes (WiT)</th>--><th>Manga Chapters</th><th>Volumes</th><!--<th>Live Action</th>--><th>Opening</th></tr></thead>
+   <!-- HOW TO ADD ROWS
+        • Normal row ........ <td class="name" colspan="2"> ... and set data-type on the <tr>.
+        • Arc with parts .... wrap the rows in <tbody data-group>. The first row holds
+          <td class="group" rowspan="N">Arc name</td> and every row uses <td class="sub">. -->
+   <tbody data-group>
+    <tr data-type="canon"><td class="group" rowspan="3">Wano Country Act 1</td><td class="sub">Canon</td><td class="type"></td><td>890–894, 897–906, 908–916 (24)</td><!--<td>TBA</td>--><td>909–924 (16)</td><td>90–92 (3)</td><!--<td>TBA</td>--><td>Super Powers → OVER THE TOP</td></tr>
+    <tr data-type="filler"><td class="sub">Cidre Guild</td><td class="type"></td><td>895–896 (2)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>OVER THE TOP</td></tr>
+    <tr data-type="filler"><td class="sub">Anime 20th Anniversary Special</td><td class="type"></td><td>907 (1)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>OVER THE TOP</td></tr>
+   </tbody>
+   <tbody>
+    <tr data-type="canon"><td class="name" colspan="2" style="font-size: 16px;">Wano Country Act 2</td><td class="type"></td><td>917–958 (42)</td><!--<td>TBA</td>--><td>925–955 (31)</td><td>92–95 (4)</td><!--<td>TBA</td>--><td>OVER THE TOP → DREAMIN' ON</td></tr>
+    <tr data-type="filler"><td class="name" colspan="2">One Piece: Stampede</td><td class="type"></td><td>Movie</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>—</td></tr>
+   </tbody>
+   <tbody data-group>
+    <tr data-type="canon"><td class="group" rowspan="2">Wano Country Act 3</td><td class="sub">Canon</td><td class="type"></td><td>959–1028, 1031–1085 (125)</td><!--<td>TBA</td>--><td>956–1057 (102)</td><td>95–105 (11)</td><!--<td>TBA</td>--><td>DREAMIN' ON → We Are! (1000th Episode Special Version) → PAINT → Saikou Totatsuten</td></tr>
+    <tr data-type="filler"><td class="sub">Uta's Past</td><td class="type"></td><td>1029–1030 (2)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>—</td></tr>
+   </tbody>
+   <tbody>
+    <tr data-type="recap"><td class="name" colspan="2">Luffy-senpai Support Project! Barto's Secret Room!</td><td class="type"></td><td>Recap 5 (between Episode 1004 &amp; 1005)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>DREAMIN' ON</td></tr>
+    <tr data-type="recap"><td class="name" colspan="2">Zoro and Sanji-senpai Admiring Project! Barto's Secret Room 2!</td><td class="type"></td><td>Recap 6 (between Episode 1015 &amp; 1016)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>PAINT</td></tr>
+    <tr data-type="recap"><td class="name" colspan="2">A Comprehensive Anatomy! The Legend of Kouzuki Oden!</td><td class="type"></td><td>Recap 7 (between Episode 1022 &amp; 1023)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>PAINT</td></tr>
+    <tr data-type="recap"><td class="name" colspan="2">The Legendary Log! Red-Haired Shanks!</td><td class="type"></td><td>Recap 8 (between Episode 1030 &amp; 1031)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>PAINT</td></tr>
+    <tr data-type="filler"><td class="name" colspan="2">One Piece Film: Red</td><td class="type"></td><td>Movie</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>—</td></tr>
+    <tr data-type="recap"><td class="name" colspan="2">A Comprehensive Anatomy! Fierce Fight! The Five from the New Generation!</td><td class="type"></td><td>Recap 9 (between Episode 1035 &amp; 1036)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>PAINT</td></tr>
+    <tr data-type="recap"><td class="name" colspan="2">Great Fierce Battle Special! The Straw Hats vs. the Tobi Roppo</td><td class="type"></td><td>Recap 10 (between Episode 1045 &amp; 1046)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>PAINT</td></tr>
+    <tr data-type="recap"><td class="name" colspan="2">Great Fierce Battle Special! Zoro vs. an All-Star!</td><td class="type"></td><td>Recap 11 (between Episode 1061 &amp; 1062)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>PAINT</td></tr>
+    <tr data-type="recap"><td class="name" colspan="2">Great Fierce Battle Special! Alliance Counterattack vs. Big Mom</td><td class="type"></td><td>Recap 12 (between Episode 1065 &amp; 1066)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>PAINT</td></tr>
+    <tr data-type="recap"><td class="name" colspan="2">Luffy-senpai Support Project! Barto's Secret Room 3!</td><td class="type"></td><td>Recap 13 (between Episode 1073 &amp; 1074)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>PAINT</td></tr>
+    <tr data-type="recap"><td class="name" colspan="2">Luffy-senpai Support Project! Barto's Secret Room 4!</td><td class="type"></td><td>Recap 14 (between Episode 1078 &amp; 1079)</td><!--<td>TBA</td>--><td>—</td><td>—</td><!--<td>—</td>--><td>Saikou Totatsuten</td></tr>
+    <tr data-type="cover"><td class="name" colspan="2">Oni Child Yamato's Golden Harvest Surrogate Pilgrimage</td><td class="type"></td><td>—</td><!--<td>TBA</td>--><td>1109–1162 (44)</td><td>109–113 (5)</td><!--<td>—</td>--><td>—</td></tr>
+    <tr data-type="filler"><td class="name" colspan="2">One Piece Heroines Volume 1</td><td class="type"></td><td colspan="3">Spin-Off Light Novel (4 Chapters + 1 Tankoban Special Extra)</td><!--<td>—</td>--><td>—</td></tr>
+   </tbody>
+   <tfoot style="font-size: 20px;"><tr><td colspan="2">Total · 3 (2 Movies)</td><td></td><td>206 (191 Canon)</td><!--<td>TBA</td>--><td>149</td><td>16</td><!--<td>TBA</td>--><td>6</td></tr></tfoot>
+  </table>
+ </div>
+
+
+ <!-- SEPARATE ONE-ROW TABLE: canon by Oda's confirmation, but outside the main continuity, so it stays out of the arc table -->
+ <div class="table-wrap mini">
+  <table>
+   <thead style="font-size: 20px;"><tr><th>Related One-Shot</th><th>Anime</th><th>Manga</th></tr></thead>
+   <tbody>
+    <tr style="--t-bg:#fff;--t-ink:#141414"><td class="name"><span class="tip" tabindex="0" data-tip="A separate one-shot manga about the samurai Ryuma by Oda. It was confirmed to be canon to One Piece in SBS 47, but it is not part of the main continuity, so it is listed apart from the arc table.">➜ Monsters ⓘ</span></td><td>—</td><td>One Chapter (46 pages)</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <!-- PREVIOUS / NEXT SAGA BOXES -->
+ <div class="saga-pager" role="navigation" aria-label="Previous and next saga">
+  <a class="pager-link prev" href="wholecake-island.html"><span class="arr" aria-hidden="true">←</span><span><small>Previous Saga</small><strong>Whole Cake Island</strong></span></a>
+  <a class="pager-link next" href="egghead.html"><span class="arr" aria-hidden="true">→</span><span><small>Next Saga</small><strong>Egghead</strong></span></a>
+ </div>
+</section>
+
+<!-- RED LINE DIVIDER -->
+<div class="redline-divider" aria-hidden="true"></div>
+<!-- /RED LINE DIVIDER -->
+
+<!-- KEY POINTS / INSPIRATIONS / FUN FACTS -->
+<section class="insights">
+ <div class="info-grid">
+  <div class="info"><h3>Key Plot Points</h3><ol><li>Introduction of SWORDS.</li><li>Termination of the Warlord System.</li><li>Mention of the God Valley Incident, Rocks D. Xebec, and Nika.</li><li>The Gomu Gomu no Mi's true identity is revealed.</li><li>Jinbe rendezvous with the crew.</li><li>The spy among the Red Scabbards is revealed.</li><li>Luffy unlocks Gear Fifth, Zoro unlocks Conqueror's Haki and gets Enma (replacing Shusui), Sanji unlocks his genetic abilities (Ifrit Jambe), Zeus merges with Nami's Clima-Tact, and Robin uses Demonio Robin.</li><li>The Straw Hats (along with the Heart and Kid Pirates) get the Road Poneglyph from Wano.</li><li>Buggy and Luffy are declared the new Emperors of the Sea (replacing Big Mom and Kaido).</li><li>Foundation of the Cross Guild.</li><li>Death of Nefertari Cobra.</li></ol></div>
+  <div class="info"><h3>Inspirations</h3><ol><li>Wano is inspired by the Edo period of feudal Japan (1603–1868 AD).</li><li>The raid on Onigashima is possibly inspired by the legend of Momotarō (Peach Boy). The island itself could have been based on Megijima Island in Japan.</li><li>While the Beast Pirates have a 'Demons and Beasts from Hell' vibe, they also have a prehistoric theme.</li></ol></div>
+  <div class="info"><h3>Other Fun Facts</h3><ol><li>Oden's death (boiled alive) could have been inspired by the death of Ishikawa Goemon in the 16th century.</li><li>Oda used 'be-ben' instead of 'do-don' as the onomatopoeia when introducing something in Wano. It's the sound effect of a shamisen.</li><li>Hyogoro is the shortest adult male human in the series so far.</li><li>Orochi's favorite food is Yashiori no Sake, a drink that ended the life of Yamata no Orochi from the legend.</li><li>The family crest of the Kozuki family is a heron, which in Japan symbolizes determination and the patience to wait until the right moment to strike enemies.</li><li>Yamato is inspired by Oscar François de Jarjayes from the shojo manga <i>The Rose of Versailles</i>.</li></ol></div>
+ </div>
+</section>
+
+<!-- RED LINE DIVIDER -->
+<div class="redline-divider" aria-hidden="true"></div>
+<!-- /RED LINE DIVIDER -->
+
+<!-- OPENINGS / ENDINGS / RECOMMENDED: add a thumbnail with style="--img:url('...')" and a real href -->
+<section class="explore">
+ <h2 class="sec-title">Explore The Soundtrack</h2>
+ <h3 class="group-title">🎵 Openings</h3>
+ <div class="media-grid">
+   <a class="media-card" href="https://youtu.be/PwVT67T5Xt4?si=ahfHPR5H8js5cxVv"><div class="thumb"></div><div class="meta"><h4>OVER THE TOP</h4><span class="eps">Episodes 892–934 (43), plus 978 and 1078 (Instrumental Version)</span></div></a>
+   <a class="media-card" href="https://youtu.be/hBi9wavp2w4?si=CeDgPRWWTfxcQ0fJ"><div class="thumb"></div><div class="meta"><h4>DREAMIN' ON</h4><span class="eps">Episodes 935–999, 1001–1004 (69)</span></div></a>
+   <a class="media-card" href="https://youtu.be/0OdExTY2D8M?si=PSKn0sg-96-f6GrE"><div class="thumb"></div><div class="meta"><h4>We Are! –1000th Episode Special Version–</h4><span class="eps">Episode 1000 (1)</span></div></a>
+   <a class="media-card" href="https://youtu.be/VrbQJrrgDfo?si=dra69pxLmKTnm0Yj"><div class="thumb"></div><div class="meta"><h4>PAINT</h4><span class="eps">Episodes 1005–1027, 1031–1073 (66)</span></div></a>
+   <a class="media-card" href="https://youtu.be/yu-0eh9jdZg?si=poljh0SRAROYCbZC"><div class="thumb"></div><div class="meta"><h4>Saikou Totatsuten</h4><span class="eps">Episodes 1074–1088 (15)</span></div></a>
+ </div>
+ <h3 class="group-title">🎵 Endings</h3>
+ <div class="media-grid">
+   <a class="media-card" href="https://youtu.be/stXbvYGvrxA?si=d77KS1_C4fjUv3wz"><div class="thumb"></div><div class="meta"><h4>Raise</h4><span class="eps">Episodes 1071–1088 (18)</span></div></a>
+ </div>
+ <h3 class="group-title">🎵 Recommended to Watch</h3>
+ <div class="media-grid">
+   <a class="media-card" href="https://youtu.be/x5Prd-CQNnk?si=c5DonAcCcR5JMf61"><div class="thumb"></div><div class="meta"><h4>Hungry Days x One Piece x Bump of Chicken</h4><span class="eps">Collab between the One Piece anime (Toei) and Nissin Cup Noodle</span></div></a>
+ </div>
+</section>
+
+<!-- RED LINE DIVIDER -->
+<div class="redline-divider" aria-hidden="true"></div>
+<!-- /RED LINE DIVIDER -->
+
+<footer>
+ <!-- LOG POSE LOGO -->
+ <a class="footer-logo" href="One Piece Saga Guide-Homepage.html" aria-label="OP Saga Guide, home">
+    <img src="OPSG Images/OPSAGAGUIDELOGO.png" alt="">
+    <span class="fl-text"><b>OP Saga Guide</b><small>Chart your journey</small></span>
+  </a>
+
+ <div class="footer-info">
+  <a href="mailto:info@opsagaguide.com">info@opsagaguide.com</a>
+  <p>© 2026 Opsagaguide</p>
+ </div>
+
+ <!-- SOCIAL ICONS -->
+ <div class="social">
+  <a href="https://www.facebook.com/share/1DksRM8byt/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="20" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="22" fill="currentColor">f</text></svg></a>
+  <a href="https://www.instagram.com/fahim_abdullah_sikdar?xtok=YXlzMGM2NWV5MXU0" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17" cy="7" r="1.3" fill="currentColor"/></svg></a>
+  <a href="https://medium.com/@The_Adventurer" target="_blank" rel="noopener noreferrer" aria-label="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="20" fill="currentColor">M</text></svg></a>
+  <a href="https://x.com/FahimAb23721485" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>
+  <a href="https://www.linkedin.com/in/fahim-abdullah-450b26363" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="16" fill="currentColor">in</text></svg></a>
+  <a href="https://simkl.com/7035675/" target="_blank" rel="noopener noreferrer" aria-label="Simkl"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="20" fill="currentColor">S</text></svg></a>
+ </div>
+
+ <!-- DISCLAIMER -->
+ <p class="disclaimer">One Piece and all its associated characters and imagery are copyright Eiichiro Oda / Shueisha / Toei Animation. This site is a non-commercial fan project. I am not affiliated with the aforementioned entities.</p>
+</footer>
+
+<script src="saga-nav.js"></script>
+<script>
+/* legend buttons show/hide table rows by type */
+const legend=document.getElementById('legend');
+legend.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-filter]'); if(!b) return;
+  const on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on);
+  document.querySelectorAll('tbody tr[data-type="'+b.dataset.filter+'"]').forEach(r=>r.hidden=!on);
+  reflowGroups();
+});
+/* keep merged "group" cells correct: resize to the visible rows, hide when none are left */
+function reflowGroups(){
+  document.querySelectorAll('tbody[data-group]').forEach(g=>{
+    const cell=g.querySelector('td.group'); if(!cell) return;
+    const vis=[...g.rows].filter(r=>!r.hidden);
+    cell.hidden=!vis.length;
+    if(vis.length){ cell.rowSpan=vis.length; vis[0].prepend(cell); }
+  });
+}
+/* mobile: pin / unpin the arc-name column */
+const pin=document.getElementById('pinToggle'), tableWrap=document.querySelector('.table-wrap');
+pin.addEventListener('click',()=>{
+  const on=pin.getAttribute('aria-pressed')!=='true';
+  pin.setAttribute('aria-pressed',on);
+  tableWrap.classList.toggle('unpinned',!on);
+});
+</script>
+<script src="nav-drop.js"></script>
+<script src="progress.js"></script>
+<script src="soundtrack.js"></script>
+<script src="scroll-buttons.js"></script>
+</body>
+</html>

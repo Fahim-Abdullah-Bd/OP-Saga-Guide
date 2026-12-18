@@ -1,0 +1,286 @@
+/* =====================================================================
+   DEVIL FRUITS PAGE. Loads AFTER style.css, east-blue.css and bounties.css
+   (re-uses .saga-head, .stats, .legend, .tools, .search, .count, .empty, .intro-card, .keypoint, .kp).
+   Every class of the cards starts with "fc-" so nothing collides with the bounty posters.
+   ===================================================================== */
+:root{--orange:#ff6d01}   /* tip: also add this line to the :root of style.css */
+[hidden]{display:none!important}
+
+.fruit-head h1{font-size:clamp(2.4rem,8vw,5.2rem)}
+.fruit-zone{background-color:var(--orange);background-image:var(--noise);background-size:200px 200px}
+
+/* ---------- filter buttons (reuse the legend look) ---------- */
+[data-ft="paramecia"]{--t-bg:#93c47d;--t-ink:#141414;--t-label:"◉ Paramecia";--t-line:solid}
+[data-ft="zoan"]     {--t-bg:#f1c232;--t-ink:#141414;--t-label:"▲ Zoan";--t-line:dashed}
+[data-ft="logia"]    {--t-bg:#141414;--t-ink:#ffffff;--t-label:"■ Logia";--t-line:dotted}
+[data-ft="artificial"]{--t-bg:#a3122e;--t-ink:#ffffff;--t-label:"◆ Artificial";--t-line:solid}
+[data-ft="unknown"]  {--t-bg:#6b6b6b;--t-ink:#ffffff;--t-label:"? Unknown";--t-line:solid}
+[data-ft="unclassified"]{--t-bg:#0a1233;--t-ink:#ffd966;--t-label:"✦ Unclassified";--t-line:solid}
+[data-ft="awk"]      {--t-bg:#ffffff;--t-ink:#141414;--t-label:"★ Awakened";--t-line:double}
+[data-ft="notawk"]   {--t-bg:#d9d9d9;--t-ink:#141414;--t-label:"☆ Not awakened";--t-line:solid}
+
+/* the six type buttons: three on the first row, three on the second */
+#types .legend + .legend{margin-top:10px}
+
+/* ---------- search panel extras ---------- */
+.fc-btn{font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;padding:6px 16px;color:var(--ink);background:#f1c232;
+  border:3px solid var(--ink);border-radius:999px;transition:transform .15s,box-shadow .15s}
+.fc-btn:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.fc-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fc-btn.alt{background:#d8f3dc}
+.fc-btn.big{font-size:1rem;padding:10px 26px;box-shadow:4px 4px 0 var(--ink)}
+
+/* ---------- the black "My Progress" box (same look as the Elbaph countdown box) ---------- */
+.fc-prog{flex:1 1 100%;min-width:0;max-width:100%;box-sizing:border-box;padding:22px 24px;color:#fff;background:#141414;border:4px solid #f1c232;border-radius:28px;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+.fc-prog h3{margin-bottom:16px;font-size:clamp(1.2rem,3vw,1.7rem);color:#7ecbff}
+.fp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fp-tile{padding:10px 6px;text-align:center;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px}
+.fp-tile.prio{background:#f1c232}
+.fp-tile b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(1.5rem,5vw,2.6rem);line-height:1}
+.fp-tile small{display:block;margin-top:4px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.fp-tile em{display:block;min-height:1.2em;margin-top:2px;font-style:normal;font-size:.68rem;font-weight:700;color:#555}
+.fp-bar{margin-top:18px;height:34px;overflow:hidden;background:#2a2a2a;border:3px solid #f1c232;border-radius:999px}
+.fp-fill{height:100%;width:0;transition:width .6s ease;background:repeating-linear-gradient(45deg,#1d86d6 0 14px,#45b0ff 14px 28px)}
+.fp-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:10px;font-weight:700;font-size:.9rem}
+.fp-note{margin:12px 0 0;padding:8px 14px;color:var(--ink);background:#f1c232;border-radius:12px;font-weight:700}
+.fp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px}
+.fc-prog .fc-arc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fc-prog .fc-arc label{font-weight:700}
+.fc-prog select{box-sizing:border-box;min-width:0;max-width:100%;padding:8px 14px;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:3px solid #f1c232;border-radius:999px}
+.fc-prog select:focus-visible{outline:3px solid #7ecbff;outline-offset:2px}
+.fp-note,.fp-meta span,.fp-tile em,.fc-prog h3{overflow-wrap:anywhere}
+@media(max-width:700px){
+  .fruit-zone{padding-left:3%;padding-right:3%}
+  .fruit-zone .tools{padding:14px 12px}
+  .fc-prog{padding:16px 12px;border-width:3px;border-radius:22px;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+  .fc-prog h3{margin-bottom:12px;font-size:1.15rem}
+  .fp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fp-tile{padding:8px 4px;border-radius:14px}
+  .fp-tile b{font-size:1.6rem}
+  .fp-tile small{font-size:.66rem;letter-spacing:.06em}
+  .fp-bar{height:26px;margin-top:14px}
+  .fp-meta{flex-direction:column;gap:2px;font-size:.82rem}
+  .fp-note{font-size:.88rem}
+  .fp-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .fc-prog .fc-arc{flex-direction:column;align-items:stretch;gap:6px}
+  .fc-prog .fc-arc select{width:100%}
+  .fp-foot .fc-btn{align-self:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.fp-fill{transition:none}}
+
+/* ---------- story-part buttons ---------- */
+.fc-sections{max-width:1560px;margin:0 auto 26px}
+.fc-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:14px}
+.fc-sec-head h2{font-size:clamp(1.3rem,3vw,1.8rem);color:var(--ink)}
+.fc-sec-head p{margin:0;font-weight:700;font-size:.9rem;color:var(--ink)}
+.fc-sec-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.fc-sec-btn{display:block;min-width:0;padding:12px 16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
+  background:#fff7e0;border:4px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.fc-sec-btn b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.3rem;line-height:1.1}
+.fc-sec-btn span{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere}
+.fc-sec-btn small{display:block;margin-top:2px;font-size:.75rem;font-weight:500;opacity:.8}
+.fc-sec-btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:4px 7px 0 var(--ink)}
+.fc-sec-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fc-sec-btn[aria-pressed="true"]{background:#f1c232;transform:translateY(-3px);box-shadow:4px 7px 0 var(--ink),0 0 18px 4px rgba(255,255,255,.7)}
+.fc-sec-btn:disabled{opacity:.55;cursor:not-allowed;background:#e8dcc0}
+@media(max-width:700px){.fc-sec-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fc-sec-btn{padding:10px 12px;border-width:3px;border-radius:16px}.fc-sec-btn b{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.fc-sec-btn{transition:none}}
+
+/* ---------- how it works ---------- */
+.fc-help{max-width:1200px;margin:0 auto 40px;padding:24px 28px;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink)}
+.fc-help h2{display:inline-block;margin-bottom:16px;padding:4px 16px;font-size:1.4rem;background:#f1c232;border:3px solid var(--ink);border-radius:999px}
+.fc-help ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.fc-help li{font-size:.92rem}.fc-help b{font-family:Fraunces,Georgia,serif;font-size:1.05rem;display:block}
+
+/* ---------- card grid ---------- */
+.fc-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 30px;max-width:1560px;margin:0 auto}
+.fruit-zone .tools,.fruit-zone .fc-help,.fc-top{max-width:1560px}   /* panels as wide as the cards */
+.fc-top{margin:0 auto 26px;display:flex;justify-content:flex-end}
+.fc-more{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:44px}
+
+/* ---------- looks per type (variables) ---------- */
+.fcard{--frame:#ccc;--panel:#f2f2f2;--tx:#141414;--glow:rgba(255,255,255,.8);--pat:none;--ps:80px}
+.t-paramecia{--frame:#4caf50;--panel:#eaf8e4;--tx:#10300f;--glow:rgba(76,175,80,.9);--ps:70px;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Cpath d='M35 35a3 3 0 0 1 6 0a6 6 0 0 1-12 0a9 9 0 0 1 18 0a12 12 0 0 1-24 0a15 15 0 0 1 30 0' fill='none' stroke='%23146b1c' stroke-width='2.5' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E")}
+.t-zoan{--frame:#f6c91c;--panel:#fff8d6;--glow:rgba(255,214,0,.95);--ps:80px;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23141414' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M18 18a8 8 0 1 1 10 9'/%3E%3Cpath d='M56 14a7 7 0 1 0 8 10'/%3E%3Cpath d='M40 52a9 9 0 1 1-4 12'/%3E%3C/g%3E%3Cg fill='%23141414'%3E%3Ccircle cx='66' cy='56' r='3.5'/%3E%3Ccircle cx='10' cy='54' r='3'/%3E%3Ccircle cx='40' cy='28' r='2.5'/%3E%3C/g%3E%3C/svg%3E")}
+.t-ancient{--frame:#d4b595;--panel:#e6d3b6;--tx:#3a2a1a;--glow:rgba(160,110,60,.9);--ps:120px;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%237a5a38' stroke-width='3' stroke-linecap='round' opacity='.4'%3E%3Cpath d='M30 30a2 2 0 0 1 4 0a4 4 0 0 1-8 0a7 7 0 0 1 14 0a10 10 0 0 1-20 0'/%3E%3Cpath d='M66 88h38M74 88l-5-9M83 88l-4-10M92 88l-3-10M101 88l-2-9M74 88l-5 9M83 88l-4 10M92 88l-3 10M101 88l-2 9'/%3E%3C/g%3E%3C/svg%3E")}
+.t-mythical{--frame:#8a5a2b;--panel:#f3e3b8;--tx:#3b2612;--glow:rgba(214,150,40,.95);--ps:44px;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 4l18 18-18 18L4 22z' fill='none' stroke='%23e3b341' stroke-width='2' opacity='.6'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%23e3b341' opacity='.7'/%3E%3C/svg%3E")}
+.t-logia{--frame:#1b1b2a;--panel:#0f0f17;--tx:#f0f0f0;--glow:rgba(0,0,0,.95);--ps:90px;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cpath d='M0 20q11-14 22 0t23 0 22 0 23 0' fill='none' stroke='%23585878' stroke-width='2' opacity='.6'/%3E%3C/svg%3E")}
+.t-unknown{--frame:#7d7d7d;--panel:#e6e6e6;--tx:#1f1f1f;--glow:rgba(255,255,255,.85);--ps:64px;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg transform='translate(4 6) rotate(-14 6 10)'%3E%3Cpath d='M1 5a5.5 5.5 0 1 1 9 4.2c-2.2 1.6-3 2.4-3 5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.9'/%3E%3Ccircle cx='7' cy='19.5' r='2' fill='%23fff' opacity='.9'/%3E%3C/g%3E%3Cg transform='translate(38 34) rotate(12 6 10) scale(.85)'%3E%3Cpath d='M1 5a5.5 5.5 0 1 1 9 4.2c-2.2 1.6-3 2.4-3 5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.75'/%3E%3Ccircle cx='7' cy='19.5' r='2' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3C/svg%3E")}
+
+.t-artificial{--frame:#a3122e;--panel:#fbe3df;--tx:#3b0a14;--glow:rgba(230,30,70,.95);--ps:48px;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg stroke='%2358101c' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23f0883a'/%3E%3Ccircle cx='12' cy='12' r='4.800' fill='%23e8e17c'/%3E%3Ccircle cx='36' cy='36' r='8' fill='%23f0883a'/%3E%3Ccircle cx='36' cy='36' r='4.200' fill='%23e8e17c'/%3E%3C/g%3E%3C/svg%3E")}
+.t-unclassified{--frame:#050b24;--panel:#060d2b;--tx:#ffd966;--glow:rgba(60,120,255,.9);--ps:80px;--pat:none;
+  --starH:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='20' viewBox='0 0 34 20'%3E%3Cg fill='none' stroke='%235fe0d0' stroke-width='1.200' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='10' r='8'/%3E%3Cpath d='M17 3L21.110 15.660L10.340 7.840L23.660 7.840L12.890 15.660Z'/%3E%3C/g%3E%3C/svg%3E");
+  --starV:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='34' viewBox='0 0 20 34'%3E%3Cg transform='translate(-7 7)' fill='none' stroke='%235fe0d0' stroke-width='1.200' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='10' r='8'/%3E%3Cpath d='M17 3L21.110 15.660L10.340 7.840L23.660 7.840L12.890 15.660Z'/%3E%3C/g%3E%3C/svg%3E");
+  --flame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 80'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23030614'/%3E%3Cstop offset='.55' stop-color='%23081a55'/%3E%3Cstop offset='1' stop-color='%232a62e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 80C2 66 4 46 15 32C17 38 21 40 23 37C20 24 26 10 32 2C34 20 40 30 36 54C34 68 28 76 20 80Z' fill='url(%23g)' stroke='%234d86ff' stroke-width='.900' stroke-opacity='.7'/%3E%3C/svg%3E")}
+
+/* ---------- the card ---------- */
+.fcard{position:relative;perspective:1100px;height:600px;cursor:pointer;outline:none;transition:transform .2s ease}
+.fcard:nth-child(5n+1){--rot:-.7deg}.fcard:nth-child(5n+2){--rot:.5deg}.fcard:nth-child(5n+3){--rot:-.3deg}.fcard:nth-child(5n+4){--rot:.8deg}.fcard:nth-child(5n+5){--rot:-.5deg}
+.fcard:hover{transform:rotate(0) translateY(-8px);z-index:3}
+.fcard:focus-visible .fc-face{outline:4px solid #fff;outline-offset:4px}
+.fc-flip{height:100%;display:grid;grid-template-rows:minmax(0,1fr);transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.3,1)}
+.fcard.flipped .fc-flip{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;min-height:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;padding:14px;color:var(--tx);
+  background-color:var(--frame);background-image:var(--pat),var(--noise);background-size:var(--ps),150px;
+  border:4px solid var(--ink);border-radius:30px;box-shadow:6px 6px 0 var(--ink);transition:box-shadow .2s ease}
+.fc-back{transform:rotateY(180deg)}
+.fc-front,.fc-back{transition:visibility 0s linear .14s}      /* same "no show-through" trick as the bounty posters */
+.fc-back{visibility:hidden}.fcard.flipped .fc-front{visibility:hidden}.fcard.flipped .fc-back{visibility:visible}
+.fcard:hover .fc-face{box-shadow:6px 6px 0 var(--ink),0 0 28px 8px var(--glow)}
+.fcard.awk .fc-face{box-shadow:6px 6px 0 var(--ink),0 0 24px 6px rgba(241,194,50,.85);animation:fc-gold 2.8s ease-in-out infinite}
+.fcard.awk:hover .fc-face{box-shadow:6px 6px 0 var(--ink),0 0 36px 12px rgba(241,194,50,1);animation:none}
+@keyframes fc-gold{50%{box-shadow:6px 6px 0 var(--ink),0 0 36px 12px rgba(241,194,50,1)}}
+
+.fc-in{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px 14px 10px;background:var(--panel);border:3px solid var(--ink);border-radius:20px}
+.fc-name{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.1;text-align:center;text-wrap:balance;min-height:2.2em;display:grid;place-items:center}
+.fc-sub{margin:-6px 0 0;text-align:center;font-weight:700;opacity:.85}
+.fc-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc-slot{position:relative;margin:0;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#2b2118;border:3px solid var(--ink);border-radius:14px}
+.fc-slot img,.fc-slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc-slot[data-cap="Devil Fruit"] img,
+.fc-slot[data-cap="Devil Fruit"] video{object-position:center bottom}   /* tall fruit images: show the fruit, not the stem */
+.fc-slot figcaption{position:absolute;left:6px;bottom:6px;padding:1px 9px;font-size:.62rem;font-weight:700;color:#141414;background:#f1c232;border-radius:999px;pointer-events:none}
+.fc-q{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:4.2rem;line-height:1;color:#e9d9b6;opacity:.85}
+.fc-yt{display:grid;gap:2px;place-items:center;padding:8px;text-align:center;font-weight:800;color:#141414;text-decoration:none;background:#f1c232;width:100%;height:100%;align-content:center}
+.fc-yt small{font-size:.65rem;font-weight:500}
+.fc-scroll{flex:1;min-height:0;overflow-y:auto;padding-right:6px;scrollbar-width:thin}
+.fc-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.86rem;line-height:1.3}
+.fc-dl dt{font-weight:800}.fc-dl dd{margin:0;text-align:right}
+.fc-dl .h{grid-column:1/-1}.fc-dl .s{font-weight:400;padding-left:14px}
+.fc-chip{display:inline-block;padding:0 10px;font-weight:700;font-size:.78rem;white-space:nowrap;border:2px solid currentColor;border-radius:999px}
+.t-zoan .fc-chip,.t-ancient .fc-chip,.t-mythical .fc-chip,.t-unknown .fc-chip{border-style:dashed}.t-logia .fc-chip{border-style:dotted}
+.fc-spoiler{display:inline-block;padding:0 10px;font-weight:800;font-size:.78rem;color:#fff;background:#b3262c;border:2px dashed #fff;border-radius:999px}
+.fc-badge{display:inline-block;margin:12px 0 0;padding:3px 16px;font-weight:800;color:#141414;background:#f1c232;border:4px double var(--ink);border-radius:999px}
+.fc-scroll h4{margin:10px 0 4px;font-size:1.05rem}.fc-scroll h4:first-child{margin-top:0}
+.fc-scroll p{margin:0 0 8px;font-size:.92rem;line-height:1.45}
+.fc-flipbtn{display:none;align-self:center;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;color:#141414;background:#f1c232;border:3px solid var(--ink);border-radius:999px;padding:3px 18px}
+.fc-hint{margin:0;text-align:center;font-size:.72rem;font-weight:700;opacity:.7}
+@media(hover:none){.fc-flipbtn{display:block}.fc-hint{display:none}}
+
+/* five personalities (plus the Unknown one) */
+.t-ancient .fc-in{box-shadow:inset 0 0 0 3px rgba(0,0,0,.12),inset 0 0 36px rgba(90,60,30,.3);border-style:ridge;border-width:5px}
+.t-ancient .fc-name{letter-spacing:.04em}
+.t-mythical .fc-in{background:radial-gradient(ellipse at center,#f8ecc8 40%,#e8d199 85%,#c9a768);box-shadow:inset 0 0 0 4px #f3e3b8,inset 0 0 0 6px #b98a2f;border-color:#3b2612}
+.t-mythical .fc-name{font-style:italic}.t-mythical .fc-name::before{content:"❦ ";color:#b98a2f}.t-mythical .fc-name::after{content:" ❦";color:#b98a2f}
+.t-logia .fc-in{border-color:#6c6c92}
+.t-logia .fc-slot{background:#000;border-color:#6c6c92}.t-logia .fc-q{color:#6c6c92}
+.t-unknown .fc-in{box-shadow:inset 0 0 28px rgba(0,0,0,.12)}
+.t-unknown .fc-slot{background:#5c5c5c}.t-unknown .fc-q{color:#f2f2f2}
+.t-artificial .fc-in{background:
+  radial-gradient(circle at 97% 3%,rgba(232,225,124,.5) 0 8px,rgba(240,136,58,.45) 9px 20px,transparent 21px),
+  radial-gradient(circle at 3% 99%,rgba(232,225,124,.5) 0 7px,rgba(240,136,58,.45) 8px 17px,transparent 18px),
+  var(--panel)}
+.t-artificial .fc-chip{border-style:double;border-width:3px}
+.t-artificial .fc-slot{background:#3b0a14}.t-artificial .fc-q{color:#f0a89a}
+
+/* Unclassified: very dark blue, golden glowing text, star-in-circle border, dark flames around the card */
+.t-unclassified .fc-face{position:relative;padding:20px;background:linear-gradient(160deg,#0b1a4a,#03071a 70%);   /* no grain here: keeps the blue very dark */
+  text-shadow:0 0 6px rgba(255,200,70,.7),0 0 14px rgba(255,170,30,.4)}
+.t-unclassified .fc-face::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--starH),var(--starH),var(--starV),var(--starV);
+  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
+  background-position:0 0,0 100%,0 0,100% 0;
+  background-size:34px 20px,34px 20px,20px 34px,20px 34px}
+.t-unclassified .fc-in{border-color:#2c5aa8;background:radial-gradient(ellipse at 50% 0,#0c1a4d 0,#060d2b 70%);
+  box-shadow:inset 0 0 30px rgba(40,90,220,.25),0 0 12px rgba(60,120,255,.35)}
+.t-unclassified .fc-name{text-shadow:0 0 8px rgba(255,205,80,.95),0 0 20px rgba(255,170,30,.6);animation:imu-glow 3s ease-in-out infinite}
+@keyframes imu-glow{50%{text-shadow:0 0 12px rgba(255,215,100,1),0 0 30px rgba(255,180,40,.85)}}
+.t-unclassified .fc-badge,.t-unclassified .fc-flipbtn,.t-unclassified .fc-slot figcaption{text-shadow:none}
+.t-unclassified .fc-slot{background:#000;border-color:#2c5aa8}.t-unclassified .fc-q{color:#b08a2c}
+
+.fc-fire{position:absolute;inset:0;z-index:-1;pointer-events:none;--k:1}
+.fc-fire::after{content:"";position:absolute;inset:0;border-radius:34px;box-shadow:0 0 34px 8px rgba(40,90,220,.4);transition:box-shadow .4s ease}
+.fc-fire .fl{position:absolute;width:30px;height:56px;margin:-56px 0 0 -15px;transform-origin:50% 100%;
+  transform:rotate(var(--r)) scale(calc(var(--s) * var(--k)));transition:transform .45s cubic-bezier(.3,1.4,.5,1);
+  filter:drop-shadow(0 0 5px rgba(70,120,255,.8))}
+.fc-fire .fl b{display:block;width:100%;height:100%;background:var(--flame) center/100% 100% no-repeat;transform-origin:50% 100%;
+  animation:fl-flick var(--dur) ease-in-out var(--d) infinite alternate}
+@keyframes fl-flick{0%{transform:scale(.85,.88) skewX(-5deg)}50%{transform:scale(1.04,1.12) skewX(4deg)}100%{transform:scale(.92,.98) skewX(-2deg)}}
+/* hover / keyboard focus: the flames grow, burn faster and glow brighter */
+.fcard:is(:hover,:focus-visible) .fc-fire{--k:1.5}
+.fcard:is(:hover,:focus-visible) .fc-fire::after{box-shadow:0 0 70px 22px rgba(70,130,255,.8)}
+.fcard:is(:hover,:focus-visible) .fc-fire .fl{filter:drop-shadow(0 0 10px rgba(110,170,255,1)) brightness(1.35)}
+.fcard:is(:hover,:focus-visible) .fc-fire .fl b{animation-duration:calc(var(--dur) * .55)}
+@media(prefers-reduced-motion:reduce){.fc-fire .fl b,.t-unclassified .fc-name{animation:none}.fc-fire .fl,.fc-fire::after{transition:none}}
+
+@media(min-width:1500px){.fcard{height:640px}}
+@media(max-width:1280px){.fc-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.fc-board{grid-template-columns:minmax(0,380px);justify-content:center}.fcard{height:540px}.fc-help{padding:18px}}
+@media(prefers-reduced-motion:reduce){.fcard,.fc-flip,.fc-face,.fc-front,.fc-back{transition:none}.fcard.awk .fc-face{animation:none}}
+
+/* ---------- full-size viewer ---------- */
+.fc-slot img{cursor:zoom-in}
+.fc-zoom{position:absolute;top:6px;right:6px;z-index:2;width:30px;height:30px;display:grid;place-items:center;padding:0;font:inherit;font-weight:800;font-size:1rem;line-height:1;
+  color:#141414;background:#f1c232;border:2px solid var(--ink);border-radius:50%;cursor:zoom-in;opacity:.92;transition:transform .15s}
+.fc-zoom:hover,.fc-zoom:focus-visible{opacity:1;transform:scale(1.12);outline:none;box-shadow:0 0 0 3px #fff}
+.fc-lb{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(10,10,10,.85);animation:fc-fade .2s ease}
+.fc-lb-box{position:relative;max-width:min(96vw,1100px);max-height:94vh;display:flex;flex-direction:column;gap:10px;padding:14px;background:#f1c232;border:4px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink)}
+.fc-lb-media{min-height:0;display:grid;place-items:center;overflow:auto;background:#2b2118;border:3px solid var(--ink);border-radius:14px}
+.fc-lb-media img,.fc-lb-media video{display:block;max-width:100%;max-height:calc(94vh - 120px);width:auto;height:auto;object-fit:contain}
+.fc-lb-cap{margin:0;text-align:center;font-weight:700}
+.fc-lb-close{position:absolute;top:-18px;right:-18px;width:42px;height:42px;display:grid;place-items:center;padding:0;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;
+  color:#fff;background:var(--red);border:3px solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink)}
+.fc-lb-close:hover,.fc-lb-close:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes fc-fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.fc-lb{animation:none}.fc-zoom{transition:none}}
+
+/* =====================================================================
+   DEVIL FRUIT CARDS: little dots shown under a slot that has several images/GIFs
+   ===================================================================== */
+.fc-slot{position:relative}
+.fc-dots{position:absolute;left:0;right:0;top:6px;z-index:3;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.fc-dot{pointer-events:auto;position:relative;width:11px;height:11px;padding:0;cursor:pointer;
+  background:#fff;border:2px solid #141414;border-radius:50%;transition:transform .15s ease,background .15s ease}
+.fc-dot::after{content:"";position:absolute;inset:-8px}            /* bigger tap area on phones */
+.fc-dot:hover{transform:scale(1.25)}
+.fc-dot.on{background:#f1c232;transform:scale(1.2)}
+
+/* ---------- sticker on the back of the card (no frame, no box) ---------- */
+.fcard{--sticker:150px}                                           /* change this number to make every sticker bigger / smaller */
+.fc-sticker-row{display:flex;margin:18px 0 4px}                   /* the gap after the Key Notes */
+.fc-sticker-row.pos-left{justify-content:flex-start}
+.fc-sticker-row.pos-center{justify-content:center}
+.fc-sticker-row.pos-right{justify-content:flex-end}
+.fc-sticker{display:block;height:var(--sticker);width:auto;max-width:100%;object-fit:contain;
+  background:none;border:0;border-radius:0;box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+
+/* =====================================================================
+   DEVIL FRUITS: dropdown filters (Card Order, Type Filter, Awakening Filter)
+   PASTE THIS AT THE VERY END of devil-fruits.css.
+   After that you can delete the old rules it replaces:
+     the [data-ft="..."] lines (paramecia ... notawk)  and  #types .legend + .legend{...}
+   ===================================================================== */
+.fruit-zone .tools,.fruit-zone .fc-help{overflow:visible}
+.search .fc-dd{margin-left:10px;vertical-align:middle}
+.fc-fgroup{display:flex;flex-wrap:wrap;gap:12px}
+.fc-dd{position:relative;display:inline-block;max-width:100%}
+.fc-dd-btn{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 18px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;
+  color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;transition:transform .15s,box-shadow .15s,background .15s}
+.fc-dd-btn:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.fc-dd-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fc-dd-btn[aria-expanded="true"]{background:#f1c232}
+.fc-dd-btn .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-dd-btn .car{font-size:.8em}
+.fc-dd-menu{position:absolute;z-index:60;top:calc(100% + 8px);left:0;width:max-content;min-width:min(260px,86vw);max-width:min(340px,86vw);max-height:340px;overflow:auto;padding:10px;
+  background:#fffbe9;border:4px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);outline:none}
+.fc-dd.end .fc-dd-menu{left:auto;right:0}
+.fc-dd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 4px 6px;font-weight:800}
+.fc-dd-clear{font:inherit;font-weight:700;font-size:.78rem;cursor:pointer;padding:2px 12px;color:var(--ink);background:#f1c232;border:2px solid var(--ink);border-radius:999px}
+.fc-dd-note{margin:8px 6px 2px;font-size:.78rem;font-weight:700;opacity:.75}
+.fc-opt{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0;padding:6px 10px;font:inherit;font-weight:700;text-align:left;cursor:pointer;
+  color:var(--ink);background:transparent;border:0;border-radius:12px}
+.fc-opt:hover,.fc-opt:focus-within{background:#f6e3a1}
+.fc-opt input{flex:none;width:18px;height:18px;margin:0;accent-color:#b3262c}
+.fc-opt span{flex:1;min-width:0}
+.fc-opt em{flex:none;font-style:normal;font-size:.78rem;opacity:.7}
+.fc-opt .tick{flex:none;width:18px;text-align:center}
+.fc-opt[aria-checked="true"]{background:#f1c232}
+@media(max-width:700px){.fc-dd.end .fc-dd-menu{left:0;right:auto}.search .fc-dd{display:block;margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){.fc-dd-btn{transition:none}}

@@ -1,0 +1,151 @@
+/* =====================================================================
+   BOUNTIES PAGE (also uses east-blue.css for the title + stat chips + legend buttons)
+   ===================================================================== */
+[hidden]{display:none!important}
+.drawers{background-color:#3D3028;background-image:var(--noise);background-size:200px 200px}
+
+/* status toggles reuse the legend look */
+[data-state="active"] {--t-bg:#93c47d;--t-ink:#141414;--t-label:"✔ Active";--t-line:solid}
+[data-state="revoked"]{--t-bg:#e02600;--t-ink:#ffffff;--t-label:"✖ Revoked";--t-line:dashed}
+
+[data-state="marine"]{--t-bg:#3d85c6;--t-ink:#ffffff;--t-label:"⚓ Marine";--t-line:solid}
+[data-state="cg"]    {--t-bg:#141414;--t-ink:#f1c232;--t-label:"✦ Cross Guild";--t-line:dashed}
+
+/* ---------- intro ---------- */
+.intro-card{max-width:900px;margin:0 auto;padding:24px 28px;text-align:left;background:#fff;
+  border:4px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink)}
+.intro-card p{margin:0 0 10px}.intro-card p:last-child{margin:0}
+
+/* ---------- search + filters ---------- */
+.tools{max-width:1200px;margin:0 auto 40px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-start;
+  background:#fff7e0;border:4px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink)}
+.tools h3{margin-bottom:10px;font-size:1.2rem}
+.search{flex:1 1 340px}
+.search input,.search select{padding:9px 16px;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px}
+.search input{width:100%;max-width:520px}
+.search select{margin-left:8px}
+.search input:focus-visible,.search select:focus-visible{outline:3px solid #f1c232;outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.presets button{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:4px 12px;color:var(--ink);background:#f1c232;border:2px solid var(--ink);border-radius:999px;transition:transform .15s}
+.presets button:hover{transform:translateY(-2px)}
+.count{margin:10px 0 0;font-weight:700}
+.tools .legend{margin:0}
+.empty{margin:0;padding:40px 20px;text-align:center;font-weight:700;font-size:1.2rem;color:#fff}
+
+/* ---------- wanted posters (flip cards) ---------- */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 26px;max-width:1300px;margin:0 auto}
+.pcard{position:relative;perspective:1100px;transform:rotate(var(--rot,0deg));transition:transform .2s ease;outline:none}
+.pcard:nth-child(5n+1){--rot:-.8deg}.pcard:nth-child(5n+2){--rot:.6deg}.pcard:nth-child(5n+3){--rot:-.3deg}
+.pcard:nth-child(5n+4){--rot:.9deg}.pcard:nth-child(5n+5){--rot:-.5deg}
+.pcard:hover {transform: rotate(0) translateY(-8px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4); z-index: 3;}
+.pcard.flippable{cursor:pointer}
+.pcard:focus-visible .face{outline:4px solid #f1c232;outline-offset:4px}
+.pcard.revoked{filter:saturate(.55) sepia(.2)}              /* filter sits on the card, not on the 3D flip layer */
+
+/* the flip itself: front and back share one grid cell */
+.flip{display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.3,1)}
+.pcard.flipped .flip{transform:rotateY(180deg)}
+.face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+/* belt and braces: some browsers let children (images, badges) show through backface-visibility,
+   so the hidden side is also made invisible exactly when the card passes the 90-degree edge-on point */
+.front,.back{transition:visibility 0s linear .14s}
+.back{visibility:hidden}
+.pcard.flipped .front{visibility:hidden}
+.pcard.flipped .back{visibility:visible}
+
+.poster{--paper:#e9d9b6;--brown:#3a2817;position:relative;display:flex;flex-direction:column;padding:14px 16px 12px;color:var(--brown);text-align:center;
+  background-color:var(--paper);background-image:var(--noise);background-size:150px 150px;background-blend-mode:multiply;
+  border:4px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);transition:box-shadow .2s ease}
+.poster::before{content:"";position:absolute;inset:6px;border:2px solid var(--brown);pointer-events:none;opacity:.6}
+.pcard:hover .poster{box-shadow:8px 10px 0 var(--ink),0 0 26px 6px rgba(241,194,50,.7)}
+.p-wanted{margin:2px 0 8px;font-size:clamp(2.1rem,4.6vw,2.7rem);letter-spacing:.06em;line-height:1}
+.photo-wrap{position:relative}
+.p-photo{aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#2b2118;border:4px solid var(--brown)}
+.p-photo img{width:100%;height:100%;object-fit:cover}
+.p-photo .q{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(5rem,12vw,7rem);line-height:1;color:var(--paper);opacity:.85}
+.flip-hint{position:absolute;right:8px;bottom:8px;z-index:3;padding:2px 10px;font-size:.62rem;font-weight:700;letter-spacing:.04em;
+  color:var(--paper);background:var(--brown);border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none}
+.p-dead{margin:10px 0 2px;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.05rem;letter-spacing:.08em}
+.p-name{margin:0;min-height:2.3em;display:grid;place-items:center;font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.05;text-transform:uppercase;text-wrap:balance}
+.p-amount{margin:6px 0 2px;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(1.3rem,2.8vw,1.65rem)}
+.p-min{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:.52em;letter-spacing:.02em;vertical-align:middle;opacity:.85}   /* "at least" */
+.p-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto;padding-top:8px}
+.p-fine{margin:0;max-width:58%;text-align:left;font-size:.55rem;line-height:1.2;letter-spacing:.01em}
+.p-marine{margin:0;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.1rem;letter-spacing:.06em}
+
+/* revoked bounties */
+.revoked .p-photo img{filter:grayscale(.85)}
+.revoked .p-amount{text-decoration:line-through;text-decoration-thickness:3px}
+.stamp{position:absolute;top:50%;left:50%;z-index:2;padding:4px 18px;white-space:nowrap;pointer-events:none;
+  font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(1.6rem,3.4vw,2.1rem);letter-spacing:.12em;color:var(--red);
+  border:5px solid var(--red);border-radius:8px;background:rgba(255,248,230,.55);transform:translate(-50%,-50%) rotate(-18deg);opacity:.9}
+
+/* back of the poster */
+.back{justify-content:flex-start;text-align:center}
+.b-title{margin:6px 0 2px;font-size:1.5rem;letter-spacing:.05em}
+.b-name{margin:0 0 10px;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;text-wrap:balance}
+.b-list{margin:0;padding:0;list-style:none;text-align:left;overflow:hidden;background:rgba(255,255,255,.35);border:3px solid var(--brown);border-radius:12px}
+.b-list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 12px;border-bottom:2px solid var(--brown);font-size:.9rem}
+.b-list li:last-child{border-bottom:0}
+.b-list .cur{background:#f1c232;font-weight:700}
+.b-list b{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.05rem;text-align:right}
+.b-list small{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:.68rem;font-weight:700;opacity:.8}
+.b-note{margin:12px 0 0;font-size:.8rem;line-height:1.35}
+.b-hint{margin:auto 0 0;padding-top:12px;font-size:.75rem;font-weight:700;opacity:.8}
+
+/* ---------- CROSS GUILD "REWARD" posters ---------- */
+.cg .front,.cg .back{--paper:#d9cfb2;--brown:#1b1b1b}
+.cg .p-wanted{color:#b3262c;text-shadow:2px 2px 0 rgba(0,0,0,.22)}
+.cg .photo-wrap{padding:16px 0}
+.cg .photo-wrap::before,.cg .photo-wrap::after{content:"";position:absolute;left:-7%;right:-7%;top:50%;height:16px;margin-top:-8px;
+  background:linear-gradient(#fff 0 45%,#111 45%);border:2px solid #111;border-radius:8px}               /* crossed blades */
+.cg .photo-wrap::before{transform:rotate(30deg)}.cg .photo-wrap::after{transform:rotate(-30deg)}
+.cg .p-photo{position:relative;z-index:2;aspect-ratio:1/.8;border:5px solid #111;border-radius:50%/44%}
+.cg .flip-hint{z-index:4;bottom:20px}
+.p-rank{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.ico.crown{width:38px;height:27px}
+.ico.star{font-size:1.6rem;line-height:1;color:#e3b341;-webkit-text-stroke:1px #6b4e00}
+.cg .p-name{font-size:clamp(1.4rem,3vw,1.8rem)}
+
+/* ---------- BROOK's unique poster ---------- */
+.brook .front{--paper:#111;--brown:#fff;color:#fff;border-color:#4a2e1c;
+  background-color:#111;background-image:radial-gradient(ellipse 62% 28% at 50% 33%,#111 0 98%,transparent 100%),linear-gradient(#5f8c85 0 30%,#111 30%);background-blend-mode:normal;
+  box-shadow:inset 0 0 0 11px #6b4226,inset 0 0 0 13px #3b2412,6px 6px 0 var(--ink)}
+.brook .front::before{display:none}
+.brook .p-wanted{color:#fff;font-size:clamp(2.3rem,5vw,3rem);-webkit-text-stroke:2px #111;paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.brook .p-photo{background:transparent;border:0}
+.brook .p-photo .q{color:#fff}
+.brook .p-dead{color:#f26d5f;font-size:1.3rem}
+.brook .p-dead small{font-size:.6em;vertical-align:.25em}
+.brook .p-name{color:#e7675a;text-shadow:3px 3px 0 #111,-1px -1px 0 #111;font-size:clamp(1.6rem,3.4vw,2.1rem)}
+.brook .p-amount{color:#fff;letter-spacing:.06em}
+.brook .p-marine{color:#fff}
+.brook .p-fine{color:#bbb}
+.brook .flip-hint{color:#111;background:#f1c232}
+.brook .back{--paper:#1a1a1a;--brown:#fff;color:#fff;border-color:#4a2e1c;background-image:none;background-color:#1a1a1a;
+  box-shadow:inset 0 0 0 11px #6b4226,6px 6px 0 var(--ink)}
+.brook .back::before{display:none}
+.brook .b-list{background:rgba(255,255,255,.08)}
+.brook .b-list .cur{color:#111}
+
+@media(prefers-reduced-motion:reduce){.pcard,.flip,.poster,.front,.back{transition:none}}
+
+/* ---------- key point card ---------- */
+.keypoint{background:var(--pink)}
+.kp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start;max-width:1200px;margin:0 auto}
+.kp{padding:26px;background:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink)}
+.kp h3{display:inline-block;margin-bottom:14px;padding:4px 14px;font-size:1.2rem;background:#f1c232;border:3px solid var(--ink);border-radius:999px}
+.kp p{margin:0 0 12px}
+.rank-list{margin:0;padding:0;list-style:none;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.rank-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:9px 14px;border-bottom:2px solid var(--ink);background:#fff}
+.rank-list li:nth-child(even){background:#fff3d6}
+.rank-list li:last-child{border-bottom:0}
+.rank-list b{font-weight:700}.rank-list .sym{opacity:.8}
+.rank-list .amt{font-family:Fraunces,Georgia,serif;font-weight:800}
+
+@media(max-width:640px){
+  .tools{padding:16px}
+  .board{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 16px}
+  .search select{margin:8px 0 0}
+}

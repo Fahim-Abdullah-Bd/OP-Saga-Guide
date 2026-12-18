@@ -1,0 +1,229 @@
+/* =====================================================================
+   WEAPONS PAGE. Loads AFTER style.css, east-blue.css and bounties.css
+   (re-uses .saga-head, .stats, .tools, .search, .count, .empty, .intro-card, .keypoint, .kp).
+   Every class of this page starts with "wp-" so nothing collides with the other pages.
+   ===================================================================== */
+[hidden]{display:none!important}
+
+/* ---------- castle wall (its own SVG: stone blocks, mortar, cracks and grain; NOT the noise texture) ---------- */
+:root{--stone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='240'%3E%3Cdefs%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.1 0 0 0 0 0.11 1.3 0 0 0 -0.45'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='480' height='240' fill='%231b2d2f'/%3E%3Crect x='2' y='2' width='96' height='56' rx='7' fill='%23456466'/%3E%3Cpath d='M9 4.5H91' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M9 56.5H91' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='102' y='2' width='136' height='56' rx='7' fill='%234d6e6a'/%3E%3Cpath d='M109 4.5H231' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M109 56.5H231' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='242' y='2' width='86' height='56' rx='7' fill='%2358797a'/%3E%3Cpath d='M249 4.5H321' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M249 56.5H321' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='332' y='2' width='146' height='56' rx='7' fill='%234d6e6a'/%3E%3Cpath d='M339 4.5H471' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M339 56.5H471' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='2' y='62' width='136' height='56' rx='7' fill='%234d6e6a'/%3E%3Cpath d='M9 64.5H131' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M9 116.5H131' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='142' y='62' width='86' height='56' rx='7' fill='%23456466'/%3E%3Cpath d='M149 64.5H221' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M149 116.5H221' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='232' y='62' width='146' height='56' rx='7' fill='%23456466'/%3E%3Cpath d='M239 64.5H371' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M239 116.5H371' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='382' y='62' width='96' height='56' rx='7' fill='%2358797a'/%3E%3Cpath d='M389 64.5H471' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M389 116.5H471' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='2' y='122' width='86' height='56' rx='7' fill='%234d6e6a'/%3E%3Cpath d='M9 124.5H81' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M9 176.5H81' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='92' y='122' width='146' height='56' rx='7' fill='%2358797a'/%3E%3Cpath d='M99 124.5H231' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M99 176.5H231' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='242' y='122' width='96' height='56' rx='7' fill='%233f5d5f'/%3E%3Cpath d='M249 124.5H331' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M249 176.5H331' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='342' y='122' width='136' height='56' rx='7' fill='%233f5d5f'/%3E%3Cpath d='M349 124.5H471' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M349 176.5H471' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='2' y='182' width='146' height='56' rx='7' fill='%234d6e6a'/%3E%3Cpath d='M9 184.5H141' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M9 236.5H141' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='152' y='182' width='96' height='56' rx='7' fill='%2358797a'/%3E%3Cpath d='M159 184.5H241' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M159 236.5H241' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='252' y='182' width='136' height='56' rx='7' fill='%23456466'/%3E%3Cpath d='M259 184.5H381' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M259 236.5H381' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Crect x='392' y='182' width='86' height='56' rx='7' fill='%233a5557'/%3E%3Cpath d='M399 184.5H471' stroke='%239cc2bd' stroke-width='1.6' opacity='.3' stroke-linecap='round'/%3E%3Cpath d='M399 236.5H471' stroke='%230c1a1b' stroke-width='2' opacity='.45' stroke-linecap='round'/%3E%3Cpath d='M60 14l7 9-4 8M310 74l-8 10 5 9M180 133l9 7-3 11M400 196l-7 8 4 9' fill='none' stroke='%2314272a' stroke-width='1.4' opacity='.7'/%3E%3Crect width='480' height='240' filter='url(%23s)'/%3E%3C/svg%3E")}
+.wp-head h1{font-size:clamp(2.4rem,8vw,5.2rem)}
+.wp-zone{background-color:#2a4244;background-image:var(--stone);background-size:480px 240px;box-shadow:inset 0 0 160px rgba(3,12,14,.7)}
+.wp-zone .tools,.wp-zone .wp-help{max-width:1560px;overflow:visible}
+
+/* ---------- buttons ---------- */
+.wp-btn{font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;padding:6px 16px;color:var(--ink,#141414);background:#f1c232;
+  border:3px solid var(--ink,#141414);border-radius:999px;transition:transform .15s,box-shadow .15s}
+.wp-btn:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.wp-btn:focus-visible{outline:3px solid var(--ink,#141414);outline-offset:2px}
+.wp-btn.alt{background:#d8f3dc}
+.wp-btn.big{font-size:1rem;padding:10px 26px;box-shadow:4px 4px 0 var(--ink,#141414)}
+
+/* ---------- dropdowns: Card Order, Type Filter, Faction Filter ---------- */
+.search .wp-dd{margin-left:10px;vertical-align:middle}
+.wp-fgroup{display:flex;flex-wrap:wrap;gap:12px}
+.wp-dd{position:relative;display:inline-block;max-width:100%}
+.wp-dd-btn{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 18px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;
+  color:var(--ink,#141414);background:#fff;border:3px solid var(--ink,#141414);border-radius:999px;transition:transform .15s,box-shadow .15s,background .15s}
+.wp-dd-btn:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.wp-dd-btn:focus-visible{outline:3px solid var(--ink,#141414);outline-offset:2px}
+.wp-dd-btn[aria-expanded="true"]{background:#f1c232}
+.wp-dd-btn .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wp-dd-btn .car{font-size:.8em}
+.wp-dd-menu{position:absolute;z-index:60;top:calc(100% + 8px);left:0;width:max-content;min-width:min(260px,86vw);max-width:min(340px,86vw);max-height:340px;overflow:auto;padding:10px;
+  background:#fffbe9;border:4px solid var(--ink,#141414);border-radius:18px;box-shadow:5px 5px 0 var(--ink,#141414);outline:none}
+.wp-dd.end .wp-dd-menu{left:auto;right:0}
+.wp-dd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 4px 6px;font-weight:800}
+.wp-dd-clear{font:inherit;font-weight:700;font-size:.78rem;cursor:pointer;padding:2px 12px;color:var(--ink,#141414);background:#f1c232;border:2px solid var(--ink,#141414);border-radius:999px}
+.wp-dd-note{margin:8px 6px 2px;font-size:.78rem;font-weight:700;opacity:.75}
+.wp-opt{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0;padding:6px 10px;font:inherit;font-weight:700;text-align:left;cursor:pointer;
+  color:var(--ink,#141414);background:transparent;border:0;border-radius:12px}
+.wp-opt:hover,.wp-opt:focus-within{background:#f6e3a1}
+.wp-opt input{flex:none;width:18px;height:18px;margin:0;accent-color:#b3262c}
+.wp-opt span{flex:1;min-width:0}
+.wp-opt em{flex:none;font-style:normal;font-size:.78rem;opacity:.7}
+.wp-opt .tick{flex:none;width:18px;text-align:center}
+.wp-opt[aria-checked="true"]{background:#f1c232}
+@media(max-width:700px){.wp-dd.end .wp-dd-menu{left:0;right:auto}.search .wp-dd{display:block;margin:10px 0 0}}
+
+/* ---------- the black "My Progress" box (same look as the Devil Fruit page) ---------- */
+.wp-prog{flex:1 1 100%;min-width:0;max-width:100%;box-sizing:border-box;padding:22px 24px;color:#fff;background:#141414;border:4px solid #f1c232;border-radius:28px;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+.wp-prog h3{margin-bottom:16px;font-size:clamp(1.2rem,3vw,1.7rem);color:#7ecbff}
+.wp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wp-tile{padding:10px 6px;text-align:center;color:var(--ink,#141414);background:#fff;border:3px solid var(--ink,#141414);border-radius:16px}
+.wp-tile.prio{background:#f1c232}
+.wp-tile b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(1.5rem,5vw,2.6rem);line-height:1}
+.wp-tile small{display:block;margin-top:4px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.wp-tile em{display:block;min-height:1.2em;margin-top:2px;font-style:normal;font-size:.68rem;font-weight:700;color:#555}
+.wp-bar{margin-top:18px;height:34px;overflow:hidden;background:#2a2a2a;border:3px solid #f1c232;border-radius:999px}
+.wp-fill{height:100%;width:0;transition:width .6s ease;background:repeating-linear-gradient(45deg,#1d86d6 0 14px,#45b0ff 14px 28px)}
+.wp-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:10px;font-weight:700;font-size:.9rem}
+.wp-note{margin:12px 0 0;padding:8px 14px;color:var(--ink,#141414);background:#f1c232;border-radius:12px;font-weight:700}
+.wp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px}
+.wp-prog .wp-arc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wp-prog .wp-arc label{font-weight:700}
+.wp-prog select{box-sizing:border-box;min-width:0;max-width:100%;padding:8px 14px;font:inherit;font-weight:700;color:var(--ink,#141414);background:#fff;border:3px solid #f1c232;border-radius:999px}
+.wp-prog select:focus-visible{outline:3px solid #7ecbff;outline-offset:2px}
+.wp-note,.wp-meta span,.wp-tile em,.wp-prog h3{overflow-wrap:anywhere}
+@media(max-width:700px){
+  .wp-zone{padding-left:3%;padding-right:3%}
+  .wp-zone .tools{padding:14px 12px}
+  .wp-prog{padding:16px 12px;border-width:3px;border-radius:22px;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+  .wp-prog h3{margin-bottom:12px;font-size:1.15rem}
+  .wp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .wp-tile{padding:8px 4px;border-radius:14px}
+  .wp-tile b{font-size:1.6rem}
+  .wp-tile small{font-size:.66rem;letter-spacing:.06em}
+  .wp-bar{height:26px;margin-top:14px}
+  .wp-meta{flex-direction:column;gap:2px;font-size:.82rem}
+  .wp-note{font-size:.88rem}
+  .wp-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .wp-prog .wp-arc{flex-direction:column;align-items:stretch;gap:6px}
+  .wp-prog .wp-arc select{width:100%}
+  .wp-foot .wp-btn{align-self:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.wp-fill{transition:none}}
+
+/* ---------- how it works ---------- */
+.wp-help{margin:0 auto 40px;padding:24px 28px;background:#fff;border:4px solid var(--ink,#141414);border-radius:24px;box-shadow:6px 6px 0 var(--ink,#141414)}
+.wp-help h2{display:inline-block;margin-bottom:16px;padding:4px 16px;font-size:1.4rem;background:#f1c232;border:3px solid var(--ink,#141414);border-radius:999px}
+.wp-help ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.wp-help li{font-size:.92rem}.wp-help b{font-family:Fraunces,Georgia,serif;font-size:1.05rem;display:block}
+
+
+/* ---------- the Type tree and the Category groups inside the dropdowns ---------- */
+.wp-zone .wp-dd-menu{max-width:min(440px,88vw);max-height:420px}
+.wp-trow{display:flex;align-items:center;gap:4px;padding-left:calc(var(--d,0) * 20px)}
+.wp-trow .wp-opt{flex:1;min-width:0}
+.wp-car{flex:none;width:26px;height:26px;display:grid;place-items:center;padding:0;font:inherit;font-size:.62rem;line-height:1;cursor:pointer;
+  color:var(--ink,#141414);background:#f1c232;border:2px solid var(--ink,#141414);border-radius:8px}
+.wp-car:hover{background:#fff}
+.wp-car:focus-visible{outline:3px solid var(--ink,#141414);outline-offset:2px}
+.wp-car-sp{flex:none;width:26px}
+.wp-grp{margin:10px 0 2px;padding-top:8px;border-top:2px dotted rgba(20,20,20,.3)}
+.wp-grp b{display:block;margin:0 8px 2px;font-family:Fraunces,Georgia,serif;font-size:1.05rem}
+.wp-dd-head + .wp-grp{margin-top:2px;border-top:0;padding-top:0}
+
+/* ---------- card grid: 3 in a row ---------- */
+.wp-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 34px;max-width:1560px;margin:0 auto;padding-top:14px}
+.wp-more{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:44px}
+
+/* ---------- the card ----------
+   The colours come from the weapon's TYPE (set by weapons.js / WEAPON_CONFIG.types) as variables:
+   --c1 main colour, --c2 second colour (inner ring + title ribbon), --tc title colour, --g glow (r,g,b), --pat + --ps border pattern + its tile size */
+.wp-card{--c1:#a8a8a8;--c2:#151515;--tc:#fff;--g:220,220,220;--pat:none;--ps:auto;
+  position:relative;height:680px;transition:transform .2s ease}
+.wp-card:is(:hover,:focus-within){transform:translateY(-6px)}
+.wp-face{position:relative;height:100%;display:flex;padding:17px;color:#141414;
+  background-color:var(--c1);background-image:var(--pat);background-size:var(--ps);
+  border:4px solid var(--ink,#141414);border-radius:30px;
+  box-shadow:inset 0 0 0 5px var(--c2),6px 6px 0 var(--ink,#141414),0 0 22px 4px rgba(var(--g),.6);transition:box-shadow .25s ease}
+.wp-card:is(:hover,:focus-within) .wp-face{box-shadow:inset 0 0 0 5px var(--c2),6px 6px 0 var(--ink,#141414),0 0 40px 12px rgba(var(--g),.95)}
+.wp-in{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px}
+.wp-title{margin:0 0 0 38px;min-height:3.1em;display:grid;place-items:center;padding:6px 14px 6px 30px;
+  font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(1.1rem,1.8vw,1.45rem);line-height:1.1;text-align:center;text-wrap:balance;overflow-wrap:anywhere;
+  color:var(--tc);background:var(--c2);border:3px solid var(--ink,#141414);border-radius:16px;box-shadow:2px 3px 0 rgba(0,0,0,.35)}
+.wp-sub{display:block;margin-top:3px;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:.72em;letter-spacing:.04em;opacity:.92}
+
+/* wax seal on the upper-left corner */
+.wp-seal{position:absolute;left:-17px;top:-17px;z-index:3;width:78px;height:78px;pointer-events:none;filter:drop-shadow(2px 4px 2px rgba(0,0,0,.55))}
+.wp-seal svg{display:block;width:100%;height:100%}
+
+/* everything under the title: one black glossy panel with glowing golden text; it scrolls, images included */
+.wp-panel{position:relative;flex:1;min-width:0;min-height:0;display:flex;overflow:hidden;color:#ffd24d;
+  background:linear-gradient(155deg,#2c2c31 0,#0c0c0e 34%,#000 100%);border:3px solid var(--ink,#141414);border-radius:22px;
+  box-shadow:inset 0 0 24px rgba(255,200,70,.14)}
+.wp-panel::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(125deg,rgba(255,255,255,.17) 0,rgba(255,255,255,.05) 24%,transparent 38%)}
+.wp-scroll{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding:14px 12px 16px 14px;
+  scrollbar-width:thin;scrollbar-color:#b8902a #111}
+.wp-scroll:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+
+/* the two large image boxes (weapon, user) */
+.wp-slot{position:relative;flex:none;margin:0;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:#1b1b1d;border:3px solid var(--ink,#141414);border-radius:16px}
+.wp-slot img,.wp-slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wp-slot[data-cap="Weapon"] img,.wp-slot[data-cap="Weapon"] video{object-fit:contain}   /* long weapons: show the whole weapon, not a crop */
+.wp-slot img{cursor:zoom-in}
+
+.wp-slot figcaption{position:absolute;left:6px;bottom:6px;padding:1px 9px;font-size:.62rem;font-weight:700;color:#141414;background:#f1c232;border-radius:999px;pointer-events:none}
+.wp-q{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:3.4rem;line-height:1;color:#e9d9b6;opacity:.85}
+.wp-yt{display:grid;gap:2px;place-items:center;align-content:center;width:100%;height:100%;padding:8px;text-align:center;font-weight:800;color:#141414;text-decoration:none;background:#f1c232}
+.wp-yt small{font-size:.65rem;font-weight:500}
+.wp-zoom{position:absolute;top:6px;right:6px;z-index:2;width:28px;height:28px;display:grid;place-items:center;padding:0;font:inherit;font-weight:800;font-size:.95rem;line-height:1;
+  color:#141414;background:#f1c232;border:2px solid var(--ink,#141414);border-radius:50%;cursor:zoom-in;opacity:.92;transition:transform .15s}
+.wp-zoom:hover,.wp-zoom:focus-visible{opacity:1;transform:scale(1.12);outline:none;box-shadow:0 0 0 3px #fff}
+
+/* little dots on a slot that holds several images / GIFs */
+.wp-dots{position:absolute;left:0;right:0;top:6px;z-index:3;display:flex;justify-content:center;gap:6px;padding:0 34px;pointer-events:none}
+.wp-dot{pointer-events:auto;position:relative;width:11px;height:11px;padding:0;cursor:pointer;background:#fff;border:2px solid #141414;border-radius:50%;transition:transform .15s ease,background .15s ease}
+.wp-dot::after{content:"";position:absolute;inset:-8px}
+.wp-dot:hover{transform:scale(1.25)}
+.wp-dot.on{background:#f1c232;transform:scale(1.2)}
+
+/* details */
+.wp-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:.86rem;line-height:1.3;
+  text-shadow:0 0 6px rgba(255,200,70,.6),0 0 14px rgba(255,170,30,.3)}
+.wp-dl dt{font-weight:800;color:#ffe48f}
+.wp-dl dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.wp-dl .h{grid-column:1/-1}
+.wp-dl dd.h{text-align:left}
+.wp-dl dd.h p{margin:0 0 7px;font-size:.88rem;line-height:1.4}
+.wp-dl .s{font-weight:400;padding-left:14px}
+.wp-tl{list-style:none;margin:0 0 4px;padding:0}
+.wp-tl li{padding-left:calc(var(--d,0) * 14px)}
+.wp-br{opacity:.7}
+.wp-chip{display:inline-block;margin:0 0 3px 4px;padding:0 10px;font-weight:700;font-size:.78rem;border:2px solid currentColor;border-radius:999px}
+.wp-spoiler{display:inline-block;padding:0 10px;font-weight:800;font-size:.78rem;color:#fff;text-shadow:none;background:#b3262c;border:2px dashed #fff;border-radius:999px}
+.st-active{color:#9dffb0}
+.st-upgraded{color:#f1ed06}
+.st-inactive,.st-stored{color:#9fd3ff}
+.st-partly{color:#ffb870}
+.st-destroyed{color:#ff9a8c}
+.st-unknown{color:#d8d8d8}
+
+
+/* ---------- full-size viewer ---------- */
+.wp-lb{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(10,10,10,.85);animation:wp-fade .2s ease}
+.wp-lb-box{position:relative;max-width:min(96vw,1100px);max-height:94vh;display:flex;flex-direction:column;gap:10px;padding:14px;background:#f1c232;border:4px solid var(--ink,#141414);border-radius:24px;box-shadow:8px 8px 0 var(--ink,#141414)}
+.wp-lb-media{min-height:0;display:grid;place-items:center;overflow:auto;background:#2b2118;border:3px solid var(--ink,#141414);border-radius:14px}
+.wp-lb-media img,.wp-lb-media video{display:block;max-width:100%;max-height:calc(94vh - 120px);width:auto;height:auto;object-fit:contain}
+.wp-lb-cap{margin:0;text-align:center;font-weight:700}
+.wp-lb-close{position:absolute;top:-18px;right:-18px;width:42px;height:42px;display:grid;place-items:center;padding:0;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;
+  color:#fff;background:var(--red,#e02600);border:3px solid var(--ink,#141414);border-radius:50%;box-shadow:3px 3px 0 var(--ink,#141414)}
+.wp-lb-close:hover,.wp-lb-close:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes wp-fade{from{opacity:0}}
+
+@media(min-width:1500px){.wp-card{height:720px}}
+@media(max-width:1280px){.wp-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.wp-board{grid-template-columns:minmax(0,430px);justify-content:center}.wp-card{height:640px}.wp-help{padding:18px}.wp-title{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.wp-card,.wp-face,.wp-dd-btn,.wp-btn,.wp-zoom{transition:none}.wp-lb{animation:none}}
+
+/* =====================================================================
+   LEGENDARY WEAPONS
+   Any card whose category group is "Legendary ..." (for example the category "Legendary Weapons--Founding Weapons")
+   gets the class "wp-legend" from weapons.js. The type colours stay; two things are added on top:
+     1) the inner border ring becomes a multi-colored band that flows around the card all the time
+     2) black lightning keeps flashing across the title ribbon
+   ===================================================================== */
+@property --wp-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+.wp-legend .wp-face::after{content:"";position:absolute;inset:0;z-index:2;padding:5px;border-radius:26px;pointer-events:none;
+  background:conic-gradient(from var(--wp-angle),#ff3d6e,#ff9d3b,#ffe94d,#52ffa0,#3ccbff,#8f6bff,#ff4fd8,#ff3d6e);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:wp-flow 6s linear infinite}
+@keyframes wp-flow{to{--wp-angle:360deg}}
+
+.wp-legend .wp-title{position:relative;overflow:hidden}
+.wp-legend .wp-title>span{position:relative;z-index:1}
+.wp-legend .wp-title::before,.wp-legend .wp-title::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-repeat:no-repeat;background-size:100% 100%;opacity:.3}
+.wp-legend .wp-title::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64' preserveAspectRatio='none'%3E%3Cpath d='M70 0L58 20L74 26L54 46L64 50L48 64' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='5.5' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M205 0L192 17L208 23L188 43L198 47L184 64' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='5.5' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M338 0L326 16L341 22L324 42L333 46L320 64' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='5.5' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M70 0L58 20L74 26L54 46L64 50L48 64' fill='none' stroke='%23050505' stroke-width='2.6' stroke-linejoin='miter' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M205 0L192 17L208 23L188 43L198 47L184 64' fill='none' stroke='%23050505' stroke-width='2.6' stroke-linejoin='miter' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M338 0L326 16L341 22L324 42L333 46L320 64' fill='none' stroke='%23050505' stroke-width='2.6' stroke-linejoin='miter' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");animation:wp-zap-a 3.4s linear infinite}
+.wp-legend .wp-title::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64' preserveAspectRatio='none'%3E%3Cpath d='M128 0L116 18L132 24L112 44L122 48L106 64' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='5.5' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M276 0L264 16L279 22L260 42L270 46L256 64' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='5.5' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M30 0L20 14L33 20L18 38L27 42L14 64' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='5.5' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M128 0L116 18L132 24L112 44L122 48L106 64' fill='none' stroke='%23050505' stroke-width='2.6' stroke-linejoin='miter' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M276 0L264 16L279 22L260 42L270 46L256 64' fill='none' stroke='%23050505' stroke-width='2.6' stroke-linejoin='miter' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M30 0L20 14L33 20L18 38L27 42L14 64' fill='none' stroke='%23050505' stroke-width='2.6' stroke-linejoin='miter' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");animation:wp-zap-b 4.7s linear 1.1s infinite}
+@keyframes wp-zap-a{0%,52%,58%,100%{opacity:.3}54%{opacity:1}55%{opacity:.2}56%{opacity:1}57%{opacity:.45}}
+@keyframes wp-zap-b{0%,31%,37%,100%{opacity:.3}32%{opacity:1}33%{opacity:.2}34.500%{opacity:1}36%{opacity:.45}}
+
+@media(prefers-reduced-motion:reduce){
+  .wp-legend .wp-face::after{animation:none}
+  .wp-legend .wp-title::before,.wp-legend .wp-title::after{animation:none;opacity:.55}
+}
