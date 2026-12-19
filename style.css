@@ -62,7 +62,7 @@ nav a:hover,nav a.on{text-decoration:none; background-color: #d4a311; color: #ff
 /* ===== HERO ===== */
 .hero {margin: 4% 4%; min-height: 680px; padding: 60px 6%; border-radius: 36px; border: 2px solid var(--ink);
   display: flex; align-items: center; justify-content: flex-start; text-align: left;
-  --hero-img: url('/home/fahim/Desktop/flutter_projects/OP-Saga Guide/OPSG Images/hero-images/anime-one-piece-facebook-cover.jpg');
+  --hero-img: url('OPSG Images/hero-images/anime-one-piece-facebook-cover.jpg');
   background-image: var(--hero-img); background-size: cover; background-position: center; background-repeat: no-repeat;}
 .hero > div {width: fit-content; max-width: 640px; padding: 26px 30px 28px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 250, 240, 0.84) 48%, rgba(255, 244, 218, 0.88) 100%);
