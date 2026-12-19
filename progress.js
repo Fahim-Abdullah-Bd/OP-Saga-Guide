@@ -381,6 +381,9 @@
 
 /* =====================================================================
    hero-progress.js  -  the homepage hero picture follows the visitor's progress.
+   Add ONE line on the homepage, right AFTER progress.js:
+        <script src="progress.js"></script>
+        <script src="hero-progress.js"></script>
    - Spoiler Safety OFF (or nothing entered yet)  ->  the normal picture from style.css
    - Spoiler Safety ON                            ->  the picture of the story stage the visitor has reached
                                                       (in the medium they prioritise in My Progress)
@@ -389,7 +392,7 @@
 (function () {
   const hero = document.querySelector('.hero'), P = window.OPSG_PROGRESS;
   if (!hero || !P) return;
-
+ 
   /* ---------- THE PICTURES ----------
      List the stages IN STORY ORDER. The last stage the visitor has reached wins.
        { saga: 'arabasta', img: '...' }                       a whole saga (its start points come from progress.js)
@@ -398,52 +401,52 @@
      A stage with no img is skipped (the stage before it keeps its picture). Paths are relative to the page, like your other images. */
   const STAGES = [
     // East Blue Saga
-    { name: 'Romance Dawn',           ch: 1,    epi: 1,    la: [1, 1],  img: 'OPSG Images/hero-images/East-Blue.jpg' },
-    { name: 'Orange Town',            ch: 8,    epi: 4,    la: [1, 2],  img: 'OPSG Images/hero-images/Orange-Town.webp' },
-    { name: 'Syrup Village',          ch: 22,   epi: 9,    la: [1, 3],  img: 'OPSG Images/hero-images/Syrup-village.jpg' },
-    { name: 'Baratie',                ch: 42,   epi: 19,   la: [1, 5],  img: 'OPSG Images/hero-images/Baratie.webp' },
-    { name: 'Arlong Park',            ch: 69,   epi: 31,   la: [1, 7],  img: 'OPSG Images/hero-images/Cocoyasi-Village.webp' },
-    { name: 'Loguetown',              ch: 96,   epi: 45,   la: [2, 1],  img: 'OPSG Images/hero-images/Loguetown.jpg' },
+    { name: 'Romance Dawn',           ch: 1,    ep: 1,    la: [1, 1],  img: 'OPSG Images/hero-images/East-Blue.jpg' },
+    { name: 'Orange Town',            ch: 8,    ep: 4,    la: [1, 2],  img: 'OPSG Images/hero-images/Orange-Town.webp' },
+    { name: 'Syrup Village',          ch: 22,   ep: 9,    la: [1, 3],  img: 'OPSG Images/hero-images/Syrup-village.jpg' },
+    { name: 'Baratie',                ch: 42,   ep: 19,   la: [1, 5],  img: 'OPSG Images/hero-images/Baratie.webp' },
+    { name: 'Arlong Park',            ch: 69,   ep: 31,   la: [1, 7],  img: 'OPSG Images/hero-images/Cocoyasi-Village.webp' },
+    { name: 'Loguetown',              ch: 96,   ep: 45,   la: [2, 1],  img: 'OPSG Images/hero-images/Loguetown.jpg' },
     // Arabasta Saga
-    { name: 'Reverse Mountain',       ch: 101,  epi: 61,   la: [2, 2],  img: 'OPSG Images/hero-images/Reverse-Mountain.avif' },
-    { name: 'Whisky Peak',            ch: 106,  epi: 64,   la: [2, 3],  img: 'OPSG Images/hero-images/Whiskey-Peak.png' },
-    { name: 'Little Garden',          ch: 115,  epi: 70,   la: [2, 4],  img: 'OPSG Images/hero-images/Little-Garden.jpg' },
-    { name: 'Drum Island',            ch: 130,  epi: 78,   la: [2, 6],  img: 'OPSG Images/hero-images/Kureha-sleigh.jpg' },
-    { name: 'Arabasta',               ch: 155,  epi: 92,                img: 'OPSG Images/hero-images/Arabasta Saga Card.jpeg' },
+    { name: 'Reverse Mountain',       ch: 101,  ep: 61,   la: [2, 2],  img: 'OPSG Images/hero-images/Reverse-Mountain.avif' },
+    { name: 'Whisky Peak',            ch: 106,  ep: 64,   la: [2, 3],  img: 'OPSG Images/hero-images/Whiskey-Peak.png' },
+    { name: 'Little Garden',          ch: 115,  ep: 70,   la: [2, 4],  img: 'OPSG Images/hero-images/Little-Garden.jpg' },
+    { name: 'Drum Island',            ch: 130,  ep: 78,   la: [2, 6],  img: 'OPSG Images/hero-images/Kureha-sleigh.jpg' },
+    { name: 'Arabasta',               ch: 155,  ep: 92,                img: 'OPSG Images/hero-images/Arabasta Saga Card.jpeg' },
     // Sky Island (Skypiea) Saga
-    { name: 'Jaya',                   ch: 218,  epi: 144,               img: 'OPSG Images/hero-images/Jaya.webp' },
-    { name: 'Skypiea',                ch: 237,  epi: 153,               img: 'OPSG Images/hero-images/Shandora-ruins.jpg' },
+    { name: 'Jaya',                   ch: 218,  ep: 144,               img: 'OPSG Images/hero-images/Jaya.webp' },
+    { name: 'Skypiea',                ch: 237,  ep: 153,               img: 'OPSG Images/hero-images/Shandora-ruins.jpg' },
     // Water 7 Saga
-    { name: 'Long Ring Long Land',    ch: 303,  epi: 207,               img: 'OPSG Images/hero-images/Long_Ring_Long_Land.webp' },
-    { name: 'Water 7',                ch: 322,  epi: 229,               img: 'OPSG Images/hero-images/Water-7.jpg' },
-    { name: 'Enies Lobby',            ch: 375,  epi: 264,               img: 'OPSG Images/hero-images/Enies-Lobby.jpg' },
-    { name: 'Post Enies Lobby',       ch: 431,  epi: 313,               img: 'OPSG Images/hero-images/Post-Enies-Lobby.webp' },
+    { name: 'Long Ring Long Land',    ch: 303,  ep: 207,               img: 'OPSG Images/hero-images/Long_Ring_Long_Land.webp' },
+    { name: 'Water 7',                ch: 322,  ep: 229,               img: 'OPSG Images/hero-images/Water-7.jpg' },
+    { name: 'Enies Lobby',            ch: 375,  ep: 264,               img: 'OPSG Images/hero-images/Enies-Lobby.jpg' },
+    { name: 'Post Enies Lobby',       ch: 431,  ep: 313,               img: 'OPSG Images/hero-images/Post-Enies-Lobby.webp' },
     // Thriller Bark Saga
-    { name: 'Thriller Bark',          ch: 442,  epi: 337,               img: 'OPSG Images/hero-images/Thriller-Bark-Graveyard.jpg' },
+    { name: 'Thriller Bark',          ch: 442,  ep: 337,               img: 'OPSG Images/hero-images/Thriller-Bark-Graveyard.jpg' },
     // Marineford War Saga
-    { name: 'Sabaody Archipelago',    ch: 490,  epi: 385,               img: 'OPSG Images/hero-images/Sabaody-Archipelago.jpg' },
-    { name: 'Amazon Lily',            ch: 514,  epi: 408,               img: 'OPSG Images/hero-images/Amazon-Lily.webp' },
-    { name: 'Impel Down',             ch: 525,  epi: 422,               img: 'OPSG Images/hero-images/Impel-Down.webp' },
-    { name: 'Marineford',             ch: 550,  epi: 459,               img: 'OPSG Images/hero-images/Marineford-War.webp' },
-    { name: 'Post War',               ch: 581,  epi: 490,               img: 'OPSG Images/hero-images/ASL.jpg' },
+    { name: 'Sabaody Archipelago',    ch: 490,  ep: 385,               img: 'OPSG Images/hero-images/Sabaody-Archipelago.jpg' },
+    { name: 'Amazon Lily',            ch: 514,  ep: 408,               img: 'OPSG Images/hero-images/Amazon-Lily.webp' },
+    { name: 'Impel Down',             ch: 525,  ep: 422,               img: 'OPSG Images/hero-images/Impel-Down.webp' },
+    { name: 'Marineford',             ch: 550,  ep: 459,               img: 'OPSG Images/hero-images/Marineford-War.webp' },
+    { name: 'Post War',               ch: 581,  ep: 490,               img: 'OPSG Images/hero-images/ASL.jpg' },
     // Fish-Man Island Saga
-    { name: 'Return to Sabaody',      ch: 598,  epi: 517,               img: 'OPSG Images/hero-images/Sabaody-Archipelago2.jpg' },
-    { name: 'Fish-Man Island',        ch: 603,  epi: 523,               img: 'OPSG Images/hero-images/Ryugu-Kingdom.webp' },
+    { name: 'Return to Sabaody',      ch: 598,  ep: 517,               img: 'OPSG Images/hero-images/Sabaody-Archipelago2.jpg' },
+    { name: 'Fish-Man Island',        ch: 603,  ep: 523,               img: 'OPSG Images/hero-images/Ryugu-Kingdom.webp' },
     // Dressrosa Saga
-    { name: 'Punk Hazard',            ch: 654,  epi: 579,               img: 'OPSG Images/hero-images/Punk-Hazards.webp' },
-    { name: 'Dressrosa',              ch: 700,  epi: 629,               img: 'OPSG Images/hero-images/Dressrosa.jpg' },
+    { name: 'Punk Hazard',            ch: 654,  ep: 579,               img: 'OPSG Images/hero-images/Punk-Hazards.webp' },
+    { name: 'Dressrosa',              ch: 700,  ep: 629,               img: 'OPSG Images/hero-images/Dressrosa.jpg' },
     // Whole Cake Island Saga
-    { name: 'Zou',                    ch: 802,  epi: 751,               img: 'OPSG Images/hero-images/Zou.jpg' },
-    { name: 'Whole Cake Island',      ch: 825,  epi: 783,               img: 'OPSG Images/hero-images/Wholecake-Island.webp' },
-    { name: 'Reverie',                ch: 903,  epi: 878,               img: 'OPSG Images/hero-images/Empty-Throne.jpg' },
+    { name: 'Zou',                    ch: 802,  ep: 751,               img: 'OPSG Images/hero-images/Zou.jpg' },
+    { name: 'Whole Cake Island',      ch: 825,  ep: 783,               img: 'OPSG Images/hero-images/Wholecake-Island.webp' },
+    { name: 'Reverie',                ch: 903,  ep: 878,               img: 'OPSG Images/hero-images/Empty-Throne.jpg' },
     // Wano Country Saga
-    { name: 'Wano Country Act 1',     ch: 909,  epi: 890,               img: 'OPSG Images/hero-images/Kuri.webp' },
-    { name: 'Wano Country Act 2',     ch: 925,  epi: 917,               img: 'OPSG Images/hero-images/Udon.webp' },
-    { name: 'Wano Country Act 3',     ch: 956,  epi: 959,               img: 'OPSG Images/hero-images/Onigashima.jpg' },
+    { name: 'Wano Country Act 1',     ch: 909,  ep: 890,               img: 'OPSG Images/hero-images/Kuri.webp' },
+    { name: 'Wano Country Act 2',     ch: 925,  ep: 917,               img: 'OPSG Images/hero-images/Udon.webp' },
+    { name: 'Wano Country Act 3',     ch: 956,  ep: 959,               img: 'OPSG Images/hero-images/Onigashima.jpg' },
     // Egghead Saga
-    { name: 'Egghead',                ch: 1058, epi: 1086,              img: 'OPSG Images/hero-images/Egghead.webp' },
+    { name: 'Egghead',                ch: 1058, ep: 1086,              img: 'OPSG Images/hero-images/Egghead.webp' },
     // Elbaph Saga
-    { name: 'Warland Kingdom',        ch: 1126, epi: 1156,              img: 'OPSG Images/hero-images/Walrus-School.webp' },
+    { name: 'Warland Kingdom',        ch: 1126, ep: 1156,              img: 'OPSG Images/hero-images/Walrus-School.webp' },
     { name: 'God Valley Incident',    ch: 1152,                         img: 'OPSG Images/hero-images/God-Valley.png' },
     { name: 'Warland Kingdom Part 2', ch: 1171,                         img: 'OPSG Images/hero-images/Abyss.webp' },
     { name: 'Esperia Kingdom',        ch: 1183,                         img: 'OPSG Images/hero-images/Esperia.jpg' },
@@ -451,19 +454,24 @@
     /* arcs: put them between the sagas, for example
        { name: 'Baratie', ch: 43, ep: 19, img: 'OPSG Images/hero/baratie.jpg' },   (after the East Blue line, before Arabasta) */
   ];
-
+ 
   const bySlug = {}; (P.sagas || []).forEach(s => { bySlug[s.slug] = s; });
+  const cmpLA = (a, b) => a[0] - b[0] || a[1] - b[1];
+  function reached(st, s) {                                      // has the visitor reached this stage, in the medium they prioritise?
+    const start = st.saga ? bySlug[st.saga] : st; if (!start) return false;
+    if (s.prio === 'toei' && start.ep != null) return start.ep <= (s.ep || 0);
+    if (s.prio === 'wit' && start.wit != null) return start.wit <= (s.wit || 0);
+    if (s.prio === 'live' && Array.isArray(start.la)) return cmpLA(start.la, [s.laS || 0, s.laE || 0]) <= 0;
+    return start.ch != null && start.ch <= (s.ch || 0);          // this stage has no start point in that medium (for example an arc with only "ch"):
+  }                                                              // use the manga chapter instead, the same way My Progress does for WIT and live action
   function pick() {                                              // the picture for the visitor's current stage, or null = the normal picture
-    if (!P.get().spoiler) return null;
+    const s = P.get();
+    if (!s.spoiler) return null;
     let img = null;
-    STAGES.forEach(st => {
-      const start = st.saga ? bySlug[st.saga] : st;
-      if (!start || !st.img) return;
-      if (P.visible({ ch: start.ch, ep: start.ep, wit: start.wit, la: start.la })) img = st.img;   // progress.js decides "has the visitor reached it?"
-    });
+    STAGES.forEach(st => { if (st.img && reached(st, s)) img = st.img; });
     return img;
   }
-
+ 
   let current;                                                    // the picture asked for last (undefined = nothing yet)
   function apply() {
     const img = pick();

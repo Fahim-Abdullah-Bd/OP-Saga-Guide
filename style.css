@@ -77,8 +77,20 @@ nav a:hover,nav a.on{text-decoration:none; background-color: #d4a311; color: #ff
 .hero .btn:focus-visible {color: var(--ink); background: #ffd84d; border-color: var(--ink); outline: none; transform: translateY(-3px);
   box-shadow: 6px 8px 0 var(--ink), 0 0 18px 4px rgba(241, 194, 50, 0.6);}
 
-@media (max-width: 700px) {.hero {padding: 40px 6%;}
-.hero > div {padding: 20px 22px 22px; border-radius: 18px; box-shadow: 4px 4px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.85);}}
+/* =====================================================================
+   HERO ON PHONES: picture on top, text card below it
+   ===================================================================== */
+@media (max-width: 700px) {
+  .hero {--hero-h: clamp(210px, 60vw, 330px); display: block; min-height: 0; margin-bottom: 28px; padding: 0; overflow: hidden; border-radius: 24px;
+    background: linear-gradient(155deg, #ffffff 0%, #fffaf0 48%, #fff4da 100%); box-shadow: 5px 5px 0 var(--ink);}
+  .hero::before {content: ""; display: block; height: var(--hero-h);
+    background-image: var(--hero-img); background-size: cover; background-position: center; background-repeat: no-repeat;
+    border-bottom: 3px solid var(--ink);}
+  .hero > div {width: auto; max-width: none; padding: 20px 22px 34px;
+    background: none; backdrop-filter: none; border: 0; border-radius: 0; box-shadow: none;}
+  .hero h1 {font-size: clamp(1.9rem, 9vw, 2.5rem); margin-bottom: 14px;}
+  .hero p {margin-bottom: 20px; font-size: 1.05rem;}
+}
 
 section {padding: 60px 4%;}
 
@@ -200,7 +212,6 @@ footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24
 @media(max-width:700px){
  header{justify-content:center;text-align:center}
  nav{justify-content:center;gap:14px}
- .hero{min-height:460px;border-radius:24px}
  section{padding:44px 5%}
  .track{grid-template-columns:1fr;min-height:0}
  footer{grid-template-columns:1fr;justify-items:center}
@@ -231,7 +242,7 @@ footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24
 .pager-link.prev:hover .arr{transform:translateX(-4px)}
 .pager-link.next:hover .arr{transform:translateX(4px)}
 
-/* ===== LONG NOTICE BOX (e.g. Part 2 announcement) ===== */
+/* ===== LONG NOTICE BOX (e.g. Part 2 announcement on Marineford Saga page) ===== */
 .saga-notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;
   max-width:1100px;margin:24px auto 0;padding:20px 26px;text-align:center;color:#f1c232;font-size:1.1rem;
   background-color:var(--ink);background-image:var(--noise);background-size:200px 200px;
@@ -244,8 +255,7 @@ footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24
   .pager-link.next{grid-column:1}   /* stacked: Previous on top, Next below */
 }
 
-/* ===== NAV DROPDOWN: "Other Fun Information" =====
-   Paste this at the VERY END of style.css (after the last closing brace, NOT inside an @media block). */
+/* ===== NAV DROPDOWN: "Other Fun Information" =====*/
 .nav-drop{position:relative;display:flex}
 .nav-drop > .drop-toggle::after{content:" ▾";margin-left:6px;font-size:.8em}
 .drop-menu{position:absolute;top:100%;left:0;z-index:200;min-width:360px;padding-top:12px;
@@ -281,7 +291,6 @@ nav .drop-card .d{display:block;font-size:.85rem;color:#444}
 /* =====================================================================
    STICKY HEADER + CENTRED NAV + ROOM FOR A PROFILE ICON
    Load right AFTER style.css on every page:  <link rel="stylesheet" href="nav-sticky.css">
-   (Later you can move these rules into style.css and delete this file.)
    ===================================================================== */
 
 /* "overflow-x:hidden" on <body> breaks position:sticky. "clip" hides the overflow the same way and keeps sticky working. */
@@ -456,3 +465,18 @@ tr:has(.tip:hover),tr:has(.tip:focus),td:has(.tip:hover),td:has(.tip:focus) {z-i
   .help-box>ul{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.help-box>summary,.help-box>summary::after{transition:none}}
+
+/* =====================================================================
+   SMART HEADER ON PHONES (hides while scrolling down, comes back on scrolling up)
+   The decision "hide or show" is made by nav-drop.js; this file only makes the header stick and slide.
+   ===================================================================== */
+@media (max-width: 700px) {
+  header {
+    position: sticky; top: 0; z-index: 950; border-bottom: 3px solid var(--ink);  /* stays with the page; above the content, below the lightbox (1000) */
+    transition: transform .35s cubic-bezier(.4, 0, .2, 1);                       /* the slide: smooth, about a third of a second */
+  }
+  header.nav-hide { transform: translateY(-100%); }                              /* tucked out of sight above the screen */
+}
+/* Note for any other dev: do not add "will-change" or "filter" to the header. Any transform-like property on it would make the menu drawer
+   (position:fixed) measure itself against the header instead of the screen. nav-drop.js already removes .nav-hide while the menu is open. */
+@media (prefers-reduced-motion: reduce) { header { transition: none !important; } }

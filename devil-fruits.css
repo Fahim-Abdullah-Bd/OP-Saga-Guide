@@ -284,3 +284,80 @@
 .fc-opt[aria-checked="true"]{background:#f1c232}
 @media(max-width:700px){.fc-dd.end .fc-dd-menu{left:0;right:auto}.search .fc-dd{display:block;margin:10px 0 0}}
 @media(prefers-reduced-motion:reduce){.fc-dd-btn{transition:none}}
+
+/* =====================================================================
+   DEVIL FRUITS ON PHONES: "reels / For You" grid + full-screen flip card.
+   Every class starts with "fc-reel" so nothing collides with the big cards.
+   The small cards re-use .fc-face / .fc-in / .fc-name / .fc-slot / .fc-chip, so every
+   type look (.t-paramecia, .t-zoan, .t-logia, .t-unclassified ...) applies by itself.
+   ===================================================================== */
+
+.fc-reel-view[hidden]{display:none!important}
+.fc-lb{z-index:2100}                       /* the zoom viewer must stay above the full-screen card */
+
+/* defaults with ZERO specificity, so every .t-xxx type look above still wins */
+:where(.fc-reel){--frame:#ccc;--panel:#f2f2f2;--tx:#141414;--glow:rgba(255,255,255,.8);--pat:none;--ps:80px}
+
+/* ---------- phones: 2-column grid, no "Flip All Cards" ---------- */
+@media(max-width:700px){
+  .fc-board{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:22px 12px}
+  .fc-top{display:none}
+}
+
+/* ---------- the small card ---------- */
+.fc-reel{position:relative;isolation:isolate;display:flex;min-width:0;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.fc-reel:active{transform:scale(.96)}
+.fc-reel:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:22px}
+.fc-reel .fc-face{flex:1;min-width:0;padding:8px;border-width:3px;border-radius:20px;
+  box-shadow:4px 4px 0 var(--ink),0 0 12px 1px var(--glow)}
+.fc-reel .fc-in{gap:6px;padding:8px;border-width:3px;border-radius:14px}
+
+/* fruit name (top) and translated name */
+.fc-reel .fc-name{display:flex;align-items:center;justify-content:center;min-height:2.3em;margin:0;font-size:.95rem;line-height:1.1}
+.fc-reel .fc-name span,.fc-reel .fc-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.fc-reel .fc-name::before,.fc-reel .fc-name::after{content:none}   /* no ❦ flourish on the small Mythical card */
+.fc-reel .fc-sub{margin:-2px 0 0;font-size:.74rem;line-height:1.2}
+
+/* user picture, user name, type */
+.fc-reel .fc-slot{flex:none;width:100%}
+.fc-reel .fc-slot img,.fc-reel .fc-slot video{object-position:center 25%;cursor:inherit}
+.fc-reel .fc-q{font-size:3rem}
+.fc-reel-user{margin:0;text-align:center;font-weight:800;font-size:.85rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-reel-type{display:flex;justify-content:center;min-width:0}
+.fc-reel .fc-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:.72rem}
+
+/* awakened: golden glow, a little smaller than the big card's */
+.fc-reel.awk .fc-face{box-shadow:4px 4px 0 var(--ink),0 0 18px 4px rgba(241,194,50,.9);animation:fcr-gold 2.8s ease-in-out infinite}
+@keyframes fcr-gold{50%{box-shadow:4px 4px 0 var(--ink),0 0 26px 8px rgba(241,194,50,1)}}
+
+/* Unclassified: slimmer star border, fewer + smaller flames than on the big card */
+.fc-reel.t-unclassified .fc-face{padding:13px}
+.fc-reel.t-unclassified .fc-face::before{background-size:24px 14px,24px 14px,14px 24px,14px 24px}
+.fc-reel .fc-fire{--k:.55}
+.fc-reel .fc-fire .fl:nth-child(even){display:none}
+.fc-reel .fc-fire::after{border-radius:23px;box-shadow:0 0 22px 4px rgba(40,90,220,.45)}
+
+/* ---------- full-screen card (the normal flip card inside) ---------- */
+html.fc-reel-lock{overflow:hidden}
+body.fc-reel-open .pg{display:none}        /* hide the My Progress pill while a card is open */
+
+.fc-reel-view{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  background-color:var(--orange);background-image:var(--noise);background-size:200px 200px;
+  animation:fc-reel-in .22s ease}
+.fc-reel-bar{flex:none;display:flex;align-items:center;padding:10px 14px 0}
+.fc-reel-back{font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;padding:7px 18px;color:var(--ink);background:#f1c232;
+  border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+.fc-reel-back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fc-reel-stage{flex:1;min-height:0;display:flex;padding:18px 14px 14px}
+.fc-reel-stage .fcard{flex:1;min-width:0;height:auto;display:flex;flex-direction:column;transform:none!important}
+.fc-reel-stage .fc-flip{flex:1;min-height:0;height:auto}
+.fc-reel-stage .fc-scroll{overscroll-behavior:contain}
+@keyframes fc-reel-in{from{opacity:0;transform:scale(.94)}}
+
+@media(prefers-reduced-motion:reduce){
+  .fc-reel{transition:none}
+  .fc-reel.awk .fc-face{animation:none}
+  .fc-reel-view{animation:none}
+}

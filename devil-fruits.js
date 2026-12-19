@@ -399,8 +399,8 @@
     c.querySelector('.fc-back').setAttribute('aria-hidden', !state);
   }
   const touch = window.matchMedia('(hover: none)');
-  board.addEventListener('click', e => {
-    const c = e.target.closest('.fcard'); if (!c) return;
+  const cardClick = e => {
+  const c = e.target.closest('.fcard'); if (!c) return;
     const dot = e.target.closest('.fc-dot');                      // the little dots under a list of images: jump to that one, never flip
     if (dot) { seqShow(dot.closest('.fc-slot'), +dot.dataset.k); return; }
     const z = e.target.closest('.fc-zoom') || (e.target.matches('.fc-slot img') ? e.target : null);   // an image or the ⤢ button opens the viewer and never flips
@@ -411,11 +411,14 @@
       if (String(window.getSelection())) return;                  // selecting text
     }
     setFlip(c, !c.classList.contains('flipped'));
-  });
-  board.addEventListener('keydown', e => {
-    const c = e.target.closest && e.target.closest('.fcard');
-    if (c && c === e.target && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setFlip(c, !c.classList.contains('flipped')); }
-  });
+};
+const cardKey = e => {
+  const c = e.target.closest && e.target.closest('.fcard');
+  if (c && c === e.target && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setFlip(c, !c.classList.contains('flipped')); }
+};
+board.addEventListener('click', cardClick);
+board.addEventListener('keydown', cardKey);
+
   $('#flipAll').addEventListener('click', e => {
     allFlipped = !allFlipped;
     board.querySelectorAll('.fcard').forEach(c => setFlip(c, allFlipped));
@@ -458,6 +461,90 @@
     }
   });
 
+  /* =====================================================================
+     PHONES: "reels" grid of small cards + full-screen flip card on tap.
+     ===================================================================== */
+  const mobile = window.matchMedia('(max-width: 700px)');          // same breakpoint as the rest of the site
+  const reelData = new WeakMap();                                  // small card element -> { f, v }
+  const noName = x => x == null || x === '' || x === '-' || x === '—' || x === 'None';
+
+  /* one small card: fruit name, translated name, user picture, user name, type (just the word, e.g. "Paramecia").
+     The type look (colours, pattern, Unclassified flames ...) comes from the same classes as the big card. */
+  function buildReel(item) {
+    const { v } = item, t = typeOf(v.type), el = document.createElement('div');
+    el.className = 'fc-reel ' + t.cls + (v.awk ? ' awk' : '');
+    el.tabIndex = 0; el.setAttribute('role', 'button');
+    const user = noName(v.user) ? 'Unknown user' : v.user;
+    const first = seqOf(v.img)[0] || seqOf(v.userImg)[0], file = first && first.src;   // no user picture yet: show the fruit instead of a "?"
+    let pic;
+    if (!file) pic = '<span class="fc-q" aria-hidden="true">?</span>';
+    else if (/\.(mp4|webm|ogv)(\?|$)/i.test(file)) pic = '<video data-src="' + esc(resolve(file)) + '" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>';
+    else if (/^https?:/i.test(file) && !/\.(png|jpe?g|webp|avif|gif|svg)(\?|$)/i.test(file)) pic = '<span class="fc-q" aria-hidden="true">▶</span>';
+    else pic = '<img data-src="' + esc(resolve(file)) + '" alt="' + esc(user) + '" decoding="async">';
+    el.setAttribute('aria-label', 'Open ' + v.n + (v.en ? ' (' + v.en + ')' : '') + ', ' + t.label + (v.awk ? ', awakened' : ''));
+    el.innerHTML = (t.cls === 't-unclassified' ? fireHTML() : '') +
+      '<div class="fc-face"><div class="fc-in">' +
+        '<h3 class="fc-name"><span>' + esc(v.n) + '</span></h3>' +
+        (v.en ? '<p class="fc-sub">' + esc(v.en) + '</p>' : '') +
+        '<div class="fc-slot">' + pic + '</div>' +
+        '<p class="fc-reel-user">' + esc(user) + '</p>' +
+        '<div class="fc-reel-type"><span class="fc-chip">' + esc(t.label) + '</span></div>' +
+      '</div></div>';
+    el.querySelectorAll('[data-src]').forEach(m => {               // lazy loading, same observer as the big cards
+      m.addEventListener('error', () => m.replaceWith(Object.assign(document.createElement('span'), { className: 'fc-q', textContent: '?' })));
+      io ? io.observe(m) : (m.src = m.dataset.src);
+    });
+    reelData.set(el, item);
+    return el;
+  }
+
+  /* the full-screen view: it holds the normal big flip card (build), so flipping works exactly like before */
+  const reel = document.createElement('div');
+  reel.className = 'fc-reel-view'; reel.hidden = true; reel.setAttribute('role', 'dialog'); reel.setAttribute('aria-modal', 'true');
+  reel.innerHTML = '<div class="fc-reel-bar"><button class="fc-reel-back" type="button">← Back</button></div><div class="fc-reel-stage"></div>';
+  document.body.appendChild(reel);
+  const reelStage = reel.querySelector('.fc-reel-stage');
+  let reelOpener = null, reelPushed = false, reelY = 0;
+
+  function openReel(item, opener) {
+    if (!item || !reel.hidden) return;
+    reelStage.replaceChildren(build(item));
+    reel.setAttribute('aria-label', item.v.n + ' details');
+    reelOpener = opener; reelY = window.scrollY;
+    reel.hidden = false;
+    document.documentElement.classList.add('fc-reel-lock'); document.body.classList.add('fc-reel-open');
+    try { history.pushState({ fcReel: 1 }, ''); reelPushed = true; } catch (e) { reelPushed = false; }   // so the phone's Back button / back swipe closes the card
+    reel.querySelector('.fc-reel-back').focus({ preventScroll: true });
+  }
+  function hideReel() {                                            // closes the view without touching the history
+    if (reel.hidden) return;
+    reel.hidden = true; reelStage.replaceChildren(); reelPushed = false;
+    document.documentElement.classList.remove('fc-reel-lock'); document.body.classList.remove('fc-reel-open');
+    window.scrollTo(0, reelY);                                     // back at the exact spot in the grid
+    if (reelOpener && document.contains(reelOpener)) reelOpener.focus({ preventScroll: true });
+    reelOpener = null;
+  }
+  function closeReel() {                                           // the ← Back button and Escape: go through the history so it stays in sync
+    if (reel.hidden) return;
+    if (reelPushed) history.back(); else hideReel();               // history.back() fires "popstate", which calls hideReel()
+  }
+  window.addEventListener('popstate', () => { if (!reel.hidden) { closeViewer(); hideReel(); } });   // back button / back swipe
+  reel.querySelector('.fc-reel-back').addEventListener('click', closeReel);
+  reelStage.addEventListener('click', cardClick);                  // flip button, dots and zoom buttons work inside the full-screen card
+  reelStage.addEventListener('keydown', cardKey);                  // Enter / Space flips it
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !reel.hidden && lb.hidden) closeReel(); });
+
+  board.addEventListener('click', e => { const t = e.target.closest('.fc-reel'); if (t) openReel(reelData.get(t), t); });
+  board.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('fc-reel')) { e.preventDefault(); openReel(reelData.get(e.target), e.target); }
+  });
+  mobile.addEventListener('change', () => {                        // rotating / resizing across 700px switches between grid and big cards
+    closeReel();
+    allFlipped = false;                                            // "Flip All" does not exist on phones, so never start flipped
+    const fa = $('#flipAll'); fa.textContent = '↻ Flip All Cards'; fa.setAttribute('aria-pressed', 'false');
+    update();
+  });
+
   /* ---------- the main refresh ---------- */
   let all = [], list = [], shown = 0;
   const setStat = (k, v) => document.querySelectorAll('[data-stat="' + k + '"]').forEach(e => e.textContent = v);
@@ -492,7 +579,7 @@
   function draw(reset) {
     if (reset) board.replaceChildren();
     const from = board.children.length, to = Math.min(shown, list.length);
-    board.append(...list.slice(from, to).map(build));
+    board.append(...list.slice(from, to).map(mobile.matches ? buildReel : build));
     count.textContent = 'Showing ' + to + ' of ' + list.length + ' matching fruits · ' + all.length + ' revealed so far';
     empty.hidden = list.length > 0; moreWrap.hidden = to >= list.length;
   }

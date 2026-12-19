@@ -545,12 +545,13 @@
     initSeq(el);
     return el;
   }
-  board.addEventListener('click', e => {
-    const dot = e.target.closest('.wp-dot');                       // the little dots: jump to that file
+ const mediaClick = e => {
+  const dot = e.target.closest('.wp-dot');                       // the little dots: jump to that file
     if (dot) { seqShow(dot.closest('.wp-slot'), +dot.dataset.k); return; }
     const z = e.target.closest('.wp-zoom') || (e.target.matches('.wp-slot img') ? e.target : null);   // an image or the ⤢ button opens the viewer
-    if (z) openViewer(z.closest('.wp-slot'), z);
-  });
+      if (z) openViewer(z.closest('.wp-slot'), z);
+};
+board.addEventListener('click', mediaClick);
 
 
   /* ---------- full-size viewer (floating window) ---------- */
@@ -588,7 +589,79 @@
     }
   });
 
+  /* =====================================================================
+     PHONES: "reels" grid of small cards + full-screen card on tap.
+     ===================================================================== */
+  const mobile = window.matchMedia('(max-width: 700px)');          // same breakpoint as the rest of the site
+  const reelData = new WeakMap();                                  // small card element -> { f, v }
 
+  /* one small card: weapon name on top, picture, owner below. Colours, pattern, glow and seal come from the weapon's type, like the big card */
+  function buildReel(item) {
+    const { f, v } = item;
+    const paths = typePaths(v), cats = catsOf(v), design = designOf(paths[0] || [NOTYPE]), el = document.createElement('article');
+    el.className = 'wp-reel'; el.tabIndex = 0; el.setAttribute('role', 'button');
+    if (v.legendary === true || (v.legendary !== false && cats.some(c => LEGEND.some(l => norm(c.group).startsWith(l))))) el.classList.add('wp-legend');
+    const st = lookStyle(v, { look: design.look }); if (st) el.setAttribute('style', st);
+    const title = v.n || v.en || 'Unnamed weapon', owner = blank(v.user) ? 'No known owner' : v.user;
+    const first = seqOf(v.img)[0], file = first && first.src;
+    let pic;
+    if (!file) pic = '<span class="wp-q" aria-hidden="true">?</span>';
+    else if (/\.(mp4|webm|ogv)(\?|$)/i.test(file)) pic = '<video data-src="' + esc(resolve(file)) + '" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>';
+    else if (/^https?:/i.test(file) && !/\.(png|jpe?g|webp|avif|gif|svg)(\?|$)/i.test(file)) pic = '<span class="wp-q" aria-hidden="true">▶</span>';
+    else pic = '<img data-src="' + esc(resolve(file)) + '" alt="' + esc(title) + '" decoding="async">';
+    el.setAttribute('aria-label', 'Open ' + title + (blank(v.user) ? '' : ', owner ' + v.user));
+    el.innerHTML = '<span class="wp-reel-seal" aria-hidden="true">' + sealHTML(design, 't' + f.i) + '</span>' +
+      '<h3 class="wp-reel-title"><span>' + esc(title) + '</span></h3>' +
+      '<div class="wp-reel-img">' + pic + '</div>' +
+      '<p class="wp-reel-user">' + esc(owner) + '</p>';
+    el.querySelectorAll('[data-src]').forEach(m => {                // lazy loading, same observer as the big cards
+      m.addEventListener('error', () => m.replaceWith(Object.assign(document.createElement('span'), { className: 'wp-q', textContent: '?' })));
+      io ? io.observe(m) : (m.src = m.dataset.src);
+    });
+    reelData.set(el, item);
+    return el;
+  }
+
+  /* the full-screen view: it holds the normal big card (build) */
+  const reel = document.createElement('div');
+  reel.className = 'wp-reel-view'; reel.hidden = true; reel.setAttribute('role', 'dialog'); reel.setAttribute('aria-modal', 'true');
+  reel.innerHTML = '<div class="wp-reel-bar"><button class="wp-reel-back" type="button">← Back</button></div><div class="wp-reel-stage"></div>';
+  document.body.appendChild(reel);
+  const reelStage = reel.querySelector('.wp-reel-stage');
+  let reelOpener = null, reelPushed = false, reelY = 0;
+
+  function openReel(item, opener) {
+    if (!item || !reel.hidden) return;
+    reelStage.replaceChildren(build(item));
+    reel.setAttribute('aria-label', (item.v.n || item.v.en || 'Weapon') + ' details');
+    reelOpener = opener; reelY = window.scrollY;
+    reel.hidden = false;
+    document.documentElement.classList.add('wp-reel-lock'); document.body.classList.add('wp-reel-open');
+    try { history.pushState({ wpReel: 1 }, ''); reelPushed = true; } catch (e) { reelPushed = false; }   // so the phone's Back button / back swipe closes the card
+    reel.querySelector('.wp-reel-back').focus({ preventScroll: true });
+  }
+  function hideReel() {                                            // closes the view without touching the history
+    if (reel.hidden) return;
+    reel.hidden = true; reelStage.replaceChildren(); reelPushed = false;
+    document.documentElement.classList.remove('wp-reel-lock'); document.body.classList.remove('wp-reel-open');
+    window.scrollTo(0, reelY);                                     // back at the exact spot in the grid
+    if (reelOpener && document.contains(reelOpener)) reelOpener.focus({ preventScroll: true });
+    reelOpener = null;
+  }
+  function closeReel() {                                           // the ← Back button and Escape: go through the history so it stays in sync
+    if (reel.hidden) return;
+    if (reelPushed) history.back(); else hideReel();               // history.back() fires "popstate", which calls hideReel()
+  }
+  window.addEventListener('popstate', () => { if (!reel.hidden) { closeViewer(); hideReel(); } });   // back button / back swipe
+  reel.querySelector('.wp-reel-back').addEventListener('click', closeReel);
+  reelStage.addEventListener('click', mediaClick);                 // the big card's dots and zoom buttons keep working inside the full-screen view
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !reel.hidden && lb.hidden) closeReel(); });
+
+  board.addEventListener('click', e => { const t = e.target.closest('.wp-reel'); if (t) openReel(reelData.get(t), t); });
+  board.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('wp-reel')) { e.preventDefault(); openReel(reelData.get(e.target), e.target); }
+  });
+  mobile.addEventListener('change', () => { closeReel(); update(); });   // rotating / resizing across 700px switches between grid and big cards
 
   /* ---------- the main refresh ---------- */
   let all = [], list = [], shown = 0;
@@ -621,7 +694,7 @@
   function draw(reset) {
     if (reset) board.replaceChildren();
     const from = board.children.length, to = Math.min(shown, list.length);
-    board.append(...list.slice(from, to).map(build));
+    board.append(...list.slice(from, to).map(mobile.matches ? buildReel : build));
     count.textContent = 'Showing ' + to + ' of ' + list.length + ' matching weapons · ' + all.length + ' revealed so far';
     empty.hidden = list.length > 0; moreWrap.hidden = to >= list.length;
   }

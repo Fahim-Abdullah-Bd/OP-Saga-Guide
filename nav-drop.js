@@ -82,10 +82,11 @@ backdrop.className = 'nav-backdrop';
 
 header.appendChild(burger);
 nav.insertBefore(closeBtn, nav.firstChild);
-document.body.appendChild(backdrop);
+header.appendChild(backdrop);                       /* inside the header: the header is a stacking layer on phones (smart header), and the drawer must stay above its backdrop */
 
 var setMenu = function (open) {
   document.body.classList.toggle('menu-open', open);
+  if (open) header.classList.remove('nav-hide');
   burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   if (open) {
@@ -108,4 +109,23 @@ nav.addEventListener('click', function (e) {
 /* rotating the phone / resizing to desktop width: reset */
 var onChange = function () { if (!mobile.matches) setMenu(false); drops.forEach(fit); };
 if (mobile.addEventListener) mobile.addEventListener('change', onChange); else mobile.addListener(onChange);
+/* ----- 5) phones: SMART HEADER. The bar slides out of sight while the visitor scrolls DOWN and slides back in as soon as they scroll UP.
+        The look of the slide (about 350 ms) is in style.css (.nav-hide). Here is only the decision, with thresholds so it never jitters. ----- */
+var HIDE_AFTER = 12, SHOW_AFTER = 8, TOP_ZONE = 90;   /* px scrolled in ONE direction before the bar reacts; it never hides this close to the top */
+var lastY = window.pageYOffset || 0, acc = 0, queued = false;
+var showBar = function () { header.classList.remove('nav-hide'); };
+var smart = function () {
+  queued = false;
+  var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  var y = Math.min(Math.max(window.pageYOffset || 0, 0), max);        /* ignore the rubber-band bounce at the very top / bottom */
+  var d = y - lastY; lastY = y;
+  if (!mobile.matches || y <= TOP_ZONE || document.body.classList.contains('menu-open') || header.querySelector('.nav-drop.open')) { acc = 0; showBar(); return; }
+  if (d !== 0 && (d > 0) !== (acc > 0)) acc = 0;                      /* the visitor changed direction: count again from zero */
+  acc += d;
+  if (acc > HIDE_AFTER) { header.classList.add('nav-hide'); acc = 0; }
+  else if (acc < -SHOW_AFTER) { showBar(); acc = 0; }
+};
+window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(smart); } }, { passive: true });
+header.addEventListener('focusin', showBar);                          /* keyboard users: tabbing into the bar brings it back */
+if (mobile.addEventListener) mobile.addEventListener('change', showBar); else mobile.addListener(showBar);
 })();
