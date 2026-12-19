@@ -15,7 +15,7 @@
      style: "brook"  +  title: "THE SK★BROOK"  -> the unique Brook poster design and its printed name
      note:  "text"                        -> extra line on the back of the poster
    ===================================================================== */
-window.BOUNTY_IMG_DIR = "/OPSG Images/bounties/";   // folder that holds the poster photos
+window.BOUNTY_IMG_DIR = "OPSG Images/bounties/";   // folder that holds the poster photos
 
 window.BOUNTY_DATA = [
   ["Gol D. Roger",5564800000,"r","Gold-Roger.jpeg"],
