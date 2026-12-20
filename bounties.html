@@ -6,7 +6,8 @@
 <title>Bounties | One Piece Saga Guide</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="east-blue.css">  <!-- shared: title, stat chips, legend buttons -->
-<link rel="stylesheet" href="bounties.css">   <!-- this page -->
+<link rel="stylesheet" href="bounties.css">   <!-- shared: .tools search panel, .intro-card, .keypoint -->
+<link rel="stylesheet" href="bounty-board.css"> <!-- this page (must be last) -->
 </head>
 <body>
 <header>
@@ -63,18 +64,20 @@
  </div>
 </header>
 
-<!-- TITLE -->
+<!-- TITLE + STATS + INTRO (the numbers only count bounties the visitor is allowed to see; filled in by bounties.js) -->
 <section class="saga-head">
  <h1>Bounties</h1>
- <div class="stats">
-  <span class="stat">Bounties: <b data-stat="total">137</b></span>
-  <span class="stat">Active: <b data-stat="active">112</b></span>
-  <span class="stat">Revoked: <b data-stat="revoked">25</b></span>
-  <span class="stat">Highest: <b data-stat="top">Gol D. Roger ฿5.56B</b></span>
+ <div class="stats" aria-live="polite">
+  <span class="stat">Bounties: <b data-stat="total">0</b></span>
+  <span class="stat">Active: <b data-stat="active">0</b></span>
+  <span class="stat">Inactive: <b data-stat="inactive">0</b></span>
+  <span class="stat">Highest Active: <b data-stat="topActive">—</b></span>
+  <span class="stat">Highest Overall: <b data-stat="topAll">—</b></span>
  </div>
  <div class="intro-card">
-  <p>Every known bounty in One Piece, shown as a wanted poster. Search by a character's name or by a bounty range, and show or hide active and revoked bounties. All amounts are in Berries (฿).</p>
-  <p>Revoked means the bounty is no longer active. Either the character is dead, under custody, pardoned or has successfully faked their own death.</p>
+  <p>Every known bounty in One Piece, shown as a wanted poster. Search by a character's name or by a bounty range, and filter by status or by who issued the bounty. All amounts are in Berries (฿).</p>
+  <p>Each poster shows the newest bounty you have reached in the story. Earlier bounties are listed on the back of the poster. Use Spoiler Safety to see bounties exactly as they were at your point in the story.</p>
+  <p>Inactive means the bounty is no longer active. Either the character is dead, under custody, pardoned or has successfully faked their own death.</p>
  </div>
 </section>
 
@@ -83,12 +86,16 @@
 <!-- /RED LINE DIVIDER -->
 
 <!-- POSTERS -->
-<section class="drawers">
+<section class="drawers bn-zone">
+ <!-- SEARCH PANEL -->
  <div class="tools">
   <div class="search">
    <h3>🔎 Search</h3>
    <input id="q" type="search" placeholder="Name or range: Zoro · 1b-3b · >500m · &lt;1m" aria-label="Search by name or bounty range" autocomplete="off">
-   <select id="sort" aria-label="Sort"><option value="high">Highest first</option><option value="low">Lowest first</option><option value="az">A–Z</option></select>
+   <div class="bn-dd" id="ddOrder">
+    <button type="button" class="bn-dd-btn" aria-haspopup="true" aria-expanded="false"><span class="t"></span><span class="car" aria-hidden="true">▾</span></button>
+    <div class="bn-dd-menu" tabindex="-1" hidden></div>
+   </div>
    <div class="presets" aria-label="Quick ranges">
     <button type="button" data-q="over 3b">Over ฿3B</button>
     <button type="button" data-q="1b-3b">฿1B–3B</button>
@@ -96,24 +103,42 @@
     <button type="button" data-q="<100m">Under ฿100M</button>
     <button type="button" data-q="">Clear</button>
    </div>
-   <p class="count" id="count" aria-live="polite"></p>
+   <p class="count" id="count" role="status"></p>
   </div>
-  <div>
-   <h3>🏷 Status</h3>
-   <div class="legend" id="status">
-    <button data-state="active" data-filter="active" aria-pressed="true"></button>
-    <button data-state="revoked" data-filter="revoked" aria-pressed="true"></button>
-   </div>
-     <div>
-   <h3 style="margin-top:18px">🏛 Issued by</h3>
-   <div class="legend" id="issuer">
-    <button data-state="marine" data-filter="marine" aria-pressed="true"></button>
-    <button data-state="cg" data-filter="cg" aria-pressed="true"></button>
+  <div class="bn-filters">
+   <h3>🏷️ Filters</h3>
+   <div class="bn-fgroup">
+    <div class="bn-dd end" id="ddStatus">
+     <button type="button" class="bn-dd-btn" aria-haspopup="true" aria-expanded="false"><span class="t">🏷️ Status Filter</span><span class="car" aria-hidden="true">▾</span></button>
+     <div class="bn-dd-menu" tabindex="-1" hidden></div>
+    </div>
+    <div class="bn-dd end" id="ddIssuer">
+     <button type="button" class="bn-dd-btn" aria-haspopup="true" aria-expanded="false"><span class="t">🏛 Issued By Filter</span><span class="car" aria-hidden="true">▾</span></button>
+     <div class="bn-dd-menu" tabindex="-1" hidden></div>
+    </div>
    </div>
   </div>
+
+  <!-- MY PROGRESS BOX: filled in by bounties.js. The numbers, the priority and Spoiler Safety all come from the "My Progress" menu (progress.js) -->
+  <div class="bn-prog" id="progBox">
+   <h3 data-f="title">🛡️ My Progress</h3>
+   <div class="bnp-tiles">
+    <div class="bnp-tile" data-m="manga"><b>—</b><small>Manga chapter</small><em></em></div>
+    <div class="bnp-tile" data-m="toei"><b>—</b><small>Toei episode</small><em></em></div>
+    <div class="bnp-tile" data-m="wit"><b>—</b><small>WIT episode</small><em></em></div>
+    <div class="bnp-tile" data-m="live"><b>—</b><small>Live action</small><em></em></div>
+   </div>
+   <div class="bnp-bar" data-f="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="How close you are to the latest release" hidden><div class="bnp-fill" data-f="fill"></div></div>
+   <div class="bnp-meta"><span data-f="left"></span><span data-f="right"></span></div>
+   <p class="bnp-note" data-f="note" role="status"></p>
+   <div class="bnp-foot">
+    <button class="bn-btn" type="button" data-a="open">📍 Open My Progress</button>
+   </div>
   </div>
  </div>
- <div class="board" id="board"></div>
+
+ <!-- WANTED POSTERS (built by bounties.js) -->
+ <div class="bn-board" id="board"></div>
  <p class="empty" id="empty" hidden>No bounties match your search.</p>
  <noscript><p class="empty">This page needs JavaScript to show the bounties.</p></noscript>
 </section>
@@ -179,6 +204,7 @@
 
 <script src="progress.js"></script>
 <script src="bounty-data.js"></script>  <!-- add people / images here -->
+<script src="bounty-points.js"></script>  <!-- first-appearance points of every bounty -->
 <script src="bounties.js"></script>
 <script src="nav-drop.js"></script>
 <script src="scroll-buttons.js"></script>

@@ -214,3 +214,79 @@
 @media(max-width:1280px){.sc-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.sc-comp-body{height:240px}.sc-board{grid-template-columns:minmax(0,430px);justify-content:center}.scard{height:600px}.sc-help{padding:18px}.sc-title{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){.sc-flip,.sc-face,.sc-flipbtn{transition:none}.scard,.sc-dd-btn,.sc-btn,.sc-zoom{transition:none}.sc-lb{animation:none}}
+
+/* =====================================================================
+   SHIPS ON PHONES: "reels / For You" grid + full-screen card.
+   Every class starts with "sc-reel" so nothing collides with the big cards.
+   The small cards re-use .sc-face / .sc-title / .sc-chip and the faction classes (.f-pirate, .f-marine ...),
+   so every faction look, custom look and wax seal applies by itself.
+   NOTE: the picture box is called .sc-reel-img on purpose (NOT .sc-slot), otherwise the big
+   card's "tap an image = zoom" rule would fire on the small cards.
+   ===================================================================== */
+
+.sc-reel-view[hidden]{display:none!important}
+.sc-lb{z-index:2100}                       /* the zoom viewer must stay above the full-screen card */
+
+/* defaults with ZERO specificity, so every .f-xxx faction look above still wins */
+:where(.sc-reel){--c1:#a8a8a8;--c2:#151515;--tc:#fff;--g:220,220,220;--pat:none;--ps:auto}
+
+/* ---------- phones: 2-column grid ---------- */
+@media(max-width:700px){
+  .sc-board{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:26px 14px;padding-top:20px}
+}
+
+/* ---------- the small card ---------- */
+.sc-reel{position:relative;display:flex;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.sc-reel:active{transform:scale(.96)}
+.sc-reel:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:22px}
+.sc-reel .sc-face{flex:1;min-width:0;padding:9px;border-width:3px;border-radius:20px;
+  box-shadow:inset 0 0 0 3px var(--c2),4px 4px 0 var(--ink,#141414),0 0 14px 2px rgba(var(--g),.55)}
+.sc-reel .sc-in{gap:7px}
+
+/* wax seal, smaller version of the big card's seal */
+.sc-reel-seal{position:absolute;left:-13px;top:-13px;z-index:3;width:46px;height:46px;pointer-events:none;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.55))}
+.sc-reel-seal svg{display:block;width:100%;height:100%}
+
+/* ship name (+ Japanese name) in the ribbon */
+.sc-reel .sc-title{margin:0 0 0 14px;min-height:2.7em;padding:4px 8px 4px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:.88rem;border-radius:12px;border-width:2px}
+.sc-reel-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
+.sc-reel-sub{display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:.66rem;line-height:1.2;opacity:.9}
+
+/* the picture: ship, else crew, else "?" */
+.sc-reel-img{position:relative;flex:none;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#2b2118;border:3px solid var(--ink,#141414);border-radius:14px}
+.sc-reel-img img,.sc-reel-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc-reel-img .sc-q{font-size:3rem}
+.sc-reel-flip{position:absolute;top:5px;right:5px;z-index:2;width:24px;height:24px;display:grid;place-items:center;font-weight:800;font-size:.85rem;line-height:1;
+  color:#141414;background:#f1c232;border:2px solid var(--ink,#141414);border-radius:50%}   /* only on ships that have a back side */
+
+/* crew name + faction in the same black glossy panel with golden text as the big card */
+.sc-reel-info{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:7px 8px;color:#ffd24d;
+  background:linear-gradient(155deg,#2c2c31 0,#0c0c0e 40%,#000 100%);border:3px solid var(--ink,#141414);border-radius:14px;
+  text-shadow:0 0 6px rgba(255,200,70,.55)}
+.sc-reel-crew{margin:0;max-width:100%;text-align:center;font-weight:800;font-size:.82rem;line-height:1.2;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sc-reel-info .sc-chip{margin:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:.7rem}
+
+/* ---------- full-screen card (the normal card inside, flips if it has a back) ---------- */
+html.sc-reel-lock{overflow:hidden}
+body.sc-reel-open .pg{display:none}        /* hide the My Progress pill while a card is open */
+
+.sc-reel-view{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  background-color:#a06b3a;background-image:var(--wood);background-size:360px 240px;
+  animation:sc-reel-in .22s ease}
+.sc-reel-bar{flex:none;display:flex;align-items:center;padding:10px 14px 0}
+.sc-reel-back{font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;padding:7px 18px;color:var(--ink,#141414);background:#f1c232;
+  border:3px solid var(--ink,#141414);border-radius:999px;box-shadow:3px 3px 0 var(--ink,#141414)}
+.sc-reel-back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sc-reel-stage{flex:1;min-height:0;display:flex;padding:22px 16px 16px 20px}   /* left/top room for the wax seal */
+.sc-reel-stage .scard{flex:1;min-width:0;height:auto;display:flex;flex-direction:column;transform:none!important}
+.sc-reel-stage .sc-flip{flex:1;min-height:0;height:auto}
+@keyframes sc-reel-in{from{opacity:0;transform:scale(.94)}}
+
+@media(prefers-reduced-motion:reduce){
+  .sc-reel{transition:none}
+  .sc-reel-view{animation:none}
+}

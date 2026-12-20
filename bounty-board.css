@@ -1,0 +1,232 @@
+/* =====================================================================
+   BOUNTIES PAGE: notice-board look, dropdown filters, My Progress box,
+   equal-size flip posters, phone "reels" grid + full-screen poster.
+   NEW FILE. Load it AFTER bounties.css (see bounties.html).
+   Every class here starts with "bn-" / "bnp-", so the old poster rules in bounties.css
+   (.board, .pcard, .poster, .flip, .face ... and the .search select rule) are no longer used.
+   You can delete them from bounties.css whenever you like; keep .tools, .search, .presets, .count,
+   .empty, .intro-card, .keypoint, .kp and .rank-list, other pages use them.
+   ===================================================================== */
+[hidden]{display:none!important}
+
+/* ---------- dark wooden notice board (its own SVG: planks, grain, seams and nails) ---------- */
+:root{--bn-wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240'%3E%3Cdefs%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.28' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 1.4 0 0 0 -0.5'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='360' height='60' fill='%23654126'/%3E%3Crect y='60' width='360' height='60' fill='%2358371f'/%3E%3Crect y='120' width='360' height='60' fill='%236e4829'/%3E%3Crect y='180' width='360' height='60' fill='%23603c22'/%3E%3Crect width='360' height='240' filter='url(%23w)'/%3E%3Cg stroke='%23180d05' stroke-width='3' opacity='.9'%3E%3Cpath d='M0 1.500H360M0 61.500H360M0 121.500H360M0 181.500H360'/%3E%3Cpath d='M150 0V60M310 60V120M90 120V180M250 180V240'/%3E%3C/g%3E%3Cg stroke='%23a9744a' stroke-width='1' opacity='.25'%3E%3Cpath d='M0 4H360M0 64H360M0 124H360M0 184H360'/%3E%3C/g%3E%3Cg fill='%23140a04' opacity='.85'%3E%3Ccircle cx='142' cy='10' r='1.800'/%3E%3Ccircle cx='142' cy='50' r='1.800'/%3E%3Ccircle cx='158' cy='10' r='1.800'/%3E%3Ccircle cx='158' cy='50' r='1.800'/%3E%3Ccircle cx='302' cy='70' r='1.800'/%3E%3Ccircle cx='302' cy='110' r='1.800'/%3E%3Ccircle cx='318' cy='70' r='1.800'/%3E%3Ccircle cx='318' cy='110' r='1.800'/%3E%3Ccircle cx='82' cy='130' r='1.800'/%3E%3Ccircle cx='82' cy='170' r='1.800'/%3E%3Ccircle cx='98' cy='130' r='1.800'/%3E%3Ccircle cx='98' cy='170' r='1.800'/%3E%3Ccircle cx='242' cy='190' r='1.800'/%3E%3Ccircle cx='242' cy='230' r='1.800'/%3E%3Ccircle cx='258' cy='190' r='1.800'/%3E%3Ccircle cx='258' cy='230' r='1.800'/%3E%3C/g%3E%3C/svg%3E")}
+.drawers.bn-zone{background-color:#4d3020;background-image:var(--bn-wood);background-size:360px 240px;box-shadow:inset 0 0 160px rgba(15,6,2,.75)}
+
+/* aged-paper look used by the search notice, the posters and the small cards */
+.bn-zone .tools,.bn-poster,.bn-reel{
+  background-color:var(--paper,#e6d3a8);
+  background-image:var(--noise),radial-gradient(ellipse at 18% 12%,rgba(255,247,222,.65),transparent 55%),radial-gradient(ellipse at 88% 92%,rgba(150,100,40,.28),transparent 55%);
+  background-size:150px 150px,auto,auto;background-blend-mode:multiply,normal,normal}
+
+/* the search panel is a big notice pinned to the board */
+.bn-zone .tools{--paper:#e6d3a8;position:relative;max-width:1300px;overflow:visible;padding-top:28px;color:#3a2817;
+  border:4px solid var(--ink);border-radius:8px;box-shadow:inset 0 0 70px rgba(110,66,20,.4),6px 6px 0 var(--ink)}
+.bn-zone .tools::before,.bn-poster::after,.bn-reel::before{content:"";position:absolute;top:9px;left:50%;width:13px;height:13px;margin-left:-6px;z-index:4;pointer-events:none;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#dcdcdc,#6a6a6a 55%,#1e1e1e);box-shadow:0 2px 2px rgba(0,0,0,.55)}
+.bn-zone .search input{background:#fffaf0}
+
+/* ---------- buttons ---------- */
+.bn-btn{font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;padding:6px 16px;color:var(--ink,#141414);background:#f1c232;
+  border:3px solid var(--ink,#141414);border-radius:999px;transition:transform .15s,box-shadow .15s}
+.bn-btn:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.bn-btn:focus-visible{outline:3px solid var(--ink,#141414);outline-offset:2px}
+
+/* ---------- dropdowns: Order, Status Filter, Issued By Filter ---------- */
+.search .bn-dd{margin-left:10px;vertical-align:middle}
+.bn-fgroup{display:flex;flex-wrap:wrap;gap:12px}
+.bn-dd{position:relative;display:inline-block;max-width:100%}
+.bn-dd-btn{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 18px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;
+  color:var(--ink,#141414);background:#fff;border:3px solid var(--ink,#141414);border-radius:999px;transition:transform .15s,box-shadow .15s,background .15s}
+.bn-dd-btn:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.bn-dd-btn:focus-visible{outline:3px solid var(--ink,#141414);outline-offset:2px}
+.bn-dd-btn[aria-expanded="true"]{background:#f1c232}
+.bn-dd-btn .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-dd-btn .car{font-size:.8em}
+.bn-dd-menu{position:absolute;z-index:60;top:calc(100% + 8px);left:0;width:max-content;min-width:min(260px,86vw);max-width:min(340px,86vw);max-height:340px;overflow:auto;padding:10px;
+  background:#fffbe9;border:4px solid var(--ink,#141414);border-radius:18px;box-shadow:5px 5px 0 var(--ink,#141414);outline:none}
+.bn-dd.end .bn-dd-menu{left:auto;right:0}
+.bn-dd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 4px 6px;font-weight:800}
+.bn-dd-clear{font:inherit;font-weight:700;font-size:.78rem;cursor:pointer;padding:2px 12px;color:var(--ink,#141414);background:#f1c232;border:2px solid var(--ink,#141414);border-radius:999px}
+.bn-dd-note{margin:8px 6px 2px;font-size:.78rem;font-weight:700;opacity:.75}
+.bn-opt{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0;padding:6px 10px;font:inherit;font-weight:700;text-align:left;cursor:pointer;
+  color:var(--ink,#141414);background:transparent;border:0;border-radius:12px}
+.bn-opt:hover,.bn-opt:focus-within{background:#f6e3a1}
+.bn-opt input{flex:none;width:18px;height:18px;margin:0;accent-color:#b3262c}
+.bn-opt span{flex:1;min-width:0}
+.bn-opt em{flex:none;font-style:normal;font-size:.78rem;opacity:.7}
+.bn-opt .tick{flex:none;width:18px;text-align:center}
+.bn-opt[aria-checked="true"]{background:#f1c232}
+@media(max-width:700px){.bn-dd.end .bn-dd-menu{left:0;right:auto}.search .bn-dd{display:block;margin:10px 0 0}}
+
+/* ---------- the black "My Progress" box (same look as the other pages) ---------- */
+.bn-prog{flex:1 1 100%;min-width:0;max-width:100%;box-sizing:border-box;padding:22px 24px;color:#fff;background:#141414;border:4px solid #f1c232;border-radius:28px;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+.bn-prog h3{margin-bottom:16px;font-size:clamp(1.2rem,3vw,1.7rem);color:#7ecbff}
+.bnp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bnp-tile{padding:10px 6px;text-align:center;color:var(--ink,#141414);background:#fff;border:3px solid var(--ink,#141414);border-radius:16px}
+.bnp-tile.prio{background:#f1c232}
+.bnp-tile b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(1.5rem,5vw,2.6rem);line-height:1}
+.bnp-tile small{display:block;margin-top:4px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.bnp-tile em{display:block;min-height:1.2em;margin-top:2px;font-style:normal;font-size:.68rem;font-weight:700;color:#555}
+.bnp-bar{margin-top:18px;height:34px;overflow:hidden;background:#2a2a2a;border:3px solid #f1c232;border-radius:999px}
+.bnp-fill{height:100%;width:0;transition:width .6s ease;background:repeating-linear-gradient(45deg,#1d86d6 0 14px,#45b0ff 14px 28px)}
+.bnp-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:10px;font-weight:700;font-size:.9rem}
+.bnp-note{margin:12px 0 0;padding:8px 14px;color:var(--ink,#141414);background:#f1c232;border-radius:12px;font-weight:700}
+.bnp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px}
+.bnp-note,.bnp-meta span,.bnp-tile em,.bn-prog h3{overflow-wrap:anywhere}
+@media(max-width:700px){
+  .bn-zone{padding-left:3%;padding-right:3%}
+  .bn-zone .tools{padding:26px 12px 14px}
+  .bn-prog{padding:16px 12px;border-width:3px;border-radius:22px;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+  .bn-prog h3{margin-bottom:12px;font-size:1.15rem}
+  .bnp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bnp-tile{padding:8px 4px;border-radius:14px}
+  .bnp-tile b{font-size:1.6rem}
+  .bnp-tile small{font-size:.66rem;letter-spacing:.06em}
+  .bnp-bar{height:26px;margin-top:14px}
+  .bnp-meta{flex-direction:column;gap:2px;font-size:.82rem}
+  .bnp-note{font-size:.88rem}
+  .bnp-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .bnp-foot .bn-btn{align-self:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.bnp-fill,.bn-dd-btn,.bn-btn{transition:none}}
+
+/* =====================================================================
+   THE POSTERS: every card has exactly the same size (the picture takes whatever room is left)
+   ===================================================================== */
+.bn-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:42px 28px;max-width:1300px;margin:0 auto;padding-top:10px}
+.bn-card{position:relative;height:580px;perspective:1100px;border-radius:6px;outline:none;transition:transform .2s ease,box-shadow .2s ease}
+.bn-card:is(:hover,:focus-visible){transform:translateY(-6px);box-shadow:0 0 26px 6px rgba(241,194,50,.7)}
+.bn-card.flippable{cursor:pointer}
+.bn-card:focus-visible .bn-face{outline:4px solid #f1c232;outline-offset:4px}
+
+/* the flip: the same construction as the other pages */
+.bn-flip{height:100%;display:grid;grid-template-rows:minmax(0,1fr);transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.3,1)}
+.bn-card.flipped .bn-flip{transform:rotateY(180deg)}
+.bn-face{grid-area:1/1;min-height:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bn-back{transform:rotateY(180deg)}
+.bn-front,.bn-back{transition:visibility 0s linear .14s}          /* no show-through while turning */
+.bn-back{visibility:hidden}.bn-card.flipped .bn-front{visibility:hidden}.bn-card.flipped .bn-back{visibility:visible}
+
+.bn-poster{--paper:#e9d9b6;--brown:#3a2817;position:relative;display:flex;flex-direction:column;padding:28px 16px 12px;color:var(--brown);text-align:center;
+  border:4px solid var(--ink);border-radius:6px;box-shadow:inset 0 0 46px rgba(110,66,20,.35),6px 6px 0 var(--ink)}
+.bn-poster::before{content:"";position:absolute;inset:6px;border:2px solid var(--brown);pointer-events:none;opacity:.6}
+.bn-card.rev .bn-poster{--paper:#cfc3a3}                          /* inactive: duller paper (no filter, so the flip stays smooth) */
+
+.bn-wanted{margin:0 0 8px;font-size:2.4rem;letter-spacing:.06em;line-height:1}
+.bn-photo-wrap{position:relative;flex:1;min-height:110px;display:flex}
+.bn-photo{position:relative;flex:1;min-width:0;display:grid;place-items:center;overflow:hidden;background:#2b2118;border:4px solid var(--brown)}
+.bn-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bn-q{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(4rem,10vw,6rem);line-height:1;color:var(--paper);opacity:.85}
+.bn-hint{position:absolute;right:8px;bottom:8px;z-index:3;padding:2px 10px;font-size:.62rem;font-weight:700;letter-spacing:.04em;
+  color:var(--paper);background:var(--brown);border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none}
+.bn-dead{margin:10px 0 2px;height:1.4em;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.05rem;letter-spacing:.08em}
+.bn-name{margin:0;height:52px;display:grid;place-items:center;font-size:1.25rem;line-height:1.1;text-transform:uppercase;text-wrap:balance}
+.bn-name.long{font-size:1rem}
+.bn-name span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.bn-amount{margin:6px 0 2px;white-space:nowrap;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.5rem}
+.bn-min{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:.5em;letter-spacing:.02em;vertical-align:middle;opacity:.85}   /* "at least" */
+.bn-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;min-height:58px;padding-top:8px}
+.bn-fine{margin:0;max-width:58%;text-align:left;font-size:.55rem;line-height:1.2;letter-spacing:.01em}
+.bn-marine{margin:0;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.1rem;letter-spacing:.06em}
+
+/* inactive bounties */
+.rev .bn-photo img,.rev .bn-reel-img img{filter:grayscale(.85)}
+.rev .bn-amount,.bn-reel.rev .bn-reel-amt{text-decoration:line-through;text-decoration-thickness:3px}
+.bn-stamp{position:absolute;top:50%;left:50%;z-index:2;padding:4px 16px;white-space:nowrap;pointer-events:none;
+  font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.8rem;letter-spacing:.1em;color:var(--red);
+  border:5px solid var(--red);border-radius:8px;background:rgba(255,248,230,.55);transform:translate(-50%,-50%) rotate(-18deg);opacity:.9}
+
+/* back of the poster */
+.bn-back{justify-content:flex-start;overflow-y:auto;scrollbar-width:thin}
+.bn-btitle{margin:6px 0 2px;font-size:1.5rem;letter-spacing:.05em}
+.bn-bname{margin:0 0 10px;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;text-wrap:balance}
+.bn-list{margin:0;padding:0;list-style:none;text-align:left;overflow:hidden;background:rgba(255,255,255,.35);border:3px solid var(--brown);border-radius:12px}
+.bn-list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 12px;border-bottom:2px solid var(--brown);font-size:.9rem}
+.bn-list li:last-child{border-bottom:0}
+.bn-list .cur{background:#f1c232;font-weight:700}
+.bn-list b{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.05rem;text-align:right}
+.bn-list small{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:.68rem;font-weight:700;opacity:.8}
+.bn-note{margin:12px 0 0;font-size:.8rem;line-height:1.35}
+.bn-bhint{margin:auto 0 0;padding-top:12px;font-size:.75rem;font-weight:700;opacity:.8}
+
+/* ---------- CROSS GUILD "REWARD" posters ---------- */
+.bn-card.cg .bn-front,.bn-card.cg .bn-back{--paper:#d9cfb2;--brown:#1b1b1b}
+.bn-card.cg.rev .bn-front,.bn-card.cg.rev .bn-back{--paper:#c9c0a4}
+.cg .bn-wanted{color:#b3262c;text-shadow:2px 2px 0 rgba(0,0,0,.22)}
+.cg .bn-photo-wrap{padding:16px 0}
+.cg .bn-photo-wrap::before,.cg .bn-photo-wrap::after{content:"";position:absolute;left:-7%;right:-7%;top:50%;height:16px;margin-top:-8px;
+  background:linear-gradient(#fff 0 45%,#111 45%);border:2px solid #111;border-radius:8px}               /* crossed blades */
+.cg .bn-photo-wrap::before{transform:rotate(30deg)}.cg .bn-photo-wrap::after{transform:rotate(-30deg)}
+.cg .bn-photo{z-index:2;border:5px solid #111;border-radius:50%/44%}
+.cg .bn-hint{z-index:4;bottom:20px}
+.bn-rank{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;height:1.4em;margin:10px 0 2px;box-sizing:content-box}
+.bn-ico.crown{width:34px;height:24px}
+.bn-ico.star{font-size:1.5rem;line-height:1;color:#e3b341;-webkit-text-stroke:1px #6b4e00}
+.cg .bn-name{font-size:1.4rem}.cg .bn-name.long{font-size:1.05rem}
+
+/* ---------- BROOK's unique poster ---------- */
+.bn-card.brook .bn-front{--paper:#111;--brown:#fff;color:#fff;border-color:#4a2e1c;
+  background-color:#111;background-image:radial-gradient(ellipse 62% 28% at 50% 33%,#111 0 98%,transparent 100%),linear-gradient(#5f8c85 0 30%,#111 30%);background-size:auto;background-blend-mode:normal;
+  box-shadow:inset 0 0 0 11px #6b4226,inset 0 0 0 13px #3b2412,6px 6px 0 var(--ink)}
+.brook .bn-front::before{display:none}
+.brook .bn-wanted{color:#fff;font-size:2.6rem;-webkit-text-stroke:2px #111;paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.brook .bn-photo{background:transparent;border:0}
+.brook .bn-q{color:#fff}
+.brook .bn-dead{color:#f26d5f;font-size:1.2rem}
+.brook .bn-dead small{font-size:.6em;vertical-align:.25em}
+.brook .bn-name{color:#e7675a;text-shadow:3px 3px 0 #111,-1px -1px 0 #111;font-size:1.5rem}.brook .bn-name.long{font-size:1.1rem}
+.brook .bn-amount{color:#fff;letter-spacing:.06em}
+.brook .bn-marine{color:#fff}
+.brook .bn-fine{color:#bbb}
+.brook .bn-hint{color:#111;background:#f1c232}
+.bn-card.brook .bn-back{--paper:#1a1a1a;--brown:#fff;color:#fff;border-color:#4a2e1c;background-image:none;background-color:#1a1a1a;
+  box-shadow:inset 0 0 0 11px #6b4226,6px 6px 0 var(--ink)}
+.brook .bn-back::before{display:none}
+.brook .bn-list{background:rgba(255,255,255,.08)}
+.brook .bn-list .cur{color:#111}
+
+/* =====================================================================
+   PHONES: 2-column "reels" grid of small cards (name, picture, bounty)
+   ===================================================================== */
+@media(max-width:700px){
+  .bn-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;padding-top:16px}
+}
+.bn-reel{--paper:#e9d9b6;--brown:#3a2817;position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;padding:20px 9px 9px;cursor:pointer;
+  color:var(--brown);text-align:center;border:3px solid var(--ink);border-radius:6px;box-shadow:inset 0 0 30px rgba(110,66,20,.35),4px 4px 0 var(--ink);
+  -webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.bn-reel:active{transform:scale(.96)}
+.bn-reel:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.bn-reel::before{top:6px;width:10px;height:10px;margin-left:-5px}
+.bn-reel.rev{--paper:#cfc3a3}
+.bn-reel.cg{--paper:#d9cfb2;--brown:#1b1b1b}
+.bn-reel-name{margin:0;min-height:2.4em;display:flex;align-items:center;justify-content:center;font-size:.9rem;line-height:1.1;text-transform:uppercase}
+.bn-reel-name span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.bn-reel-img{position:relative;flex:none;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#2b2118;border:3px solid var(--brown)}
+.bn-reel-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bn-reel .bn-q{font-size:3.4rem}
+.bn-reel-amt{margin:0;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(.78rem,3.6vw,.95rem);line-height:1.2}
+.bn-reel .bn-min{font-size:.62em}
+.bn-reel.brook{--paper:#111;--brown:#fff;color:#fff;border-color:#4a2e1c;background-image:none;background-color:#111;box-shadow:inset 0 0 0 6px #6b4226,4px 4px 0 var(--ink)}
+.bn-reel.brook .bn-reel-name{color:#e7675a}
+.bn-reel.brook .bn-reel-img{border-color:#fff}
+
+/* ---------- full-screen poster (the normal poster inside, it flips by tapping) ---------- */
+html.bn-reel-lock{overflow:hidden}
+body.bn-reel-open .pg{display:none}        /* hide the My Progress pill while a poster is open */
+.bn-reel-view{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  background-color:#4d3020;background-image:var(--bn-wood);background-size:360px 240px;animation:bn-reel-in .22s ease}
+.bn-reel-bar{flex:none;display:flex;align-items:center;padding:10px 14px 0}
+.bn-reel-back{font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;padding:7px 18px;color:var(--ink,#141414);background:#f1c232;
+  border:3px solid var(--ink,#141414);border-radius:999px;box-shadow:3px 3px 0 var(--ink,#141414)}
+.bn-reel-back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bn-reel-stage{flex:1;min-height:0;display:flex;padding:18px 18px 16px}
+.bn-reel-stage .bn-card{flex:1;min-width:0;height:auto;display:flex;flex-direction:column;transform:none!important;box-shadow:none!important}
+.bn-reel-stage .bn-flip{flex:1;min-height:0;height:auto}
+@keyframes bn-reel-in{from{opacity:0;transform:scale(.94)}}
+
+@media(prefers-reduced-motion:reduce){
+  .bn-card,.bn-flip,.bn-front,.bn-back,.bn-reel{transition:none}
+  .bn-reel-view{animation:none}
+}

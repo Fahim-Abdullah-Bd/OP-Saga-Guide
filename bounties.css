@@ -32,33 +32,7 @@
 .tools .legend{margin:0}
 .empty{margin:0;padding:40px 20px;text-align:center;font-weight:700;font-size:1.2rem;color:#fff}
 
-/* ---------- wanted posters (flip cards) ---------- */
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 26px;max-width:1300px;margin:0 auto}
-.pcard{position:relative;perspective:1100px;transform:rotate(var(--rot,0deg));transition:transform .2s ease;outline:none}
-.pcard:nth-child(5n+1){--rot:-.8deg}.pcard:nth-child(5n+2){--rot:.6deg}.pcard:nth-child(5n+3){--rot:-.3deg}
-.pcard:nth-child(5n+4){--rot:.9deg}.pcard:nth-child(5n+5){--rot:-.5deg}
-.pcard:hover {transform: rotate(0) translateY(-8px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4); z-index: 3;}
-.pcard.flippable{cursor:pointer}
-.pcard:focus-visible .face{outline:4px solid #f1c232;outline-offset:4px}
-.pcard.revoked{filter:saturate(.55) sepia(.2)}              /* filter sits on the card, not on the 3D flip layer */
 
-/* the flip itself: front and back share one grid cell */
-.flip{display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.3,1)}
-.pcard.flipped .flip{transform:rotateY(180deg)}
-.face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.back{transform:rotateY(180deg)}
-/* belt and braces: some browsers let children (images, badges) show through backface-visibility,
-   so the hidden side is also made invisible exactly when the card passes the 90-degree edge-on point */
-.front,.back{transition:visibility 0s linear .14s}
-.back{visibility:hidden}
-.pcard.flipped .front{visibility:hidden}
-.pcard.flipped .back{visibility:visible}
-
-.poster{--paper:#e9d9b6;--brown:#3a2817;position:relative;display:flex;flex-direction:column;padding:14px 16px 12px;color:var(--brown);text-align:center;
-  background-color:var(--paper);background-image:var(--noise);background-size:150px 150px;background-blend-mode:multiply;
-  border:4px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);transition:box-shadow .2s ease}
-.poster::before{content:"";position:absolute;inset:6px;border:2px solid var(--brown);pointer-events:none;opacity:.6}
-.pcard:hover .poster{box-shadow:8px 10px 0 var(--ink),0 0 26px 6px rgba(241,194,50,.7)}
 .p-wanted{margin:2px 0 8px;font-size:clamp(2.1rem,4.6vw,2.7rem);letter-spacing:.06em;line-height:1}
 .photo-wrap{position:relative}
 .p-photo{aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#2b2118;border:4px solid var(--brown)}

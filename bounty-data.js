@@ -1,11 +1,26 @@
 /* =====================================================================
    BOUNTY DATA  -  one line per person:  ["Name", amount in Berries, "a" or "r", "image-file.jpg", {extras}]
-     "a" = active bounty      "r" = revoked / no longer active
+     amount = the person's NEWEST bounty (what the poster shows once the visitor has caught up)
+     "a" = active bounty      "r" = inactive (revoked / dead / captured / pardoned)
    Image (4th item) and {extras} (5th item) are optional. No image = big question mark on the poster.
    Images are looked up inside BOUNTY_IMG_DIR below.
    The page sorts by bounty itself, so new entries can go anywhere (the end is easiest).
 
+   WHEN IS A BOUNTY REVEALED?  (Spoiler Safety / My Progress)
+     Every bounty has a first-appearance point: the first time it shows up in each medium.
+     They live in bounty-points.js (one line per character, same name as here), as
+       [manga chapter, Toei episode, WIT episode, live action [season, episode]]      null = not in that medium (yet)
+     A bounty without a point uses BOUNTY_FIRST below (chapter 1, episode 1 ...), and the browser console warns about it.
+     A character appears once ANY of their bounties is revealed. The poster shows the newest bounty the visitor has reached,
+     and every older one revealed so far sits on the back as 1st, 2nd, 3rd ... Bounties that are still in the future are shown
+     nowhere. A past bounty that the series reveals late (Law's 80,000,000) stays hidden until its point, then slides in.
+
    EXTRAS (all optional, combine as needed):
+     pts:   [point, point, ...]           -> optional: points written right on the row (oldest bounty first, current LAST).
+                                             They win over the same character in bounty-points.js. Point = [ch,ep,wit,[s,e]] or {ch,ep,wit,la}.
+     off:   {ch:..,ep:..,wit:..,la:[..]}  -> only for "r" rows: the point where the bounty became inactive. Before that point the
+                                             poster is NOT marked inactive (so it does not spoil a death or an arrest).
+                                             Without "off", an "r" row is inactive as soon as it is visible.
      past:  [amounts, high to low]        -> poster can be flipped; the back lists the past bounties
             an entry can be [amount,"only alive"] to add a small note
      min:   true                          -> "at least" is printed before the amount (the real bounty may be higher)
@@ -14,9 +29,12 @@
                                              rank, and def = the default bounty for that rank (shown on the back)
      style: "brook"  +  title: "THE SK★BROOK"  -> the unique Brook poster design and its printed name
      note:  "text"                        -> extra line on the back of the poster
+   min / cg / style / note / off belong to the NEWEST bounty, so they only show once the visitor has reached it.
    ===================================================================== */
 window.BOUNTY_IMG_DIR = "OPSG Images/bounties/";   // folder that holds the poster photos
+window.BOUNTY_FIRST = { ch: 1, ep: 1, wit: 1, la: [1, 1] };   // default first-appearance point (see above)
 
+/* ...keep "window.BOUNTY_DATA = [" and all your rows below this line exactly as they are... */
 window.BOUNTY_DATA = [
   ["Gol D. Roger",5564800000,"r","Gold-Roger.jpeg"],
   ["Edward Newgate",5046000000,"r","Edward-Newgate.webp"],
@@ -58,7 +76,7 @@ window.BOUNTY_DATA = [
   ["Koby",500000000,"a","koby.avif",{"cg":{"n":5,"kind":"star","rank":"Captain","def":100000000}}],
   ["Prince Grus",500000000,"a","Prince-Grus.webp",{"cg":{"n":5,"kind":"star","rank":"Rear Admiral","def":200000000}}],
   ["Kujaku",500000000,"a","Kujaku.webp",{"cg":{"n":5,"kind":"star","rank":"Rear Admiral","def":200000000}}],
-  ["Santomaru",500000000,"a","Sentomaru.webp",{"cg":{"n":5,"kind":"star","rank":"Captain of the Science Unit","def":100000000}}],
+  ["Sentomaru",500000000,"a","Sentomaru.webp",{"cg":{"n":5,"kind":"star","rank":"Captain of the Science Unit","def":100000000}}],
   ["Black Maria",480000000,"a","black-maria.jpg"],
   ["Edward Weevil",480000000,"r","weevil.webp"],
   ["Sasaki",472000000,"a","Sasaki.webp"],
