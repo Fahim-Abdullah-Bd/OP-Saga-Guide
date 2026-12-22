@@ -315,7 +315,7 @@
 
 /* fruit name (top) and translated name */
 .fc-reel .fc-name{display:flex;align-items:center;justify-content:center;min-height:2.3em;margin:0;font-size:.95rem;line-height:1.1}
-.fc-reel .fc-name span,.fc-reel .fc-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.fc-reel .fc-name span,.fc-reel .fc-sub{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .fc-reel .fc-name::before,.fc-reel .fc-name::after{content:none}   /* no ❦ flourish on the small Mythical card */
 .fc-reel .fc-sub{margin:-2px 0 0;font-size:.74rem;line-height:1.2}
 

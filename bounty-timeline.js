@@ -1,13 +1,14 @@
 /* =====================================================================
-   BOUNTY POINTS  -  when each bounty was FIRST shown in the series (from your research).
-   One line per character, keyed by the SAME name used in bounty-data.js.
-   Each point is [manga chapter, Toei episode, WIT episode, live action [season, episode]]
-     null = not in that medium (yet).  WIT is null everywhere for now.
-   The points are listed OLDEST bounty first, and the character's current (newest) bounty LAST,
-   exactly like the bounties themselves. A late reveal (e.g. Law's 80,000,000, shown in chapter 1132)
-   simply stays hidden until the visitor reaches it, then slides in as the 1st bounty.
-   A "pts" list written on a row inside bounty-data.js wins over this table.
+   BOUNTY TIMELINE  -  everything about the bounties that changes as the story moves on.
+   Every line is keyed by the SAME name used in bounty-data.js. A "point" is where something first
+   shows up:  [manga chapter, Toei episode, WIT episode, live action [season, episode]]   (null = not in that medium)
+   Spoiler Safety / My Progress decides which points the visitor has reached.
    ===================================================================== */
+
+/* ---------- 1. FIRST APPEARANCES (BOUNTY_PTS) ----------
+   One point per bounty, OLDEST bounty first, the character's current (newest) bounty LAST.
+   A late reveal (e.g. Law's 80,000,000, shown in chapter 1132) stays hidden until its point, then slides in as the 1st bounty.
+   A "pts" list written on a row inside bounty-data.js wins over this table. */
 window.BOUNTY_PTS = {
   "Gol D. Roger": [[957,958,null,null]],
   "Edward Newgate": [[957,958,null,null]],
@@ -17,18 +18,18 @@ window.BOUNTY_PTS = {
   "Marshall D. Teach": [[925,917,null,null],[1059,1088,null,null]],
   "Dracule Mihawk": [[1058,1086,null,null]],
   "Buggy": [[96,45,null,[1,1]],[1058,1086,null,null]],
-  "Luffy": [[96,45,null,null],[213,130,null,null],[435,320,null,null],[601,521,null,null],[801,746,null,null],[903,878,null,null],[1053,1080,null,[1,8]]],
+  "Monkey D. Luffy": [[96,45,null,[1,8]],[213,130,null,null],[435,320,null,null],[601,521,null,null],[801,746,null,null],[903,878,null,null],[1053,1080,null,null]],
   "Trafalgar Law": [[1132,1162,null,null],[498,392,null,null],[659,585,null,null],[801,746,null,null],[1053,1080,null,null]],
   "Eustass Kid": [[498,392,null,null],[677,603,null,null],[1053,1080,null,null]],
-  "Loki": [[1130,1161,null,null]],
+  "Loki": [[1130,null,null,null]],
   "Crocodile": [[126,77,null,[2,8]],[1058,1086,null,null]],
-  "Dorry": [[118,72,null,[2,4]],[1130,1160,null,null]],
-  "Brogy": [[118,72,null,[2,4]],[1130,1160,null,null]],
+  "Dorry": [[118,72,null,[2,4]],[1130,null,null,null]],
+  "Brogy": [[118,72,null,[2,4]],[1130,null,null,null]],
   "Boa Hancock": [[522,416,null,null],[1059,1087,null,null]],
   "King": [[1023,1046,null,null]],
   "Marco": [[1017,1038,null,null]],
   "Queen": [[935,930,null,null]],
-  "Zoro": [[213,130,null,null],[435,320,null,null],[801,746,null,null],[1058,1086,null,null]],
+  "Roronoa Zoro": [[213,130,null,null],[435,320,null,null],[801,746,null,null],[1058,1086,null,null]],
   "Jinbe": [[623,542,null,null],[528,422,null,null],[829,789,null,null],[1058,1086,null,null]],
   "Charlotte Katakuri": [[860,829,null,null]],
   "Sanji": [[435,320,null,null],[801,746,null,null],[903,878,null,null],[1058,1086,null,null]],
@@ -157,7 +158,81 @@ window.BOUNTY_PTS = {
   "Koby": [[1082,1116,null,null]],
   "Prince Grus": [[1082,1116,null,null]],
   "Kujaku": [[1082,1116,null,null]],
-  "Sentomaru": [[1130,1160,null,null]],
+  "Santomaru": [[1130,1160,null,null]],
   "Hibari": [[1082,1116,null,null]],
   "Helmeppo": [[1082,1116,null,null]],
+};
+
+/* ---------- 2. ACTIVE / INACTIVE (BOUNTY_STATUS) ----------
+   For the bounty on the poster. Each line is a list of events, in story order:
+     ["a"]  or  ["i"]               how the bounty was first revealed (active / inactive), no point needed
+     ["a", ch, ep, wit, la]         it became (or became again) ACTIVE at this point
+     ["i", ch, ep, wit, la]         it became (or became again) INACTIVE at this point
+   An array applies to the character's NEWEST bounty. To describe an older bounty use { "1": [ ... ] }, where 1 = the OLDEST
+   bounty, 2 = the next one, and so on ("cur" = the newest). Characters that are not listed here fall back to the old "r" flag
+   in bounty-data.js (inactive as soon as they are visible). */
+window.BOUNTY_STATUS = {
+  "Portgas D. Ace": [["i"]],
+  "Gol D. Roger": [["i"]],
+  "Edward Newgate": [["i"]],
+  "Izou": [["a"],["i",1052,1079]],
+  "Edward Weevil": [["i"],["a",956,957],["i",1073,1105]],
+  "Pedro": [["a"],["i",878,850]],
+  "Donquixote Doflamingo": [["i"]],
+  "Bartholomew Kuma": [["i"],["a",956,957]],
+  "Fisher Tiger": [["i"]],
+  "Trebol": [["i"]],
+  "Diamante": [["i"]],
+  "Pica": [["i"]],
+  "Crocodile": {"1":[["i"],["a",540,441]]},
+  "Chadros Higelyges": [["a"],["i",695,621]],
+  "Boa Hancock": {"1":[["i"],["a",956,957]]},
+  "Nico Olvia": [["i"]],
+  "Lao G": [["i"]],
+  "Devil Dias": [["i"]],
+  "Señor Pink": [["i"]],
+  "Boa Sandersonia": [["i"],["a",956,957]],
+  "Boa Marigold": [["i"],["a",956,957]],
+  "Bentham (Mr. 2 Bon Clay)": [["i"]],
+  "Gladius": [["i"]],
+  "Demato Black": [["a"],["i",601,521]],
+  "Arlong": [["a"],["i",94,44]],
+  "Dellinger": [["i"]],
+  "Machvise": [["i"]],
+  "Kuroobi": [["i"]],
+  "Jango": [["a"],["i",172,102]],
+  "Higuma": [["i"]],
+  "Chew": [["i"]],
+  "Porchemy": [["i"]],
+};
+
+/* ---------- 3. PHOTOS (BOUNTY_IMGS) ----------
+   Change the poster photo of a character at any chapter / episode (looks change a lot after timeskips and new arcs).
+   One line per character, oldest photo first:   [ "file.webp", ch, ep, wit, [season, episode] ]
+   The photo written in bounty-data.js is used until the first photo listed here is reached; after that the newest
+   photo the visitor has reached is shown, on the poster, in the small card and in the full-size viewer.
+   A photo with no episode number (null / left out) is not shown to visitors who prioritise that medium, so give
+   every medium a number if the photo should change there too. Files are looked up in BOUNTY_IMG_DIR.
+   Example (the file names are only for show):
+     "Franky": [ ["franky-water7.webp", 322, 229], ["franky-new-look.webp", 801, 746, null, null] ],
+*/
+window.BOUNTY_IMGS = {
+  "Monkey D. Luffy": [["Luffy2.jpg", 599,519,null,null],["Luffy.webp", 1053,1080,null,null]],
+  "Franky": [["Franky2.webp", 599,519,null,null], ["franky.jpeg", 1058,1086,null,null]],
+  "Nami": [["nami.jpeg", 599,519,null,null], ["Nami3.jpg", 1058,1086,null,null]],
+  "Roronoa Zoro": [["Zoro2.webp", 599,519,null,null],["Zoro.jpg", 1058,1086,null,null]],
+  "Sanji": [["Sanji2.webp", 599,519,null,null],["Sanji-Prince.jpg", 842,806,null,null],["Sanji.jpg", 1058,1086,null,null]],
+  "Usopp": [["Usopp2.jpg", 599,519,null,null],["usopp.avif", 1058,1086,null,null]],
+  "Chopper": [["chopper.webp", 599,519,null,null]],
+  "Buggy": [["buggy.jpg", 803,752,null,null]],
+  "Trafalgar Law": [["Law.webp", 659,584,null,null]],
+  "Eustass Kid": [["Kid.jpg", 677,603,null,null]],
+  "Killer": [["Killer.webp", 677,603,null,null]],
+  "Basil Hawkins": [["basil-hawkins.webp", 677,603,null,null]],
+  "Scratchmen Apoo": [["scratchmen apoo.webp", 677,603,null,null]],
+  "Capone Bege": [["Capone-Bege.webp", 795,739,null,null]],
+  "Jewelry Bonney": [["bonney.jpg", 700,629,null,null]],
+  "X Drake": [["x-drake.webp", 727,736,null,null]],
+  "Urouge": [["urouge.png", 793,736,null,null]],
+  "Bellamy": [["bellamy.webp", 704,634,null,null]],
 };

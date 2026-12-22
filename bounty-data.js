@@ -8,8 +8,9 @@
 
    WHEN IS A BOUNTY REVEALED?  (Spoiler Safety / My Progress)
      Every bounty has a first-appearance point: the first time it shows up in each medium.
-     They live in bounty-points.js (one line per character, same name as here), as
+     They live in bounty-timeline.js (one line per character, same name as here), as
        [manga chapter, Toei episode, WIT episode, live action [season, episode]]      null = not in that medium (yet)
+     That file also holds the active/inactive changes of each bounty and the photo changes (see its comments).
      A bounty without a point uses BOUNTY_FIRST below (chapter 1, episode 1 ...), and the browser console warns about it.
      A character appears once ANY of their bounties is revealed. The poster shows the newest bounty the visitor has reached,
      and every older one revealed so far sits on the back as 1st, 2nd, 3rd ... Bounties that are still in the future are shown
@@ -18,9 +19,7 @@
    EXTRAS (all optional, combine as needed):
      pts:   [point, point, ...]           -> optional: points written right on the row (oldest bounty first, current LAST).
                                              They win over the same character in bounty-points.js. Point = [ch,ep,wit,[s,e]] or {ch,ep,wit,la}.
-     off:   {ch:..,ep:..,wit:..,la:[..]}  -> only for "r" rows: the point where the bounty became inactive. Before that point the
-                                             poster is NOT marked inactive (so it does not spoil a death or an arrest).
-                                             Without "off", an "r" row is inactive as soon as it is visible.
+     off:   {ch:..,ep:..,wit:..,la:[..]}  -> old way, only for "r" rows with no entry in bounty-timeline.js (BOUNTY_STATUS replaces it).
      past:  [amounts, high to low]        -> poster can be flipped; the back lists the past bounties
             an entry can be [amount,"only alive"] to add a small note
      min:   true                          -> "at least" is printed before the amount (the real bounty may be higher)
@@ -28,8 +27,10 @@
                                           -> Cross Guild "REWARD" poster with n crowns/stars (kind: "crown" or "star"),
                                              rank, and def = the default bounty for that rank (shown on the back)
      style: "brook"  +  title: "THE SK★BROOK"  -> the unique Brook poster design and its printed name
+     styleFrom: 2                         -> the unique poster starts at this bounty (1 = the oldest). Without it, only the newest bounty gets it.
+                                             Brook's row needs  "styleFrom":2  (his 2nd bounty and the newest one use the unique poster)
      note:  "text"                        -> extra line on the back of the poster
-   min / cg / style / note / off belong to the NEWEST bounty, so they only show once the visitor has reached it.
+   min / cg / note / off belong to the NEWEST bounty, so they only show once the visitor has reached it.
    ===================================================================== */
 window.BOUNTY_IMG_DIR = "OPSG Images/bounties/";   // folder that holds the poster photos
 window.BOUNTY_FIRST = { ch: 1, ep: 1, wit: 1, la: [1, 1] };   // default first-appearance point (see above)
@@ -43,10 +44,10 @@ window.BOUNTY_DATA = [
   ["Shanks",4048900000,"a","Shanks.webp",{"past":[1040000000]}],
   ["Marshall D. Teach",3996000000,"a","Marshall-D-Teach.webp",{"past":[2247600000]}],
   ["Dracule Mihawk",3590000000,"a","dracule-mihawk.jpeg"],
-  ["Buggy",3189000000,"a","buggy.jpg",{"past":[15000000]}],
-  ["Luffy",3000000000,"a","Luffy.webp",{"past":[1500000000,500000000,400000000,300000000,100000000,30000000]}],
-  ["Trafalgar Law",3000000000,"a","Law.webp",{"past":[500000000,440000000,200000000,80000000]}],
-  ["Eustass Kid",3000000000,"a","Kid.jpg",{"past":[470000000,315000000]}],
+  ["Buggy",3189000000,"a","Buggy.jpg",{"past":[15000000]}],
+  ["Monkey D. Luffy",3000000000,"a","Luffy (2).webp",{"past":[1500000000,500000000,400000000,300000000,100000000,30000000]}],
+  ["Trafalgar Law",3000000000,"a","Law.png",{"past":[500000000,440000000,200000000,80000000]}],
+  ["Eustass Kid",3000000000,"a","Kid1.jpg",{"past":[470000000,315000000]}],
   ["Monkey D. Garp",3000000000,"a","garp.png",{"cg":{"n":3,"kind":"crown","rank":"Vice Admiral","def":500000000}}],
   ["Loki",2600000000,"a","Loki.jpeg"],
   ["Crocodile",1965000000,"a","crocodile.jpeg",{"past":[81000000]}],
@@ -56,10 +57,10 @@ window.BOUNTY_DATA = [
   ["King",1390000000,"a","King.avif"],
   ["Marco",1374000000,"a","Marco.avif"],
   ["Queen",1320000000,"a","Queen.webp"],
-  ["Zoro",1111000000,"a","Zoro.jpg",{"past":[320000000,120000000,60000000]}],
+  ["Roronoa Zoro",1111000000,"a","Zoro1.jpg",{"past":[320000000,120000000,60000000]}],
   ["Jinbe",1100000000,"a","jinbe.jpg",{"past":[438000000,250000000,76000000]}],
   ["Charlotte Katakuri",1057000000,"a","charlotte-katakuri.avif"],
-  ["Sanji",1032000000,"a","Sanji.jpg",{"past":[330000000,[177000000,"only alive"],77000000]}],
+  ["Sanji",1032000000,"a","Sanji1.jpg",{"past":[330000000,[177000000,"only alive"],77000000]}],
   ["Jack",1000000000,"a","jack.webp"],
   ["Charlotte Smoothie",932000000,"a","charlotte-smoothie.png"],
   ["Nico Robin",930000000,"a","egghead.jpg",{"past":[130000000,80000000,79000000]}],
@@ -72,7 +73,7 @@ window.BOUNTY_DATA = [
   ["Who's-Who",546000000,"a","who's-who.jpg"],
   ["Chinjao",542000000,"a","Chinjao.webp"],
   ["Izou",510000000,"r","izou.jpg"],
-  ["Usopp",500000000,"a","usopp.avif",{"past":[200000000,30000000]}],
+  ["Usopp",500000000,"a","Usopp1.jpg",{"past":[200000000,30000000]}],
   ["Koby",500000000,"a","koby.avif",{"cg":{"n":5,"kind":"star","rank":"Captain","def":100000000}}],
   ["Prince Grus",500000000,"a","Prince-Grus.webp",{"cg":{"n":5,"kind":"star","rank":"Rear Admiral","def":200000000}}],
   ["Kujaku",500000000,"a","Kujaku.webp",{"cg":{"n":5,"kind":"star","rank":"Rear Admiral","def":200000000}}],
@@ -81,21 +82,21 @@ window.BOUNTY_DATA = [
   ["Edward Weevil",480000000,"r","weevil.webp"],
   ["Sasaki",472000000,"a","Sasaki.webp"],
   ["Belo Betty",457000000,"a","bello-betty.webp"],
-  ["Tamago",429000000,"a","Tamago.webp"],
+  ["Tamago",429000000,"a","Tamago1.avif"],
   ["Ulti",400000000,"a","ulti.jpg"],
   ["Karasu",400000000,"a","Karasu.jpg"],
-  ["Franky",394000000,"a","franky.jpeg",{"past":[94000000,44000000]}],
-  ["Brook",383000000,"a","brook.png",{"past":[83000000,33000000],"style":"brook","title":"THE SK★BROOK","note":"His wanted poster has a unique design in the series."}],
+  ["Franky",394000000,"a","Franky1.webp",{"past":[94000000,44000000]}],
+  ["Brook",383000000,"a","brook.png",{"past":[83000000,33000000],"style":"brook","styleFrom":2,"title":"THE SK★BROOK","note":"His wanted poster has a unique design in the series."}],
   ["Pedro",382000000,"r","pedro.webp"],
-  ["Nami",366000000,"a","nami.jpeg",{"past":[66000000,16000000]}],
-  ["Scratchmen Apoo",350000000,"a","scratchmen apoo.webp",{"past":[198000000]}],
-  ["Capone Bege",350000000,"a","Capone-Bege.webp",{"past":[300000000,138000000]}],
+  ["Nami",366000000,"a","Nami1.jpeg",{"past":[66000000,16000000]}],
+  ["Scratchmen Apoo",350000000,"a","Scratchmen-Apoo1.jpg",{"past":[198000000]}],
+  ["Capone Bege",350000000,"a","Capone-Bege1.webp",{"past":[300000000,138000000]}],
   ["Donquixote Doflamingo",340000000,"r","doflamingo.webp"],
   ["Cavendish",330000000,"a","cavendish.png",{"past":[280000000]}],
   ["Pekoms",330000000,"a","pekoms.jpg"],
-  ["Basil Hawkins",320000000,"a","basil-hawkins.webp",{"past":[249000000]}],
+  ["Basil Hawkins",320000000,"a","Basil-Hawkins1.webp",{"past":[249000000]}],
   ["Gecko Moria",320000000,"a","Gecko_Moria.webp"],
-  ["Jewelry Bonney",320000000,"a","bonney.jpg",{"past":[140000000]}],
+  ["Jewelry Bonney",320000000,"a","Bonney.jpeg",{"past":[140000000]}],
   ["Lindbergh",316000000,"a","Lindbergh.webp"],
   ["Charlotte Daifuku",300000000,"a","charlotte-daifuku.webp"],
   ["Charlotte Oven",300000000,"a","charlotte-oven.jpg"],
@@ -104,18 +105,18 @@ window.BOUNTY_DATA = [
   ["Morley",293000000,"a","Morley.webp"],
   ["Page One",290000000,"a","page-1.jpg"],
   ["Fisher Tiger",230000000,"r","fisher-tiger.jpg"],
-  ["X Drake",222000000,"a","x-drake.webp"],
+  ["X Drake",222000000,"a","X-Drake.png"],
   ["Sai",210000000,"a","sai.jpg"],
   ["Squard",210000000,"a","Squard.webp"],
   ["Caribou",210000000,"a","Caribou.webp"],
   ["Bartolomeo",200000000,"a","bartolomeo.jpg",{"past":[150000000]}],
-  ["Killer",200000000,"a","Killer.webp",{"past":[162000000]}],
+  ["Killer",200000000,"a","Killer1.jpg",{"past":[162000000]}],
   ["Hibari",200000000,"a","hibari.jpg",{"cg":{"n":2,"kind":"star","rank":"Commander","def":1000000}}],
-  ["Bellamy",195000000,"a","bellamy.webp",{"past":[55000000]}],
+  ["Bellamy",195000000,"a","Bellamy1.webp",{"past":[55000000]}],
   ["Coribou",190000000,"a","Coribou.webp"],
   ["Orlumbus",148000000,"a","orlumbus.jpg"],
   ["Charlotte Mont-d'Or",120000000,"a","Charlotte_Mont_d'Or.webp"],
-  ["Urouge",108000000,"a","urouge.png"],
+  ["Urouge",108000000,"a","Urouge1.jpg"],
   ["Bobbin",105500000,"a","Bobbin.webp"],
   ["Kinoko",100000000,"a","kinoko.webp",{"min":true}],
   ["Emporio Ivankov",100000000,"a","Emporio_Ivankov.webp",{"min":true}],
@@ -186,5 +187,5 @@ window.BOUNTY_DATA = [
   ["Porchemy",3400000,"r","Porchemy.webp"],
   ["Babe (Mr. 4)",3200000,"a","Mr-4.jpg"],
   ["Bepo",1500,"a","Bepo.png",{"past":[500]}],
-  ["Chopper",1000,"a","chopper.webp",{"past":[100,50]}]
+  ["Chopper",1000,"a","Chopper1.jpg",{"past":[100,50]}]
 ];

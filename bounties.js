@@ -45,6 +45,7 @@
   const DATA = window.BOUNTY_DATA || [], DIR = window.BOUNTY_IMG_DIR || '';
   const FIRST = window.BOUNTY_FIRST || { ch: 1, ep: 1, wit: 1, la: [1, 1] };   // used for every bounty that has no point of its own yet
   const TABLE = window.BOUNTY_PTS || {};                            // bounty-points.js: name -> [[ch, ep, wit, [season, episode]], ...] oldest first
+  const STATUS = window.BOUNTY_STATUS || {}, IMGS = window.BOUNTY_IMGS || {};   // bounty-timeline.js: active/inactive events and photo changes
   const ptOf = p => !p ? FIRST : Array.isArray(p) ? { ch: p[0], ep: p[1], wit: p[2], la: p[3] } : p;   // a point can be [ch,ep,wit,la] or {ch,ep,wit,la}
   const FINE = 'Because this work is a fiction, any resemblance to actual persons, living or dead, or real organizations is purely coincidental.';
   const FINE_CG = 'Bounty issued by the Cross Guild. Subject may be delivered either dead or alive.';
@@ -66,19 +67,32 @@
     const pts = Array.isArray(x.pts) ? x.pts : (TABLE[name] || []);   // points, one per bounty, oldest first (a row's own "pts" wins over bounty-points.js)
     if (Object.keys(TABLE).length && pts.length !== b.length) console.warn('Bounties: "' + name + '" has ' + b.length + ' bounties but ' + pts.length + ' points (missing ones use BOUNTY_FIRST).');
     b.forEach((e, k) => { e.pt = rv(ptOf(pts[k])); });
-    return Object.assign({ id: i, name, amount, revoked: st === 'r', img: img || '' }, x, { b });
+    /* active / inactive events: ["a"|"i"] first, then ["a"|"i", ch, ep, wit, la] ... ; an array = the newest bounty, {"1": [...]} = bounty number 1 (oldest) */
+    const sraw = STATUS[name], stl = {};
+    if (Array.isArray(sraw)) stl[b.length] = sraw;
+    else if (sraw) Object.keys(sraw).forEach(k => { stl[k === 'cur' ? b.length : +k] = sraw[k]; });
+    Object.keys(stl).forEach(k => { stl[k] = stl[k].map((e, n) => ({ inactive: e[0] === 'i', pt: n ? rv(ptOf(e.slice(1))) : null })); });
+    /* photo changes: ["file", ch, ep, wit, la] or {img, ch, ep, wit, la}, oldest first */
+    const imgs = (IMGS[name] || []).map(e => Array.isArray(e) ? { src: e[0], pt: rv(ptOf(e.slice(1))) } : { src: e.src || e.img, pt: rv(e) });
+    return Object.assign({ id: i, name, amount, revoked: st === 'r', img: img || '' }, x, { b, st: stl, imgs });
   }).sort((a, b) => b.amount - a.amount);
+  [...Object.keys(STATUS), ...Object.keys(IMGS)].forEach(n => { if (!DATA.some(d => d[0] === n)) console.warn('Bounties: bounty-timeline.js has "' + n + '", but bounty-data.js has no such name.'); });
 
   /* the poster as the visitor should see it right now (null = the character is not revealed yet) */
   function viewOf(r) {
     const s = r.b.filter(e => seen(e.pt));
     if (!s.length) return null;
-    const cur = s[s.length - 1], last = cur === r.b[r.b.length - 1];   // "last" = the newest bounty in the data has been reached
+    const cur = s[s.length - 1], idx = r.b.indexOf(cur), last = idx === r.b.length - 1;   // "last" = the newest bounty in the data has been reached
     const cg = last && r.cg ? r.cg : null;
+    const brook = r.style === 'brook' && idx + 1 >= (r.styleFrom || r.b.length);   // the unique poster starts at bounty number "styleFrom" (default: the newest)
+    const tl = r.st[idx + 1];                                      // active / inactive events of THIS bounty (bounty-timeline.js)
+    let inactive;
+    if (tl) { inactive = tl[0].inactive; tl.slice(1).forEach(e => { if (seen(e.pt)) inactive = e.inactive; }); }
+    else inactive = !!(r.revoked && last && (!r.off || seen(rv(r.off))));   // old way: the row's "r" flag (+ optional "off" point)
+    const im = r.imgs.filter(e => seen(e.pt)).pop();               // newest photo the visitor has reached
     return {
-      r, amount: cur.a, min: !!(last && r.min), cg,
-      brook: !!(last && r.style === 'brook'), note: last ? (r.note || '') : '',
-      inactive: !!(r.revoked && last && (!r.off || seen(rv(r.off)))),   // "off" (optional) = when the bounty stopped being active
+      r, amount: cur.a, min: !!(last && r.min), cg, brook, note: (last || brook) ? (r.note || '') : '',
+      inactive, img: im ? im.src : r.img,
       past: s.slice(0, -1).map((e, k) => ({ a: e.a, n: e.n, nth: k + 1 })).reverse(),   // newest first, nth = 1st, 2nd ...
       flippable: !!cg || s.length > 1
     };
@@ -109,13 +123,14 @@
     const r = v.r, title = titleOf(v), el = document.createElement('article');
     el.className = 'bn-card' + (v.inactive ? ' rev' : '') + (v.cg ? ' cg' : '') + (v.brook ? ' brook' : '') + (v.flippable ? ' flippable' : '');
     el.setAttribute('aria-label', r.name + ', bounty ' + (v.min ? 'at least ' : '') + fmt(v.amount) + ' Berries' + (v.inactive ? ', inactive' : ''));
-    const photo = r.img ? '<img src="' + esc(DIR + r.img) + '" alt="' + esc(r.name) + '" loading="lazy">' : '<span class="bn-q" aria-hidden="true">?</span>';
+    const photo = v.img ? '<img src="' + esc(DIR + v.img) + '" alt="' + esc(r.name) + '" loading="lazy">' : '<span class="bn-q" aria-hidden="true">?</span>';
+    const zoom = v.img ? '<button class="bn-zoom" type="button" aria-label="View the photo of ' + esc(r.name) + ' full size">⤢</button>' : '';
     const hint = v.flippable ? '<span class="bn-hint" aria-hidden="true">↻ ' + (v.cg ? 'Details' : 'Past bounties') + '</span>' : '';
     const icons = v.cg ? Array(v.cg.n).fill(v.cg.kind === 'crown' ? CROWN : STAR).join('') : '';
     el.innerHTML =
       '<div class="bn-flip"><div class="bn-poster bn-face bn-front">' +
         '<h3 class="bn-wanted">' + (v.cg ? 'REWARD' : 'WANTED') + '</h3>' +
-        '<div class="bn-photo-wrap"><div class="bn-photo">' + photo + '</div>' + hint + '</div>' +
+        '<div class="bn-photo-wrap"><div class="bn-photo">' + photo + '</div>' + zoom + hint + '</div>' +
         (v.cg ? '<div class="bn-rank">' + icons + '</div>'
               : '<p class="bn-dead">' + (v.brook ? 'DEAD <small>or</small> ALIVE' : 'DEAD OR ALIVE') + '</p>') +
         '<h4 class="bn-name' + (title.length > 24 ? ' long' : '') + '"><span>' + esc(title) + '</span></h4>' +
@@ -124,7 +139,7 @@
         (v.inactive ? '<span class="bn-stamp">' + STAMP + '</span>' : '') +
       '</div>' + (v.flippable ? backHTML(v) : '') + '</div>';
     const img = el.querySelector('img');                                 // missing image -> question mark
-    if (img) img.addEventListener('error', () => { img.parentNode.innerHTML = '<span class="bn-q" aria-hidden="true">?</span>'; });
+    if (img) img.addEventListener('error', () => { img.parentNode.innerHTML = '<span class="bn-q" aria-hidden="true">?</span>'; const z = el.querySelector('.bn-zoom'); if (z) z.remove(); });
     if (v.flippable) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-pressed', 'false'); }
     return el;
   }
@@ -134,7 +149,11 @@
     c.querySelector('.bn-front').setAttribute('aria-hidden', on);
     c.querySelector('.bn-back').setAttribute('aria-hidden', !on);
   }
-  const cardClick = e => { const c = e.target.closest('.bn-card.flippable'); if (c) flip(c); };
+  const cardClick = e => {
+    const z = e.target.closest('.bn-zoom') || (e.target.matches('.bn-photo img') ? e.target : null);   // the photo or the ⤢ button opens the viewer and never flips
+    if (z) { openViewer(z.closest('.bn-photo-wrap'), z); return; }
+    const c = e.target.closest('.bn-card.flippable'); if (c) flip(c);
+  };
   const cardKey = e => {
     const c = e.target.closest && e.target.closest('.bn-card.flippable');
     if (c && c === e.target && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(c); }
@@ -148,7 +167,7 @@
     el.className = 'bn-reel' + (v.inactive ? ' rev' : '') + (v.cg ? ' cg' : '') + (v.brook ? ' brook' : '');
     el.tabIndex = 0; el.setAttribute('role', 'button');
     el.setAttribute('aria-label', 'Open ' + r.name + ', bounty ' + (v.min ? 'at least ' : '') + fmt(v.amount) + ' Berries' + (v.inactive ? ', inactive' : ''));
-    const photo = r.img ? '<img src="' + esc(DIR + r.img) + '" alt="' + esc(r.name) + '" loading="lazy" decoding="async">' : '<span class="bn-q" aria-hidden="true">?</span>';
+    const photo = v.img ? '<img src="' + esc(DIR + v.img) + '" alt="' + esc(r.name) + '" loading="lazy" decoding="async">' : '<span class="bn-q" aria-hidden="true">?</span>';
     el.innerHTML = '<h3 class="bn-reel-name"><span>' + esc(title) + '</span></h3><div class="bn-reel-img">' + photo + '</div>' +
       '<p class="bn-reel-amt">' + (v.min ? '<span class="bn-min">at least</span> ' : '') + '฿' + fmt(v.amount) + '-</p>';
     const img = el.querySelector('img');
@@ -186,11 +205,11 @@
     if (reel.hidden) return;
     if (reelPushed) history.back(); else hideReel();               // history.back() fires "popstate", which calls hideReel()
   }
-  window.addEventListener('popstate', () => { if (!reel.hidden) hideReel(); });
+  window.addEventListener('popstate', () => { if (!reel.hidden) { closeViewer(); hideReel(); } });
   reel.querySelector('.bn-reel-back').addEventListener('click', closeReel);
   reelStage.addEventListener('click', cardClick);
   reelStage.addEventListener('keydown', cardKey);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !reel.hidden) closeReel(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !reel.hidden && lb.hidden) closeReel(); });
 
   board.addEventListener('click', e => {
     const t = e.target.closest('.bn-reel');
@@ -202,6 +221,37 @@
     cardKey(e);
   });
   mobile.addEventListener('change', () => { closeReel(); update(); });   // rotating / resizing across 700px switches between grid and big posters
+
+  /* ---------- full-size viewer (floating window), same as the other pages ---------- */
+  const lb = document.createElement('div');
+  lb.className = 'bn-lb'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Full size viewer');
+  lb.innerHTML = '<div class="bn-lb-box"><button class="bn-lb-close" type="button" aria-label="Close viewer">✕</button><div class="bn-lb-media"></div><p class="bn-lb-cap"></p></div>';
+  document.body.appendChild(lb);
+  let lbOpener = null;
+  function openViewer(wrap, opener) {
+    const m = wrap && wrap.querySelector('img'); if (!m) return;
+    const el = document.createElement('img'); el.alt = m.alt; el.src = m.currentSrc || m.src;
+    lb.querySelector('.bn-lb-media').replaceChildren(el);
+    lb.querySelector('.bn-lb-cap').textContent = m.alt;
+    lbOpener = opener; lb.hidden = false; document.body.style.overflow = 'hidden';
+    lb.querySelector('.bn-lb-close').focus();
+  }
+  function closeViewer() {
+    if (lb.hidden) return;
+    lb.hidden = true; lb.querySelector('.bn-lb-media').replaceChildren();
+    document.body.style.overflow = '';
+    if (lbOpener && document.contains(lbOpener)) lbOpener.focus();
+    lbOpener = null;
+  }
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.bn-lb-close')) closeViewer(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeViewer();
+    else if (e.key === 'Tab') {                                    // keep keyboard focus inside the window
+      const f = [...lb.querySelectorAll('button')], i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
 
   /* ---------- dropdown menus: Order, Status, Issued by ---------- */
   const dds = [...document.querySelectorAll('.bn-dd')];
@@ -272,7 +322,7 @@
   const stat = (k, v) => document.querySelectorAll('[data-stat="' + k + '"]').forEach(e => e.textContent = v);
   let all = [], list = [];
   const cache = new Map();                                          // a built card / small card is reused while nothing on it has changed
-  const sigOf = v => [mobile.matches ? 'm' : 'd', v.amount, v.past.map(p => p.a + (p.n || '')).join('.'), v.inactive, !!v.cg, v.brook, v.min, v.note].join('|');
+  const sigOf = v => [mobile.matches ? 'm' : 'd', v.amount, v.past.map(p => p.a + (p.n || '')).join('.'), v.inactive, !!v.cg, v.brook, v.min, v.note, v.img].join('|');
   function elOf(v) {
     const key = v.r.id + (mobile.matches ? 'm' : 'd'), s = sigOf(v), c = cache.get(key);
     if (c && c.s === s) return c.el;
