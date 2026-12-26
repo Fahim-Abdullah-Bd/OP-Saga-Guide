@@ -268,11 +268,11 @@
   /* ---------- the progress bar ---------- */
   const CSS = [
     '[data-opsg-hid]{display:none!important}',
-    '.pg{position:fixed;left:16px;bottom:16px;z-index:900;font-family:"Space Grotesk",system-ui,sans-serif;color:#141414}',
+    '.pg{position:fixed;left:16px;bottom:calc(var(--pg-lift,0px) + 16px);z-index:900;font-family:"Space Grotesk",system-ui,sans-serif;color:#141414}',
     '.pg-pill{display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:8px 16px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;color:#141414;background:#f1c232;border:3px solid #141414;border-radius:999px;box-shadow:4px 4px 0 #141414;transition:transform .2s,box-shadow .2s}',
     '.pg-pill:hover,.pg-pill:focus-visible{transform:translateY(-3px);outline:none;box-shadow:4px 7px 0 #141414,0 0 22px 5px rgba(241,194,50,.75)}',
     '.pg-pill .pg-sum{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-    '.pg-panel{position:absolute;left:0;bottom:calc(100% + 12px);width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;padding:16px;background:#fff;border:4px solid #141414;border-radius:22px;box-shadow:6px 6px 0 #141414}',
+    '.pg-panel{position:absolute;left:0;bottom:calc(100% + 12px);width:min(400px,calc(100vw - 32px));max-height:max(160px,calc(100vh - 110px - var(--pg-lift,0px)));overflow:auto;padding:16px;background:#fff;border:4px solid #141414;border-radius:22px;box-shadow:6px 6px 0 #141414}',
     '.pg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pg-head b{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.25rem}',
     '.pg-x{width:32px;height:32px;display:grid;place-items:center;padding:0;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:#e02600;border:3px solid #141414;border-radius:50%}',
     '.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-items:start}.pg-grid label,.pg-prio{display:grid;gap:3px;font-size:.78rem;font-weight:700}',
@@ -295,7 +295,7 @@
     'td.group.arc-done{filter:brightness(1.12);box-shadow:inset 0 0 0 9999px rgba(255,236,130,.3),inset 0 0 14px rgba(255,200,0,.95)}',
     'tr.arc-done td.name::before,tr.arc-done td.sub::before,td.group.arc-done::before{content:"✔ ";font-weight:800}',
     '@keyframes pg-shine{0%{background-position:130% 0}60%,100%{background-position:-30% 0}}',
-    '@media(max-width:600px){.pg{left:10px;bottom:10px}.pg-grid{grid-template-columns:1fr 1fr}}',
+    '@media(max-width:600px){.pg{left:10px;bottom:calc(var(--pg-lift,0px) + 10px)}.pg-grid{grid-template-columns:1fr 1fr}}',
     '@media(prefers-reduced-motion:reduce){tr.arc-done td{animation:none}.pg-pill,.pg-b,.pg-switch,.pg-cu{transition:none}}',
     '@media print{.pg,#opsgGate{display:none}}'
   ].join('');
@@ -328,6 +328,11 @@
     ui.pill.addEventListener('click', () => toggle(ui.panel.hidden));
     w.querySelector('.pg-x').addEventListener('click', () => { toggle(false); ui.pill.focus(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ui.panel.hidden) { toggle(false); ui.pill.focus(); } });
+    document.addEventListener('pointerdown', e => {                       // click / tap anywhere outside the widget closes the panel
+      if (ui.panel.hidden || w.contains(e.target)) return;
+      if (e.target.closest('[data-a="open"]')) return;                    // the saga page's "open My Progress" button keeps working
+      toggle(false);
+    });
     ui.inputs.forEach(i => {                                             // one timer per box, so two quick edits never cancel each other
       let t; const save = () => { clearTimeout(t); set({ [i.dataset.k]: int(i.value) }); };
       i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(save, 350); });
@@ -366,8 +371,27 @@
     latest, isCaughtUp, catchUp,
     _test: { parseCell, parseLive, rowDone, clean } };
 
+  /* keep the My Progress pill above the footer: when the footer scrolls into view, lift the pill by the same amount */
+  function wireDock() {
+    const footer = document.querySelector('body > footer') || document.querySelector('footer');
+    if (!footer || !ui) return;
+    let raf = 0;
+    const dock = () => {
+      raf = 0;
+      const prev = footer.previousElementSibling;       // the Aztec divider overlaps the footer, so stop above it
+      const edge = (prev && prev.classList.contains('redline-divider') ? prev : footer).getBoundingClientRect().top;
+      const lift = Math.max(0, window.innerHeight - edge);
+      ui.w.style.setProperty('--pg-lift', lift + 'px');
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(dock); };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    dock();
+  }
+
   function init() {
-    build(); refreshAll();
+    build(); refreshAll(); wireDock();
     loadLatest();                                                        // elbaph-live.js reports the newest chapter / episode
     wireSagaBox();
     document.addEventListener('opsg:latest', () => { if (ui) { renderCaughtUp(); renderSagaBox(); } });

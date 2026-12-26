@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Me | One Piece Saga Guide</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="east-blue.css">  <!-- shared: .saga-head title -->
+<link rel="stylesheet" href="article.css">    <!-- shared: text + pictures (also used by the arc pages) -->
+<style>
+ .about-zone{background-color:var(--cyan)}
+ .about-head h1{font-size:clamp(2.4rem,8vw,5.2rem)}
+ .about-zone .prose-card{position:relative}
+ .about-zone .prose-card::before{content:"";position:absolute;top:-4px;left:50%;width:120px;height:14px;margin-left:-60px;background:#f1c232;border:4px solid var(--ink);border-top:0;border-radius:0 0 14px 14px}  /* a little banner tab on top of the card */
+</style>
+</head>
+<body>
+<header>
+ <a class="header-logo" href="index.html" aria-label="OP Saga Guide, home">
+    <img src="OPSG Images/OPSAGAGUIDELOGO.png" alt="" class="header-logo-img">
+    <span class="fl-text"><b>OP Saga Guide</b><small>Chart your journey</small></span>
+  </a>
+ <nav>
+  <a href="index.html">Home</a>
+  <!-- SAGA HUB: 13 entries, shown in columns of 6 on desktop (6 + 6 + 1) -->
+  <div class="nav-drop"><a class="drop-toggle" href="saga-hub.html" aria-haspopup="true">Saga Hub</a>
+  <div class="drop-menu wide"><div class="drop-card cols">
+    <a href="saga-hub.html"><span class="drop-ico" aria-hidden="true">🗺️</span><span><b>★ Saga Hub</b><span class="d">All sagas, arcs, and specials in one place</span></span></a>
+    <a href="east-blue.html"><span class="drop-ico" aria-hidden="true">🏴‍☠️</span><span><b>1. East Blue</b><span class="d">The beginning of the journey</span></span></a>
+    <a href="arabasta.html"><span class="drop-ico" aria-hidden="true">🏜️</span><span><b>2. Arabasta</b><span class="d">What lies beneath the dunes?</span></span></a>
+    <a href="sky-island.html"><span class="drop-ico" aria-hidden="true">🌩️</span><span><b>3. Sky Island</b><span class="d">Adventure above the clouds</span></span></a>
+    <a href="water-7.html"><span class="drop-ico" aria-hidden="true">🌊</span><span><b>4. Water 7</b><span class="d">The city of water and shipwrights</span></span></a>
+    <a href="thriller-bark.html"><span class="drop-ico" aria-hidden="true">🎃</span><span><b>5. Thriller Bark</b><span class="d">Time for a thrilling experience</span></span></a>
+    <a href="marineford-war.html"><span class="drop-ico" aria-hidden="true">⚔️</span><span><b>6. Marineford War</b><span class="d">The epic battle for one's family</span></span></a>
+    <a href="fish-man-island.html"><span class="drop-ico" aria-hidden="true">🐠</span><span><b>7. Fish-Man Island</b><span class="d">An underwater kingdom of merfolk and fishmen</span></span></a>
+    <a href="dressrosa.html"><span class="drop-ico" aria-hidden="true">👑</span><span><b>8. Dressrosa</b><span class="d">The thread of fate for a play of passion</span></span></a>
+    <a href="wholecake-island.html"><span class="drop-ico" aria-hidden="true">🍰</span><span><b>9. Whole Cake Island</b><span class="d">Sweet and suger and everything vice</span></span></a>
+    <a href="wano-country.html"><span class="drop-ico" aria-hidden="true">🏯</span><span><b>10. Wano Country</b><span class="d">The isolated land of samurai, rōnin, and epic beasts</span></span></a>
+    <a href="egghead.html"><span class="drop-ico" aria-hidden="true">🧪</span><span><b>11. Egghead</b><span class="d">Pandemonium in the island of science and technology</span></span></a>
+    <a href="elbaph.html"><span class="drop-ico" aria-hidden="true">🌲</span><span><b>12. Elbaph</b><span class="d">The land of giants and fables</span></span></a>
+  </div></div></div>
+  <!-- OTHER FUN INFORMATION -->
+  <div class="nav-drop"><a class="drop-toggle" href="bounties.html" aria-haspopup="true">Other Fun Information</a>
+  <div class="drop-menu"><div class="drop-card">
+   <a href="bounties.html"><span class="drop-ico" aria-hidden="true">💰</span><span><b>Bounties</b><span class="d">Every known bounty as a wanted poster</span></span></a>
+   <a href="devil-fruits.html"><span class="drop-ico" aria-hidden="true">🍎</span><span><b>Devil Fruits</b><span class="d">Powers, types, and who ate them</span></span></a>
+   <a href="ships.html"><span class="drop-ico" aria-hidden="true">⛵</span><span><b>Ships</b><span class="d">The ships of One Piece</span></span></a>
+   <a href="weapons.html"><span class="drop-ico" aria-hidden="true">🗡️</span><span><b>Weapons</b><span class="d">Weapons, their specialties, and users</span></span></a>
+   <a href="sbs-volumes.html"><span class="drop-ico" aria-hidden="true">📝</span><span><b>SBS Volumes</b><span class="d">Which chapters each SBS volume holds</span></span></a>
+   <a href="fun-facts.html"><span class="drop-ico" aria-hidden="true">📜</span><span><b>Fun Facts</b><span class="d">Trivia and behind-the-scenes tidbits</span></span></a>
+  </div></div></div>
+  <!-- COMMUNITY -->
+  <div class="nav-drop"><a class="drop-toggle" href="fan-art-gallery.html" aria-haspopup="true">Community</a>
+  <div class="drop-menu"><div class="drop-card">
+   <a href="fan-art-gallery.html"><span class="drop-ico" aria-hidden="true">🎨</span><span><b>Fan Art Gallery</b><span class="d">Artwork made by you guys</span></span></a>
+   <a href="donation.html"><span class="drop-ico" aria-hidden="true">💛</span><span><b>Donation</b><span class="d">Support the site and help it grow</span></span></a>
+  </div></div></div>
+
+  <a href="about-me.html" class="on" aria-current="page">About Me</a>
+ </nav>
+ <!-- YOUR PROFILE: clicking the icon opens the profile page, hovering (or tapping on a phone) opens the list -->
+ <div class="nav-drop profile-drop">
+  <a class="header-profile drop-toggle" href="your-profile.html" aria-haspopup="true" aria-label="Your Profile" title="Your Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+  <div class="drop-menu"><div class="drop-card">
+   <a href="your-profile.html"><span class="drop-ico" aria-hidden="true">👤</span><span><b>Your Profile</b><span class="d">Your page and saved progress</span></span></a>
+   <a href="notifications.html"><span class="drop-ico" aria-hidden="true">🔔</span><span><b>Notifications</b><span class="d">Updates and alerts for you</span></span></a>
+   <a href="profile-settings.html"><span class="drop-ico" aria-hidden="true">⚙️</span><span><b>Profile Settings</b><span class="d">Account and display preferences</span></span></a>
+  </div></div>
+ </div>
+</header>
+
+<!-- TITLE -->
+<section class="saga-head about-head">
+ <h1>About Me</h1>
+</section>
+
+<!-- RED LINE DIVIDER -->
+<div class="redline-divider" aria-hidden="true"></div>
+<!-- /RED LINE DIVIDER -->
+
+<!-- YOUR WRITING -->
+<section class="article about-zone">
+ <div class="prose-card prose">
+
+  <!-- ========================= HOW TO ADD A PICTURE =========================
+       Put a <figure> anywhere between paragraphs. Every option is optional.
+         data-wrap   left | right | center            text flows around the picture (center = no wrapping)
+         data-shape  rect | circle                    rectangular or round frame
+         data-fit    cover | contain                  cover = fills the frame (may crop), contain = the whole picture is visible
+         data-size   small | medium | large | full
+         data-ratio  4/3 | 1/1 | 3/4 | 16/9 | 9/16 | 3/2 | 2/3   (shape of a rectangular frame)
+         data-zoom   off                              (only if I do NOT want click-to-enlarge)
+       Full list and notes: top of article.css.
+       ======================= SAMPLE CONTENT: DELETE FROM HERE =======================  -->
+
+  <p class="lead">I wanted to contribute to the One Piece community in some way and this platform is the result. Here I talk about my journey and what eventually led me towards this project.</p>
+
+  <!-- LEFT, circle, fills the frame, small -->
+  <figure class="pic" data-wrap="left" data-shape="circle" data-fit="cover" data-size="small">
+   <img src="placeholder.svg" alt="Sample picture">
+  </figure>
+  <p>My name is Fahim Abdullah. I am a professional content writer and essayist since 2020. Meanwhile, my voyage into the One Piece world far precedes my career. And it all started with my love for another franchise: The Pirates of the Caribbean movies.</p>
+  <p>I started One Piece in 2018 when I was in search of shows related to pirates after falling in love with the POTC movies. However, I still avoided One Piece for a while because its length used to intimidate me. But I am glad I made the leap.</p>
+
+  <h2>My Wonderful Time with One Piece</h2>
+
+  <!-- RIGHT, rectangle, the whole picture is visible, medium, with a caption -->
+  <figure class="pic" data-wrap="right" data-shape="rect" data-fit="contain" data-ratio="1/1" data-size="medium">
+   <img src="placeholder.svg" alt="Sample picture">
+   <figcaption>A caption goes here. With "contain", nothing is cropped.</figcaption>
+  </figure>
+  <p>Initially, I went for the anime, like most other fans. I actually start binging it from the start. The story, plot, theme, characters, adventurous vibe, world building, action, music, and everything felt so magistic to me; like something I've never experienced before.</p>
+  <p>I couldn't stop myself from rushing, as everything was so captivating. I am the type that scrutinize every detail of a show I am following. One Piece was the perfect thing for that. Right when I was finishing the Skypiea saga, my big brother, Abir, joined me on the journey. So,
+    I even found myself someone to discuss the story of the arcs every day. The amount of memories and favorite moments associated with this time of my life is immeasurable. I had another brother, named Sohel, who me and my big brother tried to get in on the show with us. However, they never did.
+    I remember me and my big brother always used to explain what is happening in the show to Sohel bro. Unfortunately, brother Sohel passed away in 2019, and our discussions lost one crucial member we can never forget.</p>
+  <p>Eventually, I caught up to the anime within a few months when it was near the end of the Whole Cake Island arc. After the unending binging, I couldn't help but switched to the manga. And I've been following the manga ever since. I bought my first physical copy of the manga in 2024, and bought several
+    afterwards. I eventually plan to collect them all.</p>
+  <p>In fact, two of my dreams related to One Piece are-</p>
+  <ul>
+   <li>Buying all the physical volume one the series</li>
+   <li>Making this website big so that it can reach more and more One Piece fans</li>
+  </ul>
+
+  <div class="clear"></div>
+
+  <!-- CENTER, rectangle, fills the frame, large, wide shape, with a caption -->
+  <figure class="pic" data-wrap="center" data-fit="cover" data-ratio="16/9" data-size="large">
+   <img src="placeholder.svg" alt="Sample picture">
+   <figcaption>The very first few volumes of the manga I've bought in 2024 for my collection</figcaption>
+  </figure>
+
+  <blockquote><p>This is a highlighted note. Use it for a quote or something you want people to notice.</p></blockquote>
+  <h2>How I Started This Website</h2>
+
+  <p>When I was binging One Piece, I used to follow an arc table on Wikipedia (named 'Story Arcs'). I loved to see the names of the arcs I am going through, the upcoming arcs, the length of each arc, etc., mentioned there.
+    However, it didn't include any filler movie, OVA, spin-off, novel, etc. It also didn't include the Cover Stories in the table. Before I switched to the manga, I didn't even know that Cover Stories exist.</p>
+    <p>In October, 2024, One Piece anime went with a 6 months hiatus. That's when I saw someone posting a status on a Facebook group, listing all the arcs and extra content in the One Piece franchise to enjoy the full thing. This gave me a plan to
+    create a table where people can easily distinguish between canon, filler, and recap, not miss any extra materials, and know the epsiode and chapter of an arc side-by-side, so that they can switch to a different medium easily.
+    So, I initially created a spreadsheet and made the whole thing there. However, I went nowhere with it, because despite my effort, it was still just a spreadsheet and not a tracking platform.
+  </p>
+
+  <!-- FULL WIDTH -->
+  <figure class="pic" data-size="full" data-ratio="16/9">
+   <img src="OPSG Images/One-Piece-Arc-Table.png" alt="Sample picture">
+   <figcaption>The East Blue sheet of my One Piece arc Spreadsheet. I still think it looked awesome.</figcaption>
+  </figure>
+
+  <p>Click any picture to open it full size.</p>
+
+  <!-- ======================== SAMPLE CONTENT: DELETE UNTIL HERE ======================== -->
+ </div>
+</section>
+
+<!-- RED LINE DIVIDER -->
+<div class="redline-divider" aria-hidden="true"></div>
+<!-- /RED LINE DIVIDER -->
+
+<footer>
+ <!-- LOG POSE LOGO -->
+ <a class="footer-logo" href="index.html" aria-label="OP Saga Guide, home">
+    <img src="OPSG Images/OPSAGAGUIDELOGO.png" alt="">
+    <span class="fl-text"><b>OP Saga Guide</b><small>Chart your journey</small></span>
+  </a>
+
+ <div class="footer-info">
+  <a href="mailto:info@opsagaguide.com">info@opsagaguide.com</a>
+  <p>© 2026 Opsagaguide · <a href="privacy-policy.html">Privacy Policy</a></p>
+ </div>
+
+ <!-- SOCIAL ICONS -->
+ <div class="social">
+  <a href="https://www.facebook.com/share/1DksRM8byt/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="20" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="22" fill="currentColor">f</text></svg></a>
+  <a href="https://www.instagram.com/fahim_abdullah_sikdar?xtok=YXlzMGM2NWV5MXU0" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17" cy="7" r="1.3" fill="currentColor"/></svg></a>
+  <a href="https://medium.com/@The_Adventurer" target="_blank" rel="noopener noreferrer" aria-label="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="20" fill="currentColor">M</text></svg></a>
+  <a href="https://x.com/FahimAb23721485" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>
+  <a href="https://www.linkedin.com/in/fahim-abdullah-450b26363" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="16" fill="currentColor">in</text></svg></a>
+  <a href="https://simkl.com/7035675/" target="_blank" rel="noopener noreferrer" aria-label="Simkl"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="20" fill="currentColor">S</text></svg></a>
+ </div>
+
+ <!-- DISCLAIMER -->
+ <p class="disclaimer">One Piece and all its associated characters and imagery are copyright Eiichiro Oda / Shueisha / Toei Animation. This site is a fan project. I am not affiliated with the aforementioned entities.</p>
+</footer>
+
+<script src="nav-drop.js"></script>
+<script src="progress.js"></script>
+<script src="article.js"></script>
+<script src="scroll-buttons.js"></script>
+</body>
+</html>

@@ -91,7 +91,7 @@
  <div class="tools">
   <div class="search">
    <h3>🔎 Search</h3>
-   <input id="q" type="search" placeholder="Name or range: Zoro · 1b-3b · >500m · &lt;1m" aria-label="Search by name or bounty range" autocomplete="off">
+   <input id="q" type="search" placeholder="Name or range: Zoro · 1b-3b · >500m · &lt;1m" aria-label="Search by name or bounty range">
    <div class="bn-dd" id="ddOrder">
     <button type="button" class="bn-dd-btn" aria-haspopup="true" aria-expanded="false"><span class="t"></span><span class="car" aria-hidden="true">▾</span></button>
     <div class="bn-dd-menu" tabindex="-1" hidden></div>
@@ -140,6 +140,10 @@
  <!-- WANTED POSTERS (built by bounties.js) -->
  <div class="bn-board" id="board"></div>
  <p class="empty" id="empty" hidden>No bounties match your search.</p>
+ <div class="bn-more" id="moreWrap" hidden>
+  <button class="bn-btn big" id="more" type="button">See More (+30)</button>
+  <button class="bn-btn big alt" id="seeAll" type="button">See All</button>
+ </div>
  <noscript><p class="empty">This page needs JavaScript to show the bounties.</p></noscript>
 </section>
 
@@ -185,7 +189,7 @@
 
  <div class="footer-info">
   <a href="mailto:info@opsagaguide.com">info@opsagaguide.com</a>
-  <p>© 2026 Opsagaguide</p>
+  <p>© 2026 Opsagaguide · <a href="privacy-policy.html">Privacy Policy</a></p>
  </div>
 
  <!-- SOCIAL ICONS -->
@@ -199,7 +203,7 @@
  </div>
 
  <!-- DISCLAIMER -->
- <p class="disclaimer">One Piece and all its associated characters and imagery are copyright Eiichiro Oda / Shueisha / Toei Animation. This site is a non-commercial fan project. I am not affiliated with the aforementioned entities.</p>
+ <p class="disclaimer">One Piece and all its associated characters and imagery are copyright Eiichiro Oda / Shueisha / Toei Animation. This site is a fan project. I am not affiliated with the aforementioned entities.</p>
 </footer>
 
 <script src="progress.js"></script>
@@ -208,5 +212,6 @@
 <script src="bounties.js"></script>
 <script src="nav-drop.js"></script>
 <script src="scroll-buttons.js"></script>
+<script src="ads.js"></script>  <!-- advertisement box (placed above Key Point automatically) -->
 </body>
 </html>

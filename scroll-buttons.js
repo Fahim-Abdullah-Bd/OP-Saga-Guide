@@ -11,8 +11,12 @@
     '.sb-btn:hover,.sb-btn:focus-visible{transform:translateY(-3px);background:#e02600;color:#fff;outline:none;',
     'box-shadow:4px 7px 0 #141414,0 0 22px 5px rgba(241,194,50,.75)}',
     '.sb-btn:active{transform:translateY(1px);box-shadow:2px 2px 0 #141414}',
+    /* smaller screens: hidden until the page is scrolling (change 1100px if you want a different cut-off) */
+    '@media(max-width:1100px){',
+    '.sb-wrap{opacity:0;pointer-events:none;transition:opacity .25s ease}',
+    '.sb-wrap.sb-show,.sb-wrap:hover,.sb-wrap:focus-within{opacity:1;pointer-events:auto}}',
     '@media(max-width:700px){.sb-wrap{right:10px;gap:10px}.sb-btn{width:42px;height:42px;border-width:3px;opacity:.92}}',
-    '@media(prefers-reduced-motion:reduce){.sb-btn{transition:none}}',
+    '@media(prefers-reduced-motion:reduce){.sb-btn,.sb-wrap{transition:none}}',
     '@media print{.sb-wrap{display:none}}'
   ].join('');
   const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
@@ -24,6 +28,14 @@
     '<button type="button" class="sb-btn" data-go="top" aria-label="Scroll to the top of the page" title="Top">' + arrow('M12 19V5M5 12l7-7 7 7') + '</button>' +
     '<button type="button" class="sb-btn" data-go="bottom" aria-label="Scroll to the bottom of the page" title="Bottom">' + arrow('M12 5v14M5 12l7 7 7-7') + '</button>';
   document.body.appendChild(wrap);
+
+  /* show while scrolling, hide 1.5s after the scrolling stops (only has a visible effect on small screens) */
+  let hideTimer;
+  window.addEventListener('scroll', () => {
+    wrap.classList.add('sb-show');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => wrap.classList.remove('sb-show'), 1500);
+  }, { passive: true });
 
   wrap.addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return;

@@ -692,5 +692,38 @@ board.addEventListener('click', cardClick);
   /* any change in My Progress (numbers, priority, Spoiler Safety on/off, I'm caught up) redraws the cards and the box */
   document.addEventListener('opsg:latest', renderBox);              // elbaph-live.js reported the newest chapter / episode
   if (P) P.onChange(() => { refresh(); renderBox(); });
+  /* =====================================================================
+     KEEPS THE SEARCH, FILTERS AND ORDER WHEN THE PAGE IS REFRESHED  (ships)
+     ===================================================================== */
+  const STATE_KEY = 'opsg.ships.state.v1';
+  const ORDER_VALUES = ['old', 'new'];
+  function saveState() {                                           // runs after every redraw of the cards
+    try {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({
+        q: input.value, order, shown, arc: spoilerOn() ? arcSel.value : '',
+        type: [...sel.type],
+        faction: [...sel.faction]
+      }));
+    } catch (e) { /* private mode etc. */ }
+  }
+  const drawOriginal = draw;
+  draw = function (reset) { drawOriginal(reset); saveState(); };
+
+  let saved = null;                                                // only a refresh or back/forward restores; a normal visit starts clean
+  try {
+    const nav = ((performance.getEntriesByType('navigation') || [])[0] || {}).type;
+    if (nav === 'reload' || nav === 'back_forward') saved = JSON.parse(sessionStorage.getItem(STATE_KEY) || 'null');
+    else sessionStorage.removeItem(STATE_KEY);
+  } catch (e) { saved = null; }
+  if (saved) {
+    input.value = saved.q || '';
+    if (ORDER_VALUES.includes(saved.order)) order = saved.order;
+    (saved.type || []).forEach(k => sel.type.add(k));
+    (saved.faction || []).forEach(k => sel.faction.add(k));
+  }
   refresh(); renderBox();
+  if (saved) {
+    if (saved.arc && spoilerOn() && [...arcSel.options].some(o => o.value === saved.arc)) { arcSel.value = saved.arc; update(); }
+    if (saved.shown > PAGE) { shown = saved.shown; draw(false); }     // the "See More" count
+  }
 })();

@@ -232,7 +232,7 @@
     const m = wrap && wrap.querySelector('img'); if (!m) return;
     const el = document.createElement('img'); el.alt = m.alt; el.src = m.currentSrc || m.src;
     lb.querySelector('.bn-lb-media').replaceChildren(el);
-    lb.querySelector('.bn-lb-cap').textContent = m.alt;
+    lb.querySelector('.bn-lb-cap').textContent = m.alt + ' (wanted poster photo)';
     lbOpener = opener; lb.hidden = false; document.body.style.overflow = 'hidden';
     lb.querySelector('.bn-lb-close').focus();
   }
@@ -318,9 +318,10 @@
   wireFilter(ddIssuer, 'issuer', rebuildIssuer);
 
   /* ---------- the main refresh ---------- */
-  const input = $('#q'), count = $('#count'), empty = $('#empty');
+  const input = $('#q'), count = $('#count'), empty = $('#empty'), moreWrap = $('#moreWrap');
   const stat = (k, v) => document.querySelectorAll('[data-stat="' + k + '"]').forEach(e => e.textContent = v);
-  let all = [], list = [];
+  const PAGE = 30, KEY = 'opsg.bounties.state.v1';
+  let all = [], list = [], shown = PAGE;
   const cache = new Map();                                          // a built card / small card is reused while nothing on it has changed
   const sigOf = v => [mobile.matches ? 'm' : 'd', v.amount, v.past.map(p => p.a + (p.n || '')).join('.'), v.inactive, !!v.cg, v.brook, v.min, v.note, v.img].join('|');
   function elOf(v) {
@@ -341,7 +342,7 @@
     issuerOpts = [{ k: 'marine', label: '⚓ Marine', n: all.length - nCg }, { k: 'cg', label: '✦ Cross Guild', n: nCg }].filter(o => o.n > 0);
     rebuildStatus(); rebuildIssuer();
   }
-  function update() {                                               // 2) filters + search + order on top of that
+  function update(keep) {                                           // 2) filters + search + order on top of that (keep = keep the "See More" count)
     const p = parse(input.value);
     list = all.filter(v => {
       if (sel.status.size && !sel.status.has(stateOf(v))) return false;
@@ -350,12 +351,36 @@
       if (p.range && !(v.amount >= p.range.min && v.amount <= p.range.max)) return false;
       return true;
     }).sort(sorter());
-    board.replaceChildren(...list.map(elOf));
-    count.textContent = 'Showing ' + list.length + ' of ' + all.length + ' bounties · ' + rows.length + ' in total';
-    empty.hidden = list.length > 0;
+    if (!keep) shown = PAGE;
+    draw();
   }
-  function refresh() { revealed(); renderOrder(); update(); }
+  function draw() {                                                 // only the first 30 posters, then "See More (+30)" / "See All"
+    const to = Math.min(shown, list.length);
+    board.replaceChildren(...list.slice(0, to).map(elOf));
+    count.textContent = 'Showing ' + to + ' of ' + list.length + ' matching bounties · ' + all.length + ' revealed so far';
+    empty.hidden = list.length > 0; moreWrap.hidden = to >= list.length;
+    save();
+  }
+  function refresh(keep) { revealed(); renderOrder(); update(keep); }
 
+  /* ---------- keep the search, filters, order and "See More" count when the page is refreshed (like the other pages) ---------- */
+  function save() {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ q: input.value, order, status: [...sel.status], issuer: [...sel.issuer], shown })); } catch (e) { /* private mode etc. */ }
+  }
+  function restore() {                                              // only on a refresh or back/forward; a normal visit starts clean
+    try {
+      const nav = ((performance.getEntriesByType('navigation') || [])[0] || {}).type;
+      if (nav !== 'reload' && nav !== 'back_forward') { sessionStorage.removeItem(KEY); return; }
+      const st = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (!st) return;
+      input.value = st.q || '';
+      if (ORDERS.some(o => o[0] === st.order)) order = st.order;
+      (st.status || []).forEach(k => sel.status.add(k)); (st.issuer || []).forEach(k => sel.issuer.add(k));
+      if (st.shown > PAGE) shown = st.shown;
+    } catch (e) { /* ignore a broken saved state */ }
+  }
+
+  $('#more').addEventListener('click', () => { shown += PAGE; draw(); });
+  $('#seeAll').addEventListener('click', () => { shown = list.length; draw(); });
   let timer;
   input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 150); });
   document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { input.value = b.dataset.q; update(); input.focus(); }));
@@ -412,5 +437,6 @@
   /* any change in My Progress (numbers, priority, Spoiler Safety on/off, I'm caught up) redraws the posters and the box */
   document.addEventListener('opsg:latest', renderBox);              // elbaph-live.js reported the newest chapter / episode
   if (P) P.onChange(() => { refresh(); renderBox(); });
-  refresh(); renderBox();
+  restore();
+  refresh(true); renderBox();
 })();

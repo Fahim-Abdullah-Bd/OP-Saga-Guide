@@ -1,0 +1,111 @@
+/* =====================================================================
+   ARTICLE STYLE  -  your own writing (About Me page, text on the arc pages) with pictures placed wherever you like.
+   Load it AFTER style.css on every page that has writing, and add article.js before </body>:
+        <link rel="stylesheet" href="article.css">
+        <script src="article.js"></script>
+
+   THE TEXT BLOCK
+        <section class="article">
+         <div class="prose-card prose">
+           <p>Normal paragraph.</p>
+           <p class="lead">A bigger opening paragraph.</p>
+           <h2>Big heading</h2>   <h3>Smaller heading</h3>
+           <ul><li>List item</li></ul>   <blockquote><p>A highlighted note.</p></blockquote>
+           <hr>                           <!-- dotted divider line -->
+         </div>
+        </section>
+      (No card around the text? Use <div class="prose"> on its own, anywhere.)
+
+   A PICTURE  -  put the <figure> anywhere between paragraphs. Every option is optional; the defaults are in [brackets].
+        <figure class="pic" data-wrap="left" data-shape="circle" data-fit="cover" data-size="small">
+          <img src="OPSG Images/about/me.jpg" alt="What the picture shows">
+          <figcaption>Optional caption under the picture</figcaption>
+        </figure>
+
+        data-wrap   left | right | center            [center]   left / right: the text flows around the picture.
+                                                                   On phones every picture is centered.
+        data-shape  rect | circle                    [rect]     rectangular frame or round frame
+        data-fit    cover | contain                  [cover]    cover = the picture fills the whole frame (edges may be cropped)
+                                                                contain = the whole picture is shown (empty space around it if needed)
+        data-size   small | medium | large | full    [medium]   about 220px / 340px / 520px / the full width of the text
+        data-ratio  4/3 | 1/1 | 3/4 | 16/9 | 9/16 | 3/2 | 2/3   [4/3]  shape of a rectangular frame (a circle is always 1/1)
+        data-zoom   off                              clicking a picture opens it full size; write data-zoom="off" to switch that off
+   A picture is placed right BEFORE the paragraph it should sit next to. To stop text flowing around it, put
+   <div class="clear"></div> after the paragraphs you want beside it (headings do this automatically).
+   ===================================================================== */
+
+/* ---------- the section + card ---------- */
+.article{padding:60px 4% 70px}
+.prose-card{max-width:960px;margin:0 auto;padding:36px 40px;background:#fff;border:4px solid var(--ink,#141414);border-radius:28px;box-shadow:8px 8px 0 var(--ink,#141414)}
+
+/* ---------- the text ---------- */
+.prose{font-size:1.06rem;line-height:1.75;color:var(--ink,#141414);overflow-wrap:anywhere}
+.prose::after{content:"";display:block;clear:both}                 /* the card always grows around floating pictures */
+.prose>:first-child{margin-top:0}
+.prose p{margin:0 0 1.1em}
+.prose .lead{font-size:1.25rem;font-weight:500;line-height:1.6}
+.prose h2{clear:both;display:inline-block;margin:1.6em 0 .7em;padding:4px 18px;font-size:clamp(1.3rem,3vw,1.7rem);
+  background:#f1c232;border:3px solid var(--ink,#141414);border-radius:999px}
+.prose h3{clear:both;margin:1.4em 0 .5em;padding-left:12px;font-size:1.3rem;border-left:6px solid #f1c232}
+.prose a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.prose a:hover{color:var(--blue,#1a8ad8)}
+.prose ul,.prose ol{margin:0 0 1.1em;padding-left:1.4em}
+.prose li{margin-bottom:.4em}
+.prose blockquote{clear:both;margin:1.4em 0;padding:14px 20px;background:#fff7e0;border:3px solid var(--ink,#141414);border-left-width:10px;border-radius:14px}
+.prose blockquote p:last-child{margin:0}
+.prose hr{clear:both;margin:2em 0;border:0;border-top:3px dotted rgba(20,20,20,.35)}
+.prose .clear{clear:both}
+
+/* ---------- pictures ---------- */
+.pic{--w:340px;--ratio:4/3;position:relative;box-sizing:border-box;width:var(--w);max-width:100%;margin:6px auto 20px;clear:both}
+.pic[data-size="small"]{--w:220px}
+.pic[data-size="medium"]{--w:340px}
+.pic[data-size="large"]{--w:520px}
+.pic[data-size="full"]{--w:100%}
+.pic[data-wrap="left"]{float:left;clear:none;margin:6px 28px 16px 0;max-width:46%}
+.pic[data-wrap="right"]{float:right;clear:none;margin:6px 0 16px 28px;max-width:46%}
+.pic[data-size="full"]{float:none!important;clear:both;max-width:100%;margin-left:auto;margin-right:auto}
+
+.pic[data-ratio="1/1"]{--ratio:1/1}.pic[data-ratio="4/3"]{--ratio:4/3}.pic[data-ratio="3/4"]{--ratio:3/4}.pic[data-ratio="16/9"]{--ratio:16/9}
+.pic[data-ratio="9/16"]{--ratio:9/16}.pic[data-ratio="3/2"]{--ratio:3/2}.pic[data-ratio="2/3"]{--ratio:2/3}
+
+/* the picture itself is the frame */
+.pic>img,.pic>.pic-missing{display:block;box-sizing:border-box;width:100%;aspect-ratio:var(--ratio);object-fit:cover;
+  background:var(--pic-bg,#fff7e0);border:4px solid var(--ink,#141414);border-radius:18px;box-shadow:5px 5px 0 var(--ink,#141414)}
+.pic[data-fit="contain"]>img{object-fit:contain}
+.pic[data-shape="circle"]>img,.pic[data-shape="circle"]>.pic-missing{aspect-ratio:1/1;border-radius:50%}
+.pic[data-shape="circle"][data-wrap="left"]:not(:has(figcaption)),
+.pic[data-shape="circle"][data-wrap="right"]:not(:has(figcaption)){shape-outside:circle(closest-side)}   /* text hugs the round edge */
+.pic:not([data-zoom="off"])>img{cursor:zoom-in}
+.pic>.pic-missing{display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:3rem;color:#c9b88f}
+
+.pic figcaption{margin-top:12px;font-size:.88rem;font-weight:700;line-height:1.35;text-align:center;opacity:.85}
+
+.pic-zoom{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;display:grid;place-items:center;padding:0;font:inherit;font-weight:800;font-size:1rem;line-height:1;
+  color:#141414;background:#f1c232;border:2px solid var(--ink,#141414);border-radius:50%;cursor:zoom-in;opacity:.92;transition:transform .15s}
+.pic[data-shape="circle"] .pic-zoom{top:9%;right:9%}
+.pic-zoom:hover,.pic-zoom:focus-visible{opacity:1;transform:scale(1.12);outline:none;box-shadow:0 0 0 3px #fff}
+
+/* ---------- full-size viewer (same look as on the other pages) ---------- */
+.ar-lb{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;padding:20px;background:rgba(10,10,10,.85);animation:ar-fade .2s ease}
+.ar-lb[hidden]{display:none}
+.ar-lb-box{position:relative;max-width:min(96vw,1100px);max-height:94vh;display:flex;flex-direction:column;gap:10px;padding:14px;background:#f1c232;border:4px solid var(--ink,#141414);border-radius:24px;box-shadow:8px 8px 0 var(--ink,#141414)}
+.ar-lb-media{min-height:0;display:grid;place-items:center;overflow:auto;background:#2b2118;border:3px solid var(--ink,#141414);border-radius:14px}
+.ar-lb-media img{display:block;max-width:100%;max-height:calc(94vh - 120px);width:auto;height:auto;object-fit:contain}
+.ar-lb-cap{margin:0;text-align:center;font-weight:700}
+.ar-lb-close{position:absolute;top:-18px;right:-18px;width:42px;height:42px;display:grid;place-items:center;padding:0;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;
+  color:#fff;background:var(--red,#e02600);border:3px solid var(--ink,#141414);border-radius:50%;box-shadow:3px 3px 0 var(--ink,#141414)}
+.ar-lb-close:hover,.ar-lb-close:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes ar-fade{from{opacity:0}}
+
+/* ---------- phones: every picture is centered, text no longer wraps around it ---------- */
+@media(max-width:700px){
+  .article{padding:44px 5% 54px}
+  .prose-card{padding:22px 18px;border-width:3px;border-radius:22px;box-shadow:5px 5px 0 var(--ink,#141414)}
+  .prose{font-size:1rem}
+  .prose .lead{font-size:1.12rem}
+  .pic[data-wrap="left"],.pic[data-wrap="right"]{float:none;clear:both;max-width:100%;width:min(var(--w),100%);margin:18px auto;shape-outside:none}
+  .pic>img,.pic>.pic-missing{border-width:3px;border-radius:16px;box-shadow:4px 4px 0 var(--ink,#141414)}
+}
+@media(prefers-reduced-motion:reduce){.ar-lb{animation:none}.pic-zoom{transition:none}}
+@media print{.pic-zoom{display:none}}
