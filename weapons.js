@@ -79,7 +79,7 @@
   const DEFAULTS = [
     { key: 'Swords', match: /^sword/i, wax: '#c8202a', waxDark: '#7a0b12', symbol: '#e8ebf0', seal: SYMS.sword,
       look: { c1: '#f4f4f6', c2: '#b3141c', tc: '#dfe3ea', glow: '#ff4d57', pat: 'repeating-linear-gradient(135deg,transparent 0 16px,rgba(179,20,28,.2) 16px 20px)' } },
-    { key: 'Poles', match: /^pole|polearm/i, wax: '#8b5a2b', waxDark: '#4d2f12', symbol: '#ffffff', seal: SYMS.pole,
+    { key: 'Polearms & Staves', match: /^pole|polearm/i, wax: '#8b5a2b', waxDark: '#4d2f12', symbol: '#ffffff', seal: SYMS.pole,
       look: { c1: '#9a6b3b', c2: '#ffffff', tc: '#141414', glow: '#ffd9a0', pat: 'repeating-linear-gradient(0deg,rgba(40,20,5,.25) 0 2px,transparent 2px 16px)' } },
     { key: 'Bludgeon Weapons', match: /^clubs/i, wax: '#c4161c', waxDark: '#ff3b3b', symbol: '#d3202a', seal: SYMS.club,
       look: { c1: '#2b2b2f', c2: '#c4161c', tc: '#ffffff', glow: '#ff3b3b', pat: 'repeating-linear-gradient(45deg,transparent 0 16px,rgba(196,22,28,.28) 16px 20px)' } },
@@ -90,7 +90,7 @@
     { key: 'Chemical & Biological Weapons', match: /substances/i, wax: '#7b3fb8', waxDark: '#3d1b66', symbol: '#7fa8ff', seal: SYMS.hazard,
       look: { c1: '#6b2fa3', c2: '#2756c9', tc: '#ffffff', glow: '#9a7bff', pat: 'radial-gradient(circle,rgba(255,255,255,.18) 0 4px,transparent 5px)', ps: '28px 28px' } },
     { key: 'Ancient Weapons', match: /ancient/i, wax: '#f4c84a', waxDark: '#a8761a', symbol: '#3d2802', seal: SYMS.sun,
-      look: { c1: '#d9a52b', c2: '#ffe066', tc: '#141414', glow: '#ffd24d', pat: 'repeating-linear-gradient(45deg,transparent 0 16px,rgba(74,50,6,.25) 16px 18px),repeating-linear-gradient(-45deg,transparent 0 16px,rgba(74,50,6,.25) 16px 18px)' } },
+      look: { c1: '#d9a52b', c2: '#ffe066', tc: '#0B2D4D', glow: '#ffd24d', pat: 'repeating-linear-gradient(45deg,transparent 0 16px,rgba(74,50,6,.25) 16px 18px),repeating-linear-gradient(-45deg,transparent 0 16px,rgba(74,50,6,.25) 16px 18px)' } },
     { key: 'Armors', match: /^armou?r/i, wax: '#55555a', waxDark: '#26262a', symbol: '#ffffff', seal: SYMS.shield,
       look: { c1: '#4a4a50', c2: '#101010', tc: '#ffffff', glow: '#b0b0c0', pat: 'radial-gradient(circle,rgba(255,255,255,.14) 0 3px,transparent 4px)', ps: '30px 30px' } },
     { key: 'Truncheon', match: /truncheons|baton/i, wax: '#2a8a94', waxDark: '#0f4a52', symbol: '#ffffff', seal: SYMS.baton,
